@@ -1,0 +1,35 @@
+<!-- ============ MỞ ĐẦU ============ -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,72px)}
+.role{font-weight:700;color:var(--act);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6vw,78px);line-height:1}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.proof{font-size:14px;color:var(--mute);margin:12px 0 0}
+.slogan{font-size:clamp(17px,1.6vw,20px);margin:20px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
+.duo .btn{width:100%;padding:0 12px}
+.btn.alt{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sub{margin:12px 0 0;font-size:15px}
+.sub a{color:var(--mute);text-underline-offset:3px}
+.pic{position:relative;padding:0 0 18px 18px;max-width:440px;justify-self:end;width:100%}
+.pic::before{content:"";position:absolute;left:0;bottom:0;width:78%;height:82%;background:var(--acf)}
+.pic .ph{aspect-ratio:4/5}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.pic{max-width:260px;justify-self:start}.duo{max-width:none}}
+</style>
+<header class="band" id="top" style="padding-block:0">
+  <div class="wrap hero">
+    <div>
+      <p class="role"><span class="vi">Trưởng phòng Marketing · Y tế và thẩm mỹ · 10 năm</span><span class="en">Head of Marketing · Healthcare &amp; aesthetics · 10 years</span></p>
+      <h1><span class="vi">Doanh thu tháng từ <em>1,8 lên 9,1 tỷ</em> sau 4 tháng</span><span class="en">Monthly revenue from <em>VND 1.8B to 9.1B</em> in 4 months</span></h1>
+      <p class="proof"><span class="vi">Bệnh viện Á Âu, 06 → 10/2025, trước mùa cao điểm, qua cả tháng 7 âm lịch.</span><span class="en">Á Âu Hospital, June → October 2025, ahead of peak season, through the slow seventh lunar month.</span></p>
+      <p class="slogan"><span class="vi">Tôi tái cấu trúc dịch vụ, phân loại và chia nhỏ phễu chuyển đổi, đào tạo đội marketing cho bệnh viện, chuỗi phòng khám tư nhân, rồi mới mở rộng ngân sách quảng cáo.</span><span class="en">I restructure services, segment and break down conversion funnels, and train marketing teams for private hospitals and clinic chains, and only then scale ad spend.</span></p>
+      <div class="ctas duo">
+        <a class="btn pri" href="CV-Tran-Xuan-Hieu.pdf" target="_blank" rel="noopener" data-ev="cv_download" data-place="hero"><span class="vi">Tải CV (PDF)</span><span class="en">Download CV (PDF)</span></a>
+        <a class="btn alt js-form" href="mailto:txhieu23@gmail.com?subject=Li%C3%AAn%20h%E1%BB%87%20h%E1%BB%A3p%20t%C3%A1c" target="_blank" rel="noopener" data-ev="contact_form_open" data-place="hero"><span class="vi">Liên hệ hợp tác</span><span class="en">Get in touch</span></a>
+      </div>
+      <p class="sub"><a href="#case" data-ev="view_cases"><span class="vi">Hoặc xem case study ↓</span><span class="en">Or see the case studies ↓</span></a></p>
+    </div>
+    <div class="pic"><figure class="ph" data-src="anh-chan-dung.jpg" data-alt="Trần Xuân Hiếu"></figure></div>
+  </div>
+</header>

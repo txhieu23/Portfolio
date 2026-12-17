@@ -1,0 +1,10 @@
+{
+  "_ghi_chu": "Số liệu kết quả dùng chung. Sửa ở đây thì trang chủ và các dải kết quả trong Phương pháp đổi theo. Viết trong nguồn bằng [[khóa]].",
+  "aau.dt":      {"vi": "1,8 → 9,1 tỷ", "en": "1.8 → 9.1B", "nguon": "BV Á Âu, doanh thu tháng 06 → 10/2025"},
+  "aau.cpl":     {"vi": "−52%", "en": "−52%", "nguon": "BV Á Âu, CPL 3 tháng đầu"},
+  "aau.lich":    {"vi": "25 → 125", "en": "25 → 125", "nguon": "BV Á Âu, lịch hẹn gối đầu cho quý tới"},
+  "sgy.dt":      {"vi": "3×", "en": "3×", "nguon": "Saigon Young, doanh thu 6 tháng giữa COVID"},
+  "dq.dt":       {"vi": "~2 tỷ/tháng", "en": "~2B/month", "nguon": "Phòng khám Dr. Đắc Quang, sau 6 tháng"},
+  "sante.ctch":  {"vi": "3 → 6–8", "en": "3 → 6–8", "nguon": "BV Sante, lượt khám chấn thương chỉnh hình / bác sĩ / ngày"},
+  "sante.qc":    {"vi": "&lt;5%", "en": "&lt;5%", "nguon": "BV Sante, chi phí quảng cáo / doanh thu"}
+}

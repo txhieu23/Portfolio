@@ -1,0 +1,15 @@
+<style>
+.dock{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:var(--dark);color:#fff;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(140%);opacity:0;transition:transform .25s ease,opacity .25s ease;pointer-events:none}
+.dock.show{transform:none;opacity:1;pointer-events:auto}
+.dock>b{font-size:14px;margin-right:4px;white-space:nowrap}
+.dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;font-size:14px;text-decoration:none;border:2px solid #4a3e39;color:#fff}
+.dock a.pri{background:var(--acf);border-color:var(--ac)}
+@media(max-width:520px){.dock{left:12px;right:12px;bottom:12px}.dock>b{margin-right:auto}.dock a{padding:0 12px}}
+</style>
+<div class="dock" id="dock" aria-hidden="true">
+  <b><span class="vi">Liên hệ</span><span class="en">Contact</span></b>
+  <a class="pri" href="tel:+84936323699" tabindex="-1" data-ev="contact_call" data-place="dock"><span class="vi">Gọi</span><span class="en">Call</span></a>
+  <a href="https://zalo.me/0936323699" target="_blank" rel="noopener" tabindex="-1" data-ev="contact_zalo" data-place="dock">Zalo</a>
+  <a href="mailto:txhieu23@gmail.com" tabindex="-1" data-ev="contact_email" data-place="dock">Email</a>
+</div>
+

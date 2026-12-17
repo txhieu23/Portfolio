@@ -1,0 +1,181 @@
+<!-- ============ CASE STUDY ============ -->
+<style>
+.cases{display:grid;gap:24px;margin-top:24px}
+.case{border:1px solid var(--line);background:var(--card)}
+.ch{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.ci{padding:clamp(20px,3vw,34px)}
+.meta{color:var(--act);font-weight:700;font-size:15px;margin:0 0 8px}
+.case h3{font-size:clamp(26px,3.2vw,38px);margin-bottom:18px}
+.rows{display:grid;gap:14px}
+.row .lab{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;font-size:14.5px;font-weight:500;flex-wrap:wrap;color:var(--mute)}
+.row .lab em{font:800 clamp(28px,3vw,36px)/1 "Barlow Condensed",sans-serif;font-style:normal;color:var(--act);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.row .lab>span{color:var(--ink)}
+.track{display:grid;gap:4px;margin-top:6px}
+.track div{height:26px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap;min-width:max-content}
+.track .b0{background:var(--soft);color:var(--ink)}
+.track .b1{background:var(--acf);color:#fff}
+.row .val{font-size:14px;color:var(--mute);margin:2px 0 0}
+.case .ph{min-height:260px}
+.cf{border-top:1px solid var(--line);padding:4px clamp(20px,3vw,34px) 8px}
+.diff{margin:14px 0 10px;max-width:none;font-size:16px}
+.cf details.x .body ul.dn-in{columns:auto;margin:12px 0 0;padding:0;font-size:13.5px}
+.diff b{color:var(--act)}
+.cf details.x .body ul{columns:2 300px;column-gap:32px}
+.cf details.x .body li{break-inside:avoid}
+/* Sơ đồ thay ảnh ở case Á Âu và Sante */
+.case .cdg{align-self:stretch;height:100%;margin:0;padding:clamp(20px,3vw,34px);background:var(--soft);display:flex;flex-direction:column;justify-content:center}
+.cdg-k{margin:0 0 14px;font-weight:700;font-size:15px}
+.cdg-n{margin:0 0 18px;font:800 clamp(44px,5vw,64px)/1 "Barlow Condensed",sans-serif;color:var(--act);font-variant-numeric:tabular-nums}
+.cdg-n small{font-size:.45em;color:var(--ink)}
+.cdg figcaption{margin-top:18px;font-size:13px;line-height:1.5;color:var(--mute)}
+.tm{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tm li{display:grid;grid-template-columns:minmax(84px,.8fr) minmax(0,1.4fr) 18px;gap:10px;align-items:center;font-size:14.5px;line-height:1.25}
+.tm i{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tm u{height:22px;background:var(--mute);text-decoration:none}
+.tm .hi u{background:var(--acf)}
+.tm b{text-align:right}
+.sw+.sw{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sw-t{margin:0 0 8px;font:800 24px/1 "Barlow Condensed",sans-serif}
+.af .sw-t{color:var(--act)}
+.sw-r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;position:relative}
+.sw-r span span,.sw-r .vi,.sw-r .en{display:inline}
+.sw-r>span{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px 6px;margin-bottom:18px;background:var(--card);border:2px solid var(--mute);font-size:13.5px;font-weight:600;line-height:1.3}
+.sw-r>span::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);height:18px;border-left:2px solid var(--mute)}
+.af .sw-r>span{border-color:var(--ac)}
+.af .sw-r>span::after{border-color:var(--ac)}
+.sw-h{margin:0;padding:9px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.ch{grid-template-columns:1fr}.case .ph{min-height:0;aspect-ratio:16/9}.case+.case .ph{display:none}}
+</style>
+<section class="band" id="case">
+  <div class="wrap">
+    <h2><span class="vi">Case study tiêu biểu</span><span class="en">Featured case studies</span></h2>
+    <p class="lead"><span class="vi">Ba mô hình khác nhau: bệnh viện thẩm mỹ, bệnh viện ngoại khoa và doanh nghiệp dược mỹ phẩm. Ở cả ba nơi, tăng trưởng đến từ việc chuẩn hóa dịch vụ, quy trình và đội ngũ trước khi mở rộng ngân sách quảng cáo.</span><span class="en">Three different models: an aesthetic hospital, a surgical hospital and a dermocosmetics company. In each, growth came from standardizing services, processes and teams before scaling ad spend.</span></p>
+    <div class="pills" role="navigation" aria-label="Case study"><a href="#case-a-au"><span class="vi">BV Á Âu</span><span class="en">Á Âu Hospital</span></a><a href="#case-sante"><span class="vi">BV Sante</span><span class="en">Sante Hospital</span></a><a href="#case-speclife">Speclife</a></div>
+    <div class="cases">
+
+      <article class="case" id="case-a-au">
+        <div class="ch">
+          <div class="ci">
+            <p class="meta"><span class="vi">Bệnh viện Á Âu · Trưởng phòng Marketing · 06/2025 – 03/2026</span><span class="en">Á Âu Hospital · Head of Marketing · Jun 2025 – Mar 2026</span></p>
+            <h3><span class="vi">Từ đội 11 người sau cắt giảm đến doanh thu tháng gần gấp 5</span><span class="en">From an 11-person team after layoffs to nearly 5× monthly revenue</span></h3>
+            <div class="rows">
+              <div class="row"><div class="lab"><span><span class="vi">Doanh thu tháng</span><span class="en">Monthly revenue</span></span><em>~5×</em></div><div class="track"><div class="b0" style="width:20%"><span class="vi">1,8 tỷ</span><span class="en">VND 1.8B</span></div><div class="b1" style="width:100%"><span class="vi">9,1 tỷ · tháng đỉnh 10/2025</span><span class="en">VND 9.1B · peak, Oct 2025</span></div></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Doanh thu tháng cuối nhiệm kỳ (03/2026, sau Tết)</span><span class="en">Revenue in the final month (Mar 2026, after Tết)</span></span><em><span class="vi">3,3×</span><span class="en">3.3×</span></em></div><div class="track"><div class="b0" style="width:20%"><span class="vi">1,8 tỷ</span><span class="en">VND 1.8B</span></div><div class="b1" style="width:66%"><span class="vi">~6 tỷ</span><span class="en">~VND 6B</span></div></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Chi phí mỗi khách để lại thông tin (<abbr title="Cost per lead: chi phí quảng cáo cho mỗi khách để lại thông tin">CPL</abbr>), tháng 1–3</span><span class="en">Cost per lead (CPL), months 1–3</span></span><em>[[aau.cpl]]</em></div><div class="track"><div class="b0" style="width:100%"><span class="vi">~2,7 triệu</span><span class="en">~VND 2.7M</span></div><div class="b1" style="width:48%"><span class="vi">~1,3 triệu</span><span class="en">~VND 1.3M</span></div></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Chi phí quảng cáo cho mỗi khách mới (<abbr title="Paid customer acquisition cost: chi phí quảng cáo để có một khách hàng mới, chưa gồm chi phí nhân sự">Paid CAC</abbr>)</span><span class="en">Paid customer acquisition cost (Paid CAC)</span></span><em>−33–67%</em></div><div class="track"><div class="b0" style="width:100%"><span class="vi">~12 triệu</span><span class="en">~VND 12M</span></div><div class="b1" style="width:50%"><span class="vi">4–8 triệu</span><span class="en">VND 4–8M</span></div></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Lịch hẹn gối đầu cho quý tới</span><span class="en">Appointments booked for next quarter</span></span><em>5×</em></div><div class="track"><div class="b0" style="width:20%">~25</div><div class="b1" style="width:100%">~125</div></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Khách để lại thông tin (lead) mỗi tháng</span><span class="en">Leads per month</span></span><em><span class="vi">1.800–2.400</span><span class="en">1,800–2,400</span></em></div></div>
+            </div>
+          </div>
+          <figure class="cdg">
+            <p class="cdg-k"><span class="vi">Mở rộng đội</span><span class="en">Growing the team</span></p>
+            <p class="cdg-n">11 → 20 <small><span class="vi">người</span><span class="en">people</span></small></p>
+            <ul class="tm">
+              <li class="hi"><span>Content</span><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i><b>5</b></li>
+              <li class="hi"><span><span class="vi">Telesale</span><span class="en">Telesales</span></span><i aria-hidden="true"><u></u><u></u><u></u><u></u></i><b>4</b></li>
+              <li><span>Design</span><i aria-hidden="true"><u></u><u></u><u></u></i><b>3</b></li>
+              <li><span>Video</span><i aria-hidden="true"><u></u><u></u><u></u></i><b>3</b></li>
+              <li><span><span class="vi">Trực page</span><span class="en">Page moderation</span></span><i aria-hidden="true"><u></u><u></u></i><b>2</b></li>
+              <li><span>Ads</span><i aria-hidden="true"><u></u><u></u></i><b>2</b></li>
+              <li><span>IT</span><i aria-hidden="true"><u></u></i><b>1</b></li>
+            </ul>
+            <figcaption><span class="vi">Cơ cấu đội 20 người. Phần mở rộng chủ yếu nằm ở content và telesale (màu cam).</span><span class="en">The 20-person structure. Most of the growth was in content and telesales (orange).</span></figcaption>
+          </figure>
+        </div>
+        <div class="cf">
+          <p class="diff"><b><span class="vi">Điểm khác biệt.</span><span class="en">What set it apart.</span></b> <span class="vi">Chia phễu giá thành 4 tầng theo cấp độ lão hóa và đánh giá y khoa, mỗi tầng có cách tác động riêng cho từng dịch vụ. Sửa dịch vụ, phễu và phối hợp liên phòng ban trước, rồi mới điều chỉnh ngân sách quảng cáo.</span><span class="en">Split the pricing funnel into 4 tiers by stage of ageing and clinical assessment, each with its own approach per service. Fixed services, the funnel and cross-department coordination first, then adjusted ad spend.</span></p>
+          <details class="x" id="aau-did"><summary><span class="vi">Tôi đã làm</span><span class="en">What I did</span></summary><div class="body"><ul>
+            <li><span class="vi"><b>Chia phễu giá 4 tầng</b> theo cấp độ lão hóa và mức độ đánh giá theo góc nhìn y khoa, xây cách tác động riêng cho từng dịch vụ</span><span class="en"><b>Built a 4-tier pricing funnel</b> by stage of ageing and clinical assessment, with a tailored approach per service</span></li>
+            <li><span class="vi"><b>Đánh giá lại danh mục dịch vụ</b>, vẽ hành trình khách hàng và dựng lại phễu</span><span class="en"><b>Re-evaluated the service portfolio</b>, mapped the customer journey and rebuilt the funnel</span></li>
+            <li><span class="vi"><b>Xây dịch vụ có điểm khác biệt riêng</b>, tối ưu để AI tìm và giới thiệu (<abbr title="Generative Engine Optimization">GEO</abbr>), tuân thủ luật quảng cáo và quy định y tế</span><span class="en"><b>Developed distinctive services</b> optimized for AI search (GEO), compliant with advertising law and healthcare rules</span></li>
+            <li><span class="vi"><b>Thống nhất khuyến mãi</b> và chương trình trên mọi kênh</span><span class="en"><b>Unified promotions</b> and campaigns across all channels</span></li>
+            <li><span class="vi"><b>Đặt cam kết thời gian xử lý giữa các phòng ban</b> (<abbr title="Service Level Agreement">SLA</abbr>), phản hồi khách trong 5 phút</span><span class="en"><b>Set cross-department service levels</b> (SLA), with a 5-minute lead response</span></li>
+            <li><span class="vi"><b>Quản trị CRM</b>, tham gia tối ưu báo cáo, ERP và xây dựng HIS</span><span class="en"><b>Managed the CRM</b> and contributed to reporting, ERP and the HIS build-out</span></li>
+            <li><span class="vi"><b>Mở rộng đội từ 11 lên 20 người</b>: 4 telesale, 2 trực page, 5 content biên tập, 3 design, 3 video, 2 ads, 1 IT</span><span class="en"><b>Grew the team from 11 to 20</b>: 4 telesales, 2 page moderators, 5 content editors, 3 designers, 3 video, 2 ads, 1 IT</span></li>
+          </ul></div></details>
+          <details class="x"><summary><span class="vi">Bối cảnh và cách tính số</span><span class="en">Context and how figures are counted</span></summary><div class="body"><p><span class="vi">Doanh thu tháng 1,8 tỷ. CPL khoảng 2,7 triệu, Paid CAC khoảng 12 triệu, chỉ còn khoảng 25 lịch hẹn gối đầu cho quý tới. Sau đợt cắt giảm, đội còn 11 người. Dịch vụ phân mảnh, khách tìm hiểu online không chuyển thành khách đến khám.</span><span class="en">Monthly revenue was VND 1.8B. CPL was around VND 2.7M and paid CAC around VND 12M, with only about 25 appointments booked for the next quarter. After layoffs, the team was down to 11. Services were fragmented and online interest was not turning into visits.</span></p><ul class="dn dn-in"><li><span class="vi">Từ tháng thứ 2, duy trì đến khi kết thúc nhiệm kỳ. Chi phí quảng cáo khoảng 24% doanh thu ở tháng đỉnh.</span><span class="en">From month two until the end of my tenure. Ad spend was about 24% of revenue in the peak month.</span></li><li><span class="vi">Paid CAC = chi phí quảng cáo ÷ số khách mới đến từ quảng cáo, chưa gồm chi phí nhân sự. Tăng trưởng đạt trước mùa cao điểm, có cả tháng 7 âm lịch.</span><span class="en">Paid CAC = ad spend ÷ new customers acquired through ads, excluding staff costs. Growth came before the peak season, including the slow seventh lunar month.</span></li></ul></div></details>
+          <details class="x"><summary><span class="vi">Điều rút ra</span><span class="en">Takeaway</span></summary><div class="body"><p><span class="vi">Khi phễu chưa khớp với thị trường và dịch vụ chưa được đóng gói rõ ràng, rất khó tiếp cận đúng khách hàng, và tăng ngân sách lúc đó chỉ làm tăng chi phí. Đội được mở rộng chủ yếu ở content và telesale, tức khâu tạo niềm tin và khâu chuyển đổi, không chỉ ở người chạy quảng cáo.</span><span class="en">When the funnel does not fit the market and services are not clearly packaged, the right customers are hard to reach, and more budget only means more cost. The team grew mainly in content and telesales, where trust and conversion happen, not just in ad operators.</span></p></div></details>
+        </div>
+      </article>
+
+      <article class="case" id="case-sante">
+        <div class="ch">
+          <div class="ci">
+            <p class="meta"><span class="vi">Bệnh viện Sante · Trưởng phòng Marketing · 03/2026 – 08/2026</span><span class="en">Sante Hospital · Head of Marketing · Mar 2026 – Aug 2026</span></p>
+            <h3><span class="vi">Từ phụ thuộc một chuyên gia đến tăng trưởng theo chuyên khoa</span><span class="en">From reliance on one star doctor to specialty-led growth</span></h3>
+            <div class="rows">
+              <div class="row"><div class="lab"><span><span class="vi">Lượt khám chấn thương chỉnh hình / bác sĩ / ngày</span><span class="en">Orthopedic visits / doctor / day</span></span><em><span class="vi">2–2,7×</span><span class="en">2–2.7×</span></em></div><div class="track"><div class="b0" style="width:38%">3</div><div class="b1" style="width:100%">6–8</div></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Chi phí quảng cáo / doanh thu</span><span class="en">Ad spend / revenue</span></span><em>&lt; 5%</em></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">CPL trung bình các khoa</span><span class="en">CPL, average across departments</span></span><em><span class="vi">300–500 ngàn</span><span class="en">VND 300–500K</span></em></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Nha khoa mở mới: đón khách quốc tế ngay giai đoạn đầu</span><span class="en">New dental service: international patients from the first months</span></span><em><span class="vi">Philippines, Úc, Anh</span><span class="en">Philippines, Australia, UK</span></em></div></div>
+            </div>
+          </div>
+          <figure class="cdg">
+            <p class="cdg-k"><span class="vi">Người bệnh biết đến bệnh viện qua đâu</span><span class="en">How patients come to know the hospital</span></p>
+            <div class="sw">
+              <p class="sw-t"><span class="vi">Trước</span><span class="en">Before</span></p>
+              <div class="sw-r one"><span><span class="vi">Một chuyên gia cố vấn đầu ngành</span><span class="en">One senior consultant</span></span></div>
+              <p class="sw-h"><span class="vi">Bệnh viện</span><span class="en">Hospital</span></p>
+            </div>
+            <div class="sw af">
+              <p class="sw-t"><span class="vi">Sau</span><span class="en">After</span></p>
+              <div class="sw-r"><span><span class="vi">Chuyên gia cố vấn</span><span class="en">Senior consultant</span></span><span><span class="vi">Bác sĩ trực tiếp điều trị</span><span class="en">Treating doctors</span></span><span><span class="vi">Từng chuyên khoa</span><span class="en">Each specialty</span></span></div>
+              <p class="sw-h"><span class="vi">Bệnh viện</span><span class="en">Hospital</span></p>
+            </div>
+            <figcaption><span class="vi">Sơ đồ khái quát, không thể hiện tỷ lệ nguồn khách.</span><span class="en">Simplified view, not to scale.</span></figcaption>
+          </figure>
+        </div>
+        <div class="cf">
+          <p class="diff"><b><span class="vi">Điểm khác biệt.</span><span class="en">What set it apart.</span></b> <span class="vi">Xây nhận diện cho các bác sĩ trực tiếp điều trị, song song với vai trò của chuyên gia cố vấn. Doanh thu tăng đúng chuyên khoa và bền vững hơn.</span><span class="en">Built recognition for the treating physicians alongside the senior consultant, so growth came from the right specialties on a sturdier footing.</span></p>
+          <details class="x"><summary><span class="vi">Tôi đã làm</span><span class="en">What I did</span></summary><div class="body">
+            <p class="grp"><b><span class="vi">Đã triển khai, tạo ra kết quả ở trên</span><span class="en">Delivered, behind the results above</span></b></p><ul>
+            <li><span class="vi"><b>Chuyển trọng tâm từ marketing dịch vụ sang medical marketing</b>, dựa trên uy tín khoa học và bằng chứng chuyên môn</span><span class="en"><b>Shifted from service marketing to medical marketing</b> grounded in scientific credibility and clinical evidence</span></li>
+            <li><span class="vi"><b>Định vị thương hiệu bệnh viện và thương hiệu bác sĩ phẫu thuật</b> (<abbr title="Healthcare Professional branding: xây thương hiệu cá nhân cho bác sĩ">HCP branding</abbr>)</span><span class="en"><b>Positioned the hospital brand and its surgeons</b>' personal brands (HCP branding)</span></li>
+            <li><span class="vi"><b>Dựng lại hệ thống quảng cáo</b> hướng tới trải nghiệm khách hàng, xen kẽ nội dung về bác sĩ điều trị và từng chuyên khoa</span><span class="en"><b>Rebuilt advertising</b> around patient experience, featuring treating doctors and each specialty</span></li>
+            <li><span class="vi"><b>Tổ chức sự kiện y khoa</b>, sự kiện với đối tác trong và ngoài nước, truyền hình trực tiếp từ phòng mổ theo quy trình đồng ý của bệnh viện</span><span class="en"><b>Organized medical and partner events</b>, including live broadcasts from the operating room under the hospital's consent process</span></li>
+            <li><span class="vi"><b>Phối hợp mở nha khoa</b> cho khách trong và ngoài nước</span><span class="en"><b>Co-launched dental services</b> for domestic and overseas patients</span></li>
+          </ul>
+            <p class="grp"><b><span class="vi">Đã thiết lập, đang vận hành khi bàn giao</span><span class="en">Set up and running at handover</span></b></p><ul>
+            <li><span class="vi"><b>Làm lại danh mục dịch vụ theo hướng GEO</b>, xây điểm khác biệt riêng, tuân thủ luật quảng cáo và quy định y tế</span><span class="en"><b>Rebuilt the service portfolio</b> with a GEO approach and compliant differentiators</span></li>
+            <li><span class="vi"><b>Tối ưu SLA</b> cho khám, điều trị và nuôi bệnh; tham gia quản trị CRM và xây dựng HIS</span><span class="en"><b>Optimized SLAs</b> across consultation, treatment and inpatient stay; contributed to the CRM and HIS build-out</span></li>
+            <li><span class="vi"><b>Mở rộng hợp tác với phòng khám liên tỉnh</b></span><span class="en"><b>Partnerships with clinics in other provinces</b></span></li>
+            <li><span class="vi"><b>Đóng gói dịch vụ khám sức khỏe</b> cho cá nhân và doanh nghiệp; thiết lập KPI và cơ chế đánh giá cho phòng marketing</span><span class="en"><b>Packaged health check-ups</b> for individuals and companies; set up KPIs and reviews for the marketing department</span></li>
+          </ul></div></details>
+          <details class="x"><summary><span class="vi">Bối cảnh và cách tính số</span><span class="en">Context and how figures are counted</span></summary><div class="body"><p><span class="vi">Khoa thẩm mỹ chưa có nguồn khách ổn định, chưa có nha khoa. Doanh thu chính đến từ khoa chấn thương chỉnh hình và phụ thuộc nhiều vào uy tín của một chuyên gia cố vấn đầu ngành. Người dân trong khu vực chưa nhận diện rõ vai trò của bệnh viện và đội ngũ bác sĩ.</span><span class="en">The aesthetics department had no steady patient flow and there was no dental service. Most revenue came from orthopedics and relied heavily on one senior consultant's reputation. Local residents had little awareness of the hospital or its doctors.</span></p><ul class="dn dn-in"><li><span class="vi">Số liệu do cá nhân tổng hợp. Doanh thu và tỷ lệ chuyển đổi chi tiết không công bố theo cam kết bảo mật với đơn vị.</span><span class="en">Figures compiled personally. Revenue and detailed conversion data are withheld under a confidentiality commitment.</span></li></ul></div></details>
+          <details class="x"><summary><span class="vi">Điều rút ra</span><span class="en">Takeaway</span></summary><div class="body"><p><span class="vi">Bệnh viện phụ thuộc vào một chuyên gia là một rủi ro kinh doanh. Khi người bệnh biết đến bác sĩ trực tiếp điều trị, lượt khám tăng mà không phải tăng mạnh ngân sách.</span><span class="en">Dependence on one star doctor is a business risk. When patients know their treating doctors, visits grow without a large budget increase.</span></p></div></details>
+        </div>
+      </article>
+
+      <article class="case" id="case-speclife">
+        <div class="ch">
+          <div class="ci">
+            <p class="meta"><span class="vi">Dược phẩm Speclife · Cổ đông sáng lập · 06/2022 – 07/2025</span><span class="en">Speclife Pharmaceuticals · Co-founding shareholder · Jun 2022 – Jul 2025</span></p>
+            <h3><span class="vi">Từ một kênh Facebook đắt đỏ sang hệ sinh thái sản phẩm đa kênh</span><span class="en">From one costly Facebook channel to a multichannel product ecosystem</span></h3>
+            <div class="rows">
+              <div class="row"><div class="lab"><span><span class="vi">Doanh thu trung bình mỗi tháng</span><span class="en">Average monthly revenue</span></span><em>~2×</em></div><div class="track"><div class="b0" style="width:50%"><span class="vi">500–700 triệu</span><span class="en">VND 500–700M</span></div><div class="b1" style="width:100%"><span class="vi">~1,2 tỷ</span><span class="en">~VND 1.2B</span></div></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Số mã hàng (SKU)</span><span class="en">Number of SKUs</span></span><em>+75%</em></div><div class="track"><div class="b0" style="width:57%">32</div><div class="b1" style="width:100%">56</div></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Doanh thu sàn TMĐT / tháng (đỉnh 2023)</span><span class="en">E-commerce revenue / month (2023 peak)</span></span><em><span class="vi">500 triệu</span><span class="en">VND 500M</span></em></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Chi phí marketing / doanh thu</span><span class="en">Marketing cost / revenue</span></span><em>&lt; 5%</em></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Hệ bọt vệ sinh, tổng giai đoạn</span><span class="en">Hygiene foam line, total period</span></span><em><span class="vi">200.000+ sản phẩm</span><span class="en">200,000+ units</span></em></div></div>
+            </div>
+          </div>
+          <figure class="ph" data-src="case-speclife.jpg" data-alt="Sản phẩm Speclife"></figure>
+        </div>
+        <div class="cf">
+          <p class="diff"><b><span class="vi">Điểm khác biệt.</span><span class="en">What set it apart.</span></b> <span class="vi">Một chiến lược xuyên suốt từ sản phẩm đến kênh phân phối: phân tầng danh mục, tuân thủ quy định từng kênh và sàn, giữ chi phí marketing dưới 5% doanh thu.</span><span class="en">One strategy from product to distribution: a tiered portfolio, compliance with each channel's rules, and marketing costs held under 5% of revenue.</span></p>
+          <details class="x"><summary><span class="vi">Tôi đã làm</span><span class="en">What I did</span></summary><div class="body"><ul>
+            <li><span class="vi"><b>Xây phân phối đa kênh</b>: nhà thuốc, phòng khám và kênh bác sĩ (mẹ và bé, điều trị và hỗ trợ điều trị), sàn thương mại điện tử</span><span class="en"><b>Built multichannel distribution</b>: pharmacies, clinics and physician channels (mother &amp; baby, treatment and supportive care), plus marketplaces</span></li>
+            <li><span class="vi"><b>Mở dòng sản phẩm mới</b>, đăng ký tên và nhãn hiệu đúng quy định</span><span class="en"><b>Launched new lines</b> and registered names and trademarks properly</span></li>
+            <li><span class="vi"><b>Xây hệ sinh thái</b> cho mẹ và bé, người cao tuổi, nam nữ trung niên</span><span class="en"><b>Built ecosystems</b> for mothers and babies, older adults and middle-aged adults</span></li>
+            <li><span class="vi"><b>Nghiên cứu, phát triển dòng bọt vệ sinh</b> không cồn, không cần rửa lại bằng nước</span><span class="en"><b>Hygiene foam line</b>: alcohol-free, no rinse needed</span></li>
+            <li><span class="vi"><b>Phân tầng danh mục</b>: sản phẩm chủ lực, sản phẩm phễu, sản phẩm biên lợi nhuận cao</span><span class="en"><b>Tiered the portfolio</b> into hero, entry and high-margin products</span></li>
+            <li><span class="vi"><b>Làm việc với nhà máy gia công (OEM)</b> từ công thức, hương liệu đến bao bì</span><span class="en"><b>Worked with OEM manufacturers</b> on formulation, fragrance and packaging</span></li>
+          </ul></div></details>
+          <details class="x"><summary><span class="vi">Bối cảnh và cách tính số</span><span class="en">Context and how figures are counted</span></summary><div class="body"><p><span class="vi">Chưa có kênh sàn thương mại điện tử. Facebook là kênh quảng cáo duy nhất và chi phí rất cao. Ít mã hàng, chưa có hệ sinh thái để bán chéo và bán thêm. Chỉ tập trung thị trường miền Đông.</span><span class="en">No marketplace presence. Facebook was the only, very costly, ad channel. A small range with no ecosystem for cross-selling, and sales limited to the Southeast region.</span></p><ul class="dn dn-in"><li><span class="vi">Chưa gồm chiết khấu cho nhà thuốc, phòng khám, bác sĩ. Khoản này hạch toán vào chi phí bán hàng.</span><span class="en">Excludes discounts to pharmacies, clinics and doctors, which are booked as sales costs.</span></li><li><span class="vi">06/2022 – 05/2023: điều hành trực tiếp, đội 12 người · 05/2023 – 07/2025: cổ đông không điều hành · thoái vốn 07/2025.</span><span class="en">Jun 2022 – May 2023: hands-on lead, 12-person team · May 2023 – Jul 2025: non-executive shareholder · exited Jul 2025.</span></li></ul></div></details>
+          <details class="x"><summary><span class="vi">Điều rút ra</span><span class="en">Takeaway</span></summary><div class="body"><p><span class="vi">Nền tảng được xây đúng thì vẫn chạy khi người xây đã rút khỏi vai trò điều hành. Doanh nghiệp tiếp tục tăng trưởng ổn định đến khi tôi thoái vốn.</span><span class="en">A well-built foundation keeps working after its builder steps back. The company kept growing steadily until I exited.</span></p></div></details>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>

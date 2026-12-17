@@ -1,0 +1,61 @@
+<!-- ============ HÀNH TRÌNH SỰ NGHIỆP ============ -->
+<style>
+.lanes{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.lane{--c:var(--act);padding:20px;background:var(--card);border:1px solid var(--line)}
+.lane.side{--c:var(--blue);background:var(--side);border-color:transparent}
+.lane>h3{font-size:26px;color:var(--c)}
+.lane>p{margin:2px 0 14px;font-size:14px;color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--c)}
+.tl>li{position:relative;padding:0 0 14px 20px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;background:var(--card);border:3px solid var(--c);border-radius:50%}
+.tl .y{display:block;font-weight:700;color:var(--c);font-size:14px}
+.tl .t{display:block;font-size:16px;font-weight:700;line-height:1.35}
+.tl .o{display:block;color:var(--mute);font-size:14px}
+.tl .d{display:block;font-size:14px;margin-top:2px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;border-top:2px solid var(--ink);padding-top:18px}
+.edu h3{font-size:24px;margin-bottom:8px}
+.edu ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+@media(max-width:860px){.lanes,.edu{grid-template-columns:1fr}}
+@media(max-width:600px){.tl .d{display:none}.tl>li{padding-bottom:10px}}
+</style>
+<section class="band soft" id="hanh-trinh">
+  <div class="wrap">
+    <h2><span class="vi">Hành trình</span><span class="en">Career</span></h2>
+    <div class="lanes">
+      <div class="lane"><h3><span class="vi">Công việc chính</span><span class="en">Core roles</span></h3><p><span class="vi">Vị trí toàn thời gian</span><span class="en">Full-time positions</span></p>
+        <ol class="tl">
+          <li><span class="y"><span class="vi">2026 – nay</span><span class="en">2026 – present</span></span><span class="t"><span class="vi">Tư vấn marketing độc lập</span><span class="en">Independent marketing consultant</span></span><span class="o"><span class="vi">Phòng khám và viện thẩm mỹ tại TP.HCM</span><span class="en">Clinics and aesthetic institutes, Ho Chi Minh City</span></span></li>
+          <li><span class="y">2026</span><span class="t"><span class="vi">Trưởng phòng Marketing</span><span class="en">Head of Marketing</span></span><span class="o"><span class="vi">Bệnh viện Sante</span><span class="en">Sante Hospital</span></span><span class="d"><span class="vi">Medical marketing, thương hiệu bác sĩ, mở nha khoa đón khách quốc tế.</span><span class="en">Medical marketing, doctor branding, dental launch for international patients.</span></span></li>
+          <li><span class="y">2025 – 2026</span><span class="t"><span class="vi">Trưởng phòng Marketing</span><span class="en">Head of Marketing</span></span><span class="o"><span class="vi">Bệnh viện Á Âu</span><span class="en">Á Âu Hospital</span></span><span class="d"><span class="vi">Tái cấu trúc dịch vụ, phễu giá 4 tầng và đội ngũ sau đợt cắt giảm.</span><span class="en">Restructured services, a 4-tier pricing funnel and the team after layoffs.</span></span></li>
+          <li><span class="y">2024 – 2025</span><span class="t"><span class="vi">Trưởng phòng Marketing kiêm Quản lý phòng khám</span><span class="en">Head of Marketing and Clinic Manager</span></span><span class="o"><span class="vi">Phòng khám Thẩm mỹ Dr. Đắc Quang</span><span class="en">Dr. Đắc Quang Aesthetic Clinic</span></span><span class="d"><span class="vi">Vận hành phòng khám mới, xây thương hiệu cá nhân cho bác sĩ.</span><span class="en">Launched a new clinic and built the surgeon's personal brand.</span></span></li>
+          <li><span class="y">2023 – 2024</span><span class="t"><span class="vi">Trưởng phòng Marketing</span><span class="en">Head of Marketing</span></span><span class="o"><span class="vi">Phòng khám Thẩm mỹ Dr. Nguyên Giáp</span><span class="en">Dr. Nguyên Giáp Aesthetic Clinic</span></span><span class="d"><span class="vi">Quản lý tổng ngân sách marketing 1,5 tỷ mỗi tháng, đội 12 người.</span><span class="en">Managed a VND 1.5B monthly marketing budget and a 12-person team.</span></span></li>
+          <li><span class="y">2022 – 2023</span><span class="t"><span class="vi">Cổ đông sáng lập, điều hành Marketing và phát triển kênh</span><span class="en">Co-founding shareholder, Head of Marketing &amp; Channels</span></span><span class="o"><span class="vi">Dược phẩm Speclife</span><span class="en">Speclife Pharmaceuticals</span></span><span class="d"><span class="vi">Xây phân phối đa kênh và sàn TMĐT, đội 12 người.</span><span class="en">Built multichannel and marketplace distribution, 12-person team.</span></span></li>
+          <li><span class="y">2020 – 2022</span><span class="t"><span class="vi">Quản lý cơ sở kiêm vận hành Marketing</span><span class="en">Branch Manager and Marketing Operations Lead</span></span><span class="o"><span class="vi">Bệnh viện Thẩm mỹ Saigon Young</span><span class="en">Saigon Young Aesthetic Hospital</span></span><span class="d"><span class="vi">Vận hành cơ sở TP.HCM 14 nhân sự.</span><span class="en">Ran the 14-person HCMC branch.</span></span></li>
+          <li><span class="y">2018 – 2020</span><span class="t"><span class="vi">Marketing thương hiệu, Đại sứ thương hiệu</span><span class="en">Brand Marketing and Brand Ambassador</span></span><span class="o">Khaan International Clinic</span><span class="d"><span class="vi">Nhân viên xuất sắc năm 2019.</span><span class="en">Employee of the Year 2019.</span></span></li>
+          <li><span class="y">2016 – 2017</span><span class="t">Branding Marketing</span><span class="o"><span class="vi">Công ty CP Dịch vụ và Y tế Maia-Maia</span><span class="en">Maia-Maia Healthcare Services JSC</span></span></li>
+        </ol>
+      </div>
+      <div class="lane side"><h3><span class="vi">Dự án ngoài giờ</span><span class="en">Outside projects</span></h3><p><span class="vi">Không trùng thời gian làm việc chính</span><span class="en">Outside core working hours</span></p>
+        <ol class="tl">
+          <li><span class="y">2025</span><span class="t"><span class="vi">Kênh TikTok cá nhân</span><span class="en">Personal TikTok channel</span></span><span class="o"><span class="vi">Thử nghiệm nội dung y tế và thẩm mỹ, đã tạm dừng</span><span class="en">Healthcare and aesthetics content test, now paused</span></span></li>
+          <li><span class="y">2023 – 2025</span><span class="t"><span class="vi">Cổ đông không điều hành</span><span class="en">Non-executive shareholder</span></span><span class="o"><span class="vi">Dược phẩm Speclife, đã thoái vốn</span><span class="en">Speclife Pharmaceuticals, exited</span></span></li>
+          <li><span class="y">2020 – 2025</span><span class="t"><span class="vi">Dự án cá nhân CSup.vn</span><span class="en">Personal project CSup.vn</span></span><span class="o"><span class="vi">Chuyển đổi số, ERP, CRM. Đã đóng</span><span class="en">Digital transformation, ERP, CRM. Closed</span></span></li>
+          <li><span class="y"><span class="vi">2019 – nay</span><span class="en">2019 – present</span></span><span class="t"><span class="vi">Sáng lập hai trang ẩm thực</span><span class="en">Founder of two food pages</span></span><span class="o"><span class="vi">Mỗi trang một nhân sự vận hành; tôi quản lý hợp đồng với agency và các thương hiệu F&amp;B</span><span class="en">One operator per page; I manage contracts with agencies and F&amp;B brands</span></span></li>
+          <li><span class="y">2017 – 2018</span><span class="t"><span class="vi">Phát triển sản phẩm công nghệ</span><span class="en">Technology product development</span></span><span class="o">Top 10 Startup Việt 2018</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="edu">
+      <div><h3><span class="vi">Học vấn</span><span class="en">Education</span></h3><ul>
+        <li><span class="vi">Cử nhân Tâm lý học (2025 – 2027), ĐH Khoa học Xã hội và Nhân văn, ĐHQG TP.HCM</span><span class="en">Bachelor of Psychology (2025 – 2027), University of Social Sciences and Humanities, VNU-HCM</span></li>
+        <li><span class="vi">Cử nhân Kiến trúc (2011 – 2016), Viện Đại học Mở Hà Nội</span><span class="en">Bachelor of Architecture (2011 – 2016), Hanoi Open University</span></li>
+      </ul></div>
+      <div><h3><span class="vi">Đào tạo</span><span class="en">Training</span></h3><ul>
+        <li><span class="vi">Hệ thống đào tạo nhân sự nội bộ trong doanh nghiệp, ThS. Phạm Thu Thủy (2018)</span><span class="en">Building In-House Staff Training Systems, Phạm Thu Thủy, MSc (2018)</span></li>
+        <li><span class="vi">Lãnh đạo và quản trị điều hành thời đại 4.0, TS. Alok Bharadwaj (2018)</span><span class="en">Leadership and Executive Management in the 4.0 Era, Dr. Alok Bharadwaj (2018)</span></li>
+        <li><span class="vi">Trí tuệ cảm xúc, TS. Lê Thẩm Dương (2017)</span><span class="en">Emotional Intelligence, Dr. Lê Thẩm Dương (2017)</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>

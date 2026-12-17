@@ -1,0 +1,126 @@
+<section class="band mh">
+  <div class="wrap">
+    <p class="crumb"><a href="./" data-home>Trần Xuân Hiếu</a> / <a href="@m:hub">{{Phương pháp||Methods}}</a> / {{Tăng trưởng và đo lường||Growth and measurement}}</p>
+    <h1>{{Tăng trưởng và đo lường||Growth and measurement}}</h1>
+    <p class="lead">{{Ba framework để ngân sách quảng cáo đi theo doanh số, không đi theo số tin nhắn. Số trên trang là số minh họa, anh/chị đổi được ở mô hình tính thử.||Three frameworks that tie ad budget to revenue rather than message counts. Figures are illustrative; you can change them in the calculator.}}</p>
+    <!--@SUBNAV-->
+  </div>
+</section>
+
+<section class="band mb">
+  <div class="wrap">
+
+    <article class="fw" id="phieu-tinh-nguoc">
+      <div class="kk">Framework 03 · {{Đo lường||Measurement}}</div>
+      <h2>{{Phễu 6 tầng đo bằng số chất lượng, tính ngược từ doanh số||A 6-level funnel counted in quality numbers, worked back from revenue}}</h2>
+      <p class="tll">{{Tóm tắt nhanh||At a glance}}</p><div class="tldr"><div class="t1"><p class="th">{{Vấn đề||Problem}}</p><p>{{Lead tính bằng tin nhắn, dễ làm đẹp và không nói gì về tiền.||Leads counted as messages are easy to inflate and say nothing about money.}}</p></div><div class="t2"><p class="th">{{Cách làm||Approach}}</p><p>{{Tách 6 tầng từ tin nhắn tới đến cửa, nghiệm thu bằng số chất lượng, tính ngược từ doanh số ra số cần ở từng tầng.||Split 6 levels from message to check-in, sign off on quality numbers, and work back from revenue to each level.}}</p></div><div class="t3"><p class="th">{{Đầu ra||Outcome}}</p><p>{{Một con số nghiệm thu duy nhất và chỉ tiêu từng bước, tính được trước khi chi.||One sign-off metric and a target per step, known before any spend.}}</p></div><div class="t4"><p class="th">{{Năng lực||Skills}}</p><ul><li>{{Unit economics||Unit economics}}</li><li>{{Thiết kế KPI||KPI design}}</li><li>{{Đo lường phễu||Funnel measurement}}</li></ul></div></div>
+      <div class="calc c2" id="calc">
+        <div class="cmode" role="radiogroup"><label><input type="radio" name="mode" value="back" checked><span>{{Tính ngược từ mục tiêu||Back from target}}</span></label><label><input type="radio" name="mode" value="fwd"><span>{{Tính xuôi từ ngân sách||Forward from budget}}</span></label></div>
+        <div class="cin">
+          <p class="cih">{{1. Số đầu vào||1. Inputs}}</p>
+          <div class="ibasis" role="radiogroup" aria-labelledby="ibl"><span id="ibl">{{Nhập chi phí theo||Enter cost as}}</span><label><input type="radio" name="basis" value="cpp" checked><span>{{1 số chất lượng||per quality number}}</span></label><label><input type="radio" name="basis" value="bud"><span>{{tổng ngân sách||total budget}}</span></label></div>
+          <div class="ig ig1">
+            <label class="ir" data-show="rev"><span class="ilab">{{Doanh thu mục tiêu tháng||Monthly revenue target}}</span><input type="number" inputmode="decimal" data-k="rev" value="2000" min="0" step="100"><span class="iu">{{triệu đồng||VND M}}</span></label>
+            <label class="ir" data-show="bud"><span class="ilab">{{Ngân sách quảng cáo tháng||Monthly ad budget}}</span><input type="number" inputmode="decimal" data-k="bud" value="270" min="0" step="10"><span class="iu">{{triệu đồng||VND M}}</span></label>
+            <label class="ir"><span class="ilab">{{Giá trị trung bình 1 ca||Average case value}}</span><input type="number" inputmode="decimal" data-k="bill" value="40" min="0" step="1"><span class="iu">{{triệu đồng||VND M}}</span></label>
+            <label class="ir" data-show="cpp"><span class="ilab">{{Chi phí 1 số chất lượng||Cost per quality number}}</span><input type="number" inputmode="decimal" data-k="cpp" value="800" min="0" step="50"><span class="iu">{{ngàn đồng||VND k}}</span></label>
+            <label class="ir"><span class="ilab">{{Tỷ trọng ca đến từ quảng cáo||Share of cases from ads}}</span><input type="number" inputmode="decimal" data-k="ads" value="70" min="0" step="5"><span class="iu">%</span></label>
+          </div>
+          <p class="cih">{{2. Tỷ lệ chuyển đổi||2. Conversion rates}}</p>
+          <div class="ig ig2">
+            <label class="ir"><span class="ino">①</span><span class="ilab">{{Tin nhắn → Tin nhắn chất lượng||Message → Quality message}}</span><input type="number" inputmode="decimal" data-k="qm" value="60" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">②</span><span class="ilab">{{Tin chất lượng → Số (data, QR)||Quality message → Number}}</span><input type="number" inputmode="decimal" data-k="m2p" value="50" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">③</span><span class="ilab">{{Số → Số chất lượng||Number → Quality number}}</span><input type="number" inputmode="decimal" data-k="qp" value="60" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">④</span><span class="ilab">{{Số chất lượng → Booking||Quality number → Booking}}</span><input type="number" inputmode="decimal" data-k="bk" value="25" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">⑤</span><span class="ilab">{{Booking → Đến cửa||Booking → Check-in}}</span><input type="number" inputmode="decimal" data-k="show" value="60" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">⑥</span><span class="ilab">{{Đến cửa → Chốt ca||Check-in → Case}}</span><input type="number" inputmode="decimal" data-k="close" value="70" min="0" max="100" step="1"><span class="iu">%</span></label>
+          </div>
+        </div>
+        <div class="cout" aria-live="polite">
+          <p class="cih">{{3. Kết quả từng tầng||3. Each stage}}</p>
+          <div class="fun">
+            <div class="fr f1"><div class="fl"><b>{{Tin nhắn||Messages}}</b><span>{{Mọi tin nhắn vào trang, gồm cả tin rác||Every message in, spam included}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="msgs">0</b><span>{{tin||msgs}}</span></div><p class="fx"><b data-c="msgs">0</b><span data-r="msgs"></span><span data-t="msgs"></span></p></div><div class="fr f2"><div class="fl"><b>{{Tin nhắn chất lượng||Quality messages}}</b><span>{{Hỏi đúng dịch vụ đang quảng cáo||Asking about the advertised service}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="qmsgs">0</b><span>{{tin||msgs}}</span></div><p class="fx"><b data-c="qmsgs">0</b><span data-r="qmsgs"></span><span data-t="qmsgs"></span></p></div><div class="fr f3"><div class="fl"><b>{{Số điện thoại, data, mã QR||Phones, data, QR scans}}</b><span>{{Gồm cả số rác, số ít nhu cầu và số có nhu cầu||Junk, low-intent and real-intent numbers together}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="phones">0</b><span>{{số||numbers}}</span></div><p class="fx"><b data-c="phones">0</b><span data-r="phones"></span><span data-t="phones"></span></p></div><div class="fr f4"><div class="fl"><b>{{Số chất lượng||Quality numbers}}</b><span>{{Quan tâm dịch vụ, nghe máy hoặc trả lời tin nhắn liên quan||Interested, answers the call or replies about the service}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="qphones">0</b><span>{{số||numbers}}</span></div><p class="fx"><b data-c="qphones">0</b><span data-r="qphones"></span><span data-t="qphones"></span></p></div><div class="fr f5"><div class="fl"><b>{{Booking||Bookings}}</b><span>{{Đã chốt ngày giờ hẹn||A date and time agreed}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="book">0</b><span>{{lịch||bookings}}</span></div><p class="fx"><b data-c="book">0</b><span data-r="book"></span><span data-t="book"></span></p></div><div class="fr f6"><div class="fl"><b>{{Đến cửa||Check-ins}}</b><span>{{Khách có mặt tại cơ sở||The patient arrives}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="checkin">0</b><span>{{người||people}}</span></div><p class="fx"><b data-c="checkin">0</b><span data-r="checkin"></span><span data-t="checkin"></span></p></div>
+            <div class="fsplit"><div class="fa"><b data-o="acases">0</b><span>{{Ca từ quảng cáo||Cases from ads}}</span><em><span>{{Chi phí 1 ca||Cost per case}}</span> <b data-c="acases">0</b></em></div><div class="fb"><b data-o="rcases">0</b><span>{{Ca giới thiệu, khách cũ||Referral and returning}}</span><em>{{Không tính vào chi phí quảng cáo||Not charged to ad spend}}</em></div></div>
+          </div>
+          <div class="kp">
+            <div><b data-o="cases">0</b><span data-l="cases"></span></div>
+            <div><b data-o="money">0</b><span data-l="money"></span></div>
+            <div><b data-o="roas">0</b><span>{{ROAS phần quảng cáo||ROAS on ad cases}}</span></div>
+            <div><b data-c="acases">0</b><span>{{Chi phí 1 ca từ quảng cáo||Cost per ad-sourced case}}</span></div>
+          </div>
+          <p class="cih">{{4. So hai tầng bất kỳ||4. Compare any two stages}}</p>
+          <div class="cmp">
+            <label>{{Từ tầng||From}}<select data-s="a"><option value="msgs">{{Tin nhắn||Messages}}</option><option value="qmsgs">{{Tin nhắn chất lượng||Quality messages}}</option><option value="phones">{{Số điện thoại, data, mã QR||Phones, data, QR scans}}</option><option value="qphones">{{Số chất lượng||Quality numbers}}</option><option value="book">{{Booking||Bookings}}</option><option value="checkin">{{Đến cửa||Check-ins}}</option><option value="acases">{{Ca chốt từ quảng cáo||Ad-sourced cases}}</option></select></label>
+            <label>{{Đến tầng||To}}<select data-s="b"><option value="msgs">{{Tin nhắn||Messages}}</option><option value="qmsgs">{{Tin nhắn chất lượng||Quality messages}}</option><option value="phones">{{Số điện thoại, data, mã QR||Phones, data, QR scans}}</option><option value="qphones">{{Số chất lượng||Quality numbers}}</option><option value="book">{{Booking||Bookings}}</option><option value="checkin">{{Đến cửa||Check-ins}}</option><option value="acases">{{Ca chốt từ quảng cáo||Ad-sourced cases}}</option></select></label>
+            <div class="cmpo"><div><b data-p="rate">0</b><span>{{Tỷ lệ||Rate}}</span></div><div><b data-p="cost">0</b><span data-p="costl"></span></div><div><b data-p="mult">0</b><span>{{Chi phí tăng giữa hai tầng||Cost step-up}}</span></div></div>
+            <p class="cmps" data-p="say"></p>
+          </div>
+        </div>
+      </div>
+      <p class="mn">{{Số minh họa, không phải số của đơn vị nào. Phễu chỉ tính phần ca đến từ quảng cáo; ca giới thiệu và khách cũ có chỉ tiêu riêng, không chia vào ngân sách. Chi phí cho 1 lượt bằng ngân sách quảng cáo chia số lượng của tầng đó.||Illustrative, not any organization's data. The funnel covers ad-sourced cases only; referral and returning cases have their own target and are not charged to the budget. Cost per unit is the ad budget divided by that stage's count.}}</p>
+      <h3>{{Một số được tính là số chất lượng khi||A number counts as a quality number when it}}</h3>
+      <ul class="ok4">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{Đúng định dạng, không trùng trong 90 ngày||Is well-formed, no repeat in 90 days}}</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{Gọi được trong 3 lần, ở 3 khung giờ||Answers within 3 calls at 3 times}}</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{Đúng nhóm dịch vụ đang quảng cáo||Matches the service advertised}}</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{Không phải khách đang hoặc đã điều trị||Is not a current or past patient}}</li>
+      </ul>
+      <details class="x"><summary>{{Hai phễu chạy song song||Two funnels in parallel}}</summary><div class="body"><ul>
+        <li>{{Khách mới từ quảng cáo: giữ lượng số điện thoại, nâng tỷ lệ chốt tại cửa.||New patients from ads: hold phone volume, lift the close rate.}}</li>
+        <li>{{Khách cũ, giới thiệu, remarketing: có chỉ tiêu riêng, không chờ khách tự quay lại.||Past patients, referrals, remarketing: their own target.}}</li>
+        <li>{{Tách doanh số theo nguồn để không tính công khách cũ cho quảng cáo.||Revenue split by source so ads get no credit for returning patients.}}</li>
+      </ul></div></details>
+      <div class="res pend"><p class="rl">{{Nơi dùng||Where it is used}}</p><p>{{Dùng trong kế hoạch cho Bệnh viện Á Âu Q4/2026 và kế hoạch mẫu cho một viện thẩm mỹ tại TP.HCM. Khung này chưa gắn số liệu kết quả.||Used in the Á Âu Hospital Q4 2026 plan and a sample plan for an aesthetic institute in HCMC. No result figures are attached to this framework.}} <a href="@m:projects#vien-tham-my">{{Xem dự án →||See the project →}}</a></p></div>
+    </article>
+
+    <article class="fw" id="tran-chi-phi">
+      <div class="kk">Framework 04 · {{Kiểm soát ngân sách||Budget control}}</div>
+      <h2>{{Trần chi phí theo giá trị ca, 4 điều kiện dừng chi||Cost ceilings by case value, 4 stop rules}}</h2>
+      <p class="tll">{{Tóm tắt nhanh||At a glance}}</p><div class="tldr"><div class="t1"><p class="th">{{Vấn đề||Problem}}</p><p>{{Một mức chi phí chung cho mọi dịch vụ, ca 15 triệu và ca 60 triệu bị đối xử như nhau.||One cost target for every service treats a VND 15M case like a VND 60M one.}}</p></div><div class="t2"><p class="th">{{Cách làm||Approach}}</p><p>{{Trần mỗi số điện thoại tính từ giá trị ca, kèm 4 ngưỡng dừng chi.||A per-phone ceiling derived from case value, plus 4 stop thresholds.}}</p></div><div class="t3"><p class="th">{{Đầu ra||Outcome}}</p><p>{{Quyết định tăng, giảm, dừng chi dựa trên công thức thay vì cảm tính.||Decisions to raise, cut or stop spend come from a formula, not a hunch.}}</p></div><div class="t4"><p class="th">{{Năng lực||Skills}}</p><ul><li>{{Kiểm soát ngân sách||Budget control}}</li><li>{{Tối ưu quảng cáo||Ad optimization}}</li><li>{{Quản trị rủi ro tài khoản||Account risk}}</li></ul></div></div>
+      <!--@FLOW:tran_chi_phi-->
+      <p class="fml">{{Trần mỗi số điện thoại = Giá trị ca × Tỷ lệ số điện thoại thành ca ÷ ROAS mục tiêu||Max cost per phone = Case value × Phone-to-case rate ÷ Target ROAS}}</p>
+      <div class="bars">
+        <div class="r"><b>{{15 triệu||VND 15M}}</b><div class="bb"><span class="a" style="width:20%">315k</span><span class="b" style="width:25%">394k</span></div></div>
+        <div class="r"><b>{{25 triệu||VND 25M}}</b><div class="bb"><span class="a" style="width:33.3%">525k</span><span class="b" style="width:41.7%">656k</span></div></div>
+        <div class="r"><b>{{40 triệu||VND 40M}}</b><div class="bb"><span class="a" style="width:53.3%">840k</span><span class="b" style="width:66.7%">{{1.050k||1,050k}}</span></div></div>
+        <div class="r"><b>{{60 triệu||VND 60M}}</b><div class="bb"><span class="a" style="width:80%">{{1.260k||1,260k}}</span><span class="b" style="width:100%">{{1.575k||1,575k}}</span></div></div>
+      </div>
+      <div class="legend"><span><i></i>{{Trần ở ROAS 5||Ceiling at ROAS 5}}</span><span><i class="md"></i>{{Trần ở ROAS 4, khi mở phân khúc mới||Ceiling at ROAS 4, for a new segment}}</span><span>{{Minh họa: 15% số ra đến cửa, 70% đến cửa ra ca, tức 10,5% số thành ca.||Illustrative: 15% phone to check-in, 70% check-in to case, so 10.5% of phones become cases.}}</span></div>
+      <h3>{{Dừng chi khi chạm một trong 4 ngưỡng||Stop spending at any of 4 thresholds}}</h3>
+      <ul class="stop">
+        <li><b>130%</b>{{Chi phí mỗi số vượt 130% mục tiêu, 3 ngày liền||Cost per phone above 130% of target, 3 days running}}</li>
+        <li><b>&lt;70%</b>{{Số hợp lệ dưới 70% tổng số thu về||Valid share below 70% of phones collected}}</li>
+        <li><b>{{3,5||3.5}}</b>{{Một tệp xem quảng cáo quá 3,5 lần trong 7 ngày||One audience sees the ad over 3.5 times in 7 days}}</li>
+        <li><b>!</b>{{Tài khoản nhận cảnh cáo từ nền tảng||The ad account gets a platform warning}}</li>
+      </ul>
+      <p class="mn">{{Chạm ngưỡng thì nhóm quảng cáo đó giảm 50% ngân sách để rà soát, không tắt hẳn, để giữ dữ liệu học của thuật toán.||At a threshold, that ad set drops 50% for review rather than switching off, so the algorithm keeps its learning.}}</p>
+      <div class="res pend"><p class="rl">{{Nơi dùng||Where it is used}}</p><p>{{Dùng trong kế hoạch cho Bệnh viện Á Âu Q4/2026 và kế hoạch mẫu cho một viện thẩm mỹ tại TP.HCM. Khung này chưa gắn số liệu kết quả.||Used in the Á Âu Hospital Q4 2026 plan and a sample plan for an aesthetic institute in HCMC. No result figures are attached to this framework.}} <a href="@m:projects#vien-tham-my">{{Xem dự án →||See the project →}}</a></p></div>
+    </article>
+
+    <article class="fw" id="hai-cua-vao">
+      <div class="kk">Framework 05 · {{Mô hình tăng trưởng||Growth model}}</div>
+      <h2>{{Hai cửa vào, một điểm phân loại||Two entry doors, one sorting point}}</h2>
+      <p class="tll">{{Tóm tắt nhanh||At a glance}}</p><div class="tldr"><div class="t1"><p class="th">{{Vấn đề||Problem}}</p><p>{{Mọi dịch vụ dồn vào một trang gắn một bác sĩ: tệp bão hòa, lịch bác sĩ lấp bằng ca giá trị thấp.||Everything sits on one page tied to one doctor: the audience saturates, the diary fills with low-value cases.}}</p></div><div class="t2"><p class="th">{{Cách làm||Approach}}</p><p>{{Tách cửa theo tệp khách, phân loại ca ngay tin nhắn đầu, giữ ngày chuyên gia cho ca giá trị cao.||Split doors by audience, sort cases at the first message, keep expert days for high-value cases.}}</p></div><div class="t3"><p class="th">{{Đầu ra||Outcome}}</p><p>{{Lịch bác sĩ chính dành cho đúng ca, tệp mới mở mà không kéo tụt chuẩn cũ.||The lead doctor's time goes to the right cases; a new audience opens without dragging the old baseline.}}</p></div><div class="t4"><p class="th">{{Năng lực||Skills}}</p><ul><li>{{Phân khúc khách hàng||Segmentation}}</li><li>{{Thiết kế phễu||Funnel design}}</li><li>{{Vận hành lịch bác sĩ||Doctor scheduling}}</li></ul></div></div>
+      <div class="doors">
+        <div><h3>{{Cửa chuyên gia||Expert door}}</h3><dl><dt>{{Tệp||Audience}}</dt><dd>{{28–45 tuổi, ca sửa, ca khó||28–45, revisions, complex cases}}</dd><dt>{{Nói về||Message}}</dt><dd>{{Bác sĩ, kinh nghiệm, bảo hành||Doctor, experience, warranty}}</dd><dt>{{Ngưỡng||Bar}}</dt><dd>ROAS 5</dd></dl></div>
+        <div class="b"><h3>{{Cửa phổ thông||Standard door}}</h3><dl><dt>{{Tệp||Audience}}</dt><dd>{{18–27 tuổi, làm lần đầu||18–27, first-timers}}</dd><dt>{{Nói về||Message}}</dt><dd>{{Kết quả tự nhiên, trả góp, hồi phục||Natural results, instalments, recovery}}</dd><dt>{{Ngưỡng||Bar}}</dt><dd>{{ROAS 4, phân khúc mới||ROAS 4, new segment}}</dd></dl></div>
+      </div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="sortpt"><b>{{Phân loại tại tin nhắn đầu tiên||Sorted at the first message}}</b>{{Báo khách ngay lúc tư vấn, không để tới lúc đến cửa||Patients told during the consult, not at check-in}}</div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="outs">
+        <div><b>{{Ngày chuyên gia, 2 ngày mỗi tuần||Expert days, 2 a week}}</b>{{Ca giá trị cao, ca sửa, ca khó||High-value, revision, complex cases}}</div>
+        <div><b>{{Lịch ê-kíp||Team diary}}</b>{{Các ca còn lại, gói giá vào, trả góp||Everything else, entry packages, instalments}}</div>
+      </div>
+      <ul class="ru">
+        <li><b>{{Khách muốn chuyên gia vẫn có lối||A path to the expert}}</b>{{Nâng lên gói chuyên gia, hoặc bác sĩ ê-kíp làm và chuyên gia duyệt kế hoạch.||Upgrade, or a team doctor operates with the expert approving the plan.}}</li>
+        <li><b>{{Không so hai cửa với nhau||Never compare the doors}}</b>{{Khác tệp, khác dịch vụ, nên mỗi cửa chỉ so với chuẩn của chính nó.||Different audiences and services; each is judged on its own baseline.}}</li>
+        <li><b>{{Chỉ nhắm từ 18 tuổi||Adults only}}</b>{{Cửa phổ thông không nhắm người dưới 18 tuổi.||The standard door targets 18+ only.}}</li>
+      </ul>
+      <div class="res pend"><p class="rl">{{Nơi dùng||Where it is used}}</p><p>{{Dùng trong kế hoạch mẫu cho một viện thẩm mỹ tại TP.HCM. Khung này chưa gắn số liệu kết quả.||Used in a sample plan for an aesthetic institute in HCMC. No result figures are attached to this framework.}} <a href="@m:projects#vien-tham-my">{{Xem dự án →||See the project →}}</a></p></div>
+    </article>
+
+    <!--@NEXTP-->
+    <!--@ENDCTA-->
+  </div>
+</section>

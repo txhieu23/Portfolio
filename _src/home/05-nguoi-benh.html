@@ -1,0 +1,33 @@
+<!-- ============ HÀNH TRÌNH NGƯỜI BỆNH ============ -->
+<style>
+.jr{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.jr li{background:var(--card);border-top:6px solid var(--ac);padding:16px;display:flex;flex-direction:column;gap:6px}
+.jr li.pt{border-top-color:var(--med);background:var(--medsoft)}
+.jr .n{font-size:13px;font-weight:700;color:var(--mute)}
+.jr .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;background:var(--acf);color:#fff}
+.jr li.pt .tag{background:var(--medf);color:#fff}
+.jr h3{font-size:24px}
+.jr p{margin:0;font-size:14px;color:var(--mute)}
+.jr .m{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.jr .m strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.05;color:var(--ac)}
+.jr li.pt .m strong{color:var(--med)}
+.jr-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.jr-legend>span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--acf)}
+.jr-legend>span.p::before{background:var(--med)}
+@media(max-width:1000px){.jr{grid-template-columns:1fr;gap:0;border-left:3px solid var(--line);margin-left:6px}.jr li{border-top:0;border-left:6px solid var(--ac);margin:0 0 10px -4.5px}.jr li.pt{border-left-color:var(--med)}.jr li{padding:12px 14px;gap:4px}.jr h3{font-size:22px}.jr .m{margin-top:4px;padding-top:6px}.jr .m strong{font-size:26px}}
+</style>
+<section class="band" id="nguoi-benh">
+  <div class="wrap">
+    <h2><span class="vi">Hành trình người bệnh</span><span class="en">The patient journey</span></h2>
+    <p class="lead"><span class="vi">Một người vừa là khách hàng, vừa là người bệnh, và vai trò đó đổi theo từng chặng. Tôi đặt nội dung, quy trình và chỉ số theo đúng vai trò ở mỗi chặng.</span><span class="en">The same person is both a customer and a patient, and that role shifts stage by stage. I set content, processes and metrics to fit the role at each stage.</span></p>
+    <ol class="jr">
+      <li><span class="n"><span class="vi">Chặng 1</span><span class="en">Stage 1</span></span><span class="tag"><span class="vi">Khách hàng</span><span class="en">Customer</span></span><h3><span class="vi">Tìm hiểu</span><span class="en">Research</span></h3><p><span class="vi">So sánh, tìm bằng chứng và người bác sĩ để tin.</span><span class="en">Comparing, looking for evidence and a doctor to trust.</span></p><div class="m"><span class="vi">Nội dung giáo dục, thương hiệu bác sĩ điều trị, GEO</span><span class="en">Educational content, treating-doctor brands, GEO</span></div></li>
+      <li><span class="n"><span class="vi">Chặng 2</span><span class="en">Stage 2</span></span><span class="tag"><span class="vi">Khách hàng</span><span class="en">Customer</span></span><h3><span class="vi">Tư vấn và đặt hẹn</span><span class="en">Consult and book</span></h3><p><span class="vi">Cần được trả lời nhanh, rõ và đúng nhu cầu.</span><span class="en">Needs fast, clear answers that fit the need.</span></p><div class="m"><strong><span class="vi">5 / 10 phút</span><span class="en">5 / 10 min</span></strong><span class="vi">Phản hồi trong và ngoài giờ làm. Lịch hẹn gối đầu quý tại Á Âu từ ~25 lên ~125.</span><span class="en">Response in and out of office hours. Next-quarter bookings at Á Âu from ~25 to ~125.</span></div></li>
+      <li class="pt"><span class="n"><span class="vi">Chặng 3</span><span class="en">Stage 3</span></span><span class="tag"><span class="vi">Người bệnh</span><span class="en">Patient</span></span><h3><span class="vi">Điều trị</span><span class="en">Treatment</span></h3><p><span class="vi">Lo âu, dễ tổn thương. Nội dung và cách chăm sóc phải đổi theo.</span><span class="en">Anxious and vulnerable. Content and the way we care must adapt.</span></p><div class="m"><span class="vi">Đồng ý bằng văn bản, kiểm duyệt chuyên môn, không lộ danh tính</span><span class="en">Written consent, clinical review, no identifying images</span></div></li>
+      <li class="pt"><span class="n"><span class="vi">Chặng 4</span><span class="en">Stage 4</span></span><span class="tag"><span class="vi">Người bệnh</span><span class="en">Patient</span></span><h3><span class="vi">Hồi phục</span><span class="en">Recovery</span></h3><p><span class="vi">Cần được theo dõi, trấn an và hướng dẫn kịp thời.</span><span class="en">Needs follow-up, reassurance and timely guidance.</span></p><div class="m"><span class="vi">SLA chăm sóc hậu phẫu và nuôi bệnh giữa các phòng ban</span><span class="en">Post-op and inpatient care SLAs across departments</span></div></li>
+      <li><span class="n"><span class="vi">Chặng 5</span><span class="en">Stage 5</span></span><span class="tag"><span class="vi">Khách hàng thân thiết</span><span class="en">Loyal customer</span></span><h3><span class="vi">Quay lại và giới thiệu</span><span class="en">Return and refer</span></h3><p><span class="vi">Trải nghiệm tốt trở thành lời giới thiệu.</span><span class="en">A good experience becomes a referral.</span></p><div class="m"><strong>100+</strong><span class="vi">Khách mỗi tháng từ truyền miệng, không trả hoa hồng (Saigon Young)</span><span class="en">Word-of-mouth customers a month, no commission (Saigon Young)</span></div></li>
+    </ol>
+    <div class="jr-legend"><span><span class="vi">Vai trò khách hàng</span><span class="en">Customer role</span></span><span class="p"><span class="vi">Vai trò người bệnh</span><span class="en">Patient role</span></span></div>
+    
+  </div>
+</section>
