@@ -28,6 +28,7 @@ _cname = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 if os.path.exists(_cname):
     BASE = 'https://' + open(_cname, encoding='utf-8').read().strip().strip('/') + '/'
 TODAY = datetime.date.today().isoformat()
+STAMP = TODAY + 'T00:00:00+07:00'  # ngày giờ đầy đủ kèm múi giờ, đúng chuẩn Google cho dateModified
 
 META = {
     'vi': dict(
@@ -138,7 +139,7 @@ def person(lang):
 
 def jsonld(lang):
     data = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': META[lang]['url'],
-            'inLanguage': lang, 'dateModified': TODAY, 'name': META[lang]['title'], 'mainEntity': person(lang)}
+            'inLanguage': lang, 'dateModified': STAMP, 'name': META[lang]['title'], 'mainEntity': person(lang)}
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
@@ -152,7 +153,7 @@ def jsonld_m(lang, page):
     if page != 'hub':
         crumbs.append((title.split(' · ')[0].split(':')[0], url))
     data = {'@context': 'https://schema.org', '@type': 'CollectionPage' if page == 'hub' else 'WebPage',
-            'url': url, 'name': title, 'description': desc, 'inLanguage': lang, 'dateModified': TODAY,
+            'url': url, 'name': title, 'description': desc, 'inLanguage': lang, 'dateModified': STAMP,
             'isPartOf': {'@type': 'WebSite', 'url': BASE},
             'author': {'@type': 'Person', '@id': BASE + '#person', 'name': person(lang)['name']},
             'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
