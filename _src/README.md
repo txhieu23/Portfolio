@@ -1,26 +1,50 @@
-# Mã nguồn portfolio
+# Mã nguồn txhieu.com
 
-Sửa ở thư mục này rồi chạy `python3 _src/build.py`. Không sửa trực tiếp các file `index.html` ở gốc, `en/` hay `cach-lam/`: chúng được dựng lại mỗi lần build.
+Sửa ở thư mục `_src/` rồi build. Không sửa tay các file ở gốc, `en/`, `cach-lam/`, `cong-cu/`, `site.css`, `llms.txt`, `sitemap.xml`, `robots.txt`, `404.html`: build tạo lại toàn bộ.
 
-## Cấu trúc
+```
+python _src/build.py          # dựng 24 trang VI + EN và các file đi kèm
+python _src/og_methods.py     # chỉ khi đổi tiêu đề trang Phương pháp/Công cụ: vẽ lại ảnh chia sẻ og/
+```
 
-| Đường dẫn | Việc |
-| --- | --- |
-| `index.src.html` | Khung trang chủ: phần head, cấu hình GA4 và Google Form, rồi ghép các module bằng `<!--@inc đường-dẫn-->` |
-| `shared/base.css` | CSS chung: màu (biến `--bg`, `--ink`, `--ac`…), chữ, nút, chế độ tối |
-| `shared/nav.html` | Menu trên cùng, nút ngôn ngữ, nút sáng tối, menu Phương pháp (dùng chung cho mọi trang) |
-| `shared/site.js` | JS chung của trang chủ: ảnh, tab, GA4, form, dock |
-| `home/01-mo-dau.html` … `home/12-dock.html` | Mỗi section trang chủ một file, kèm CSS riêng của section đó |
-| `data/ket-qua.json` | Số liệu kết quả dùng chung. Trong nguồn viết `[[khóa]]`, ví dụ `[[aau.dt]]` |
-| `methods/*.src.html` | 6 trang Phương pháp, viết song ngữ `{{tiếng Việt||English}}` |
-| `methods/methods.css`, `methods.js`, `shell.html` | Kiểu, tương tác và khung chung của các trang Phương pháp |
-| `flows/` | Sơ đồ quyết định; chạy file `.py` để tạo lại `.html`, chèn vào trang bằng `<!--@FLOW:tên-->` |
-| `og_methods.py`, `fonts/` | Tạo ảnh chia sẻ cho trang Phương pháp, ra thư mục `og/` |
-| `build.py` | Dựng 14 trang VI và EN, SEO, JSON-LD, `llms.txt`, `sitemap.xml` |
+## Muốn sửa gì thì mở file nào
 
-## Quy tắc
+| Muốn sửa | File | Ảnh hưởng |
+| --- | --- | --- |
+| Màn đầu (tiêu đề, chân dung, cột doanh thu) | `home/01-mo-dau.html` | Chỉ trang chủ |
+| Dải 5 số liệu dưới màn đầu | `home/02-so-lieu.html` | Chỉ trang chủ |
+| 3 case study | `home/03-case-study.html` | Trang chủ + pop-up trên trang Phương pháp |
+| Kết quả trước đó, ảnh hội thảo | `home/04-ket-qua.html` | Chỉ trang chủ |
+| Hành trình người bệnh | `home/05-nguoi-benh.html` | Chỉ trang chủ |
+| Cách tôi làm (tab, Tính thử nhanh) | `home/06-cach-lam.html` | Chỉ trang chủ |
+| Khối "5 công cụ miễn phí" | `home/06b-cong-cu.html` | Chỉ trang chủ |
+| Năng lực | `home/07-nang-luc.html` | Chỉ trang chủ |
+| Hành trình nghề, học vấn | `home/08-hanh-trinh.html` | Chỉ trang chủ |
+| Kênh cá nhân | `home/09-kenh.html` | Chỉ trang chủ |
+| Thùng nước, Bài toán thường gặp | `home/10-thung-nuoc.html` | Chỉ trang chủ |
+| Khối liên hệ | `home/11-lien-he.html` | Chỉ trang chủ |
+| Thanh liên hệ nổi (Gọi, Zalo, Email) | `home/12-dock.html` | Chỉ trang chủ |
+| Menu trên cùng, menu Phương pháp và Công cụ | `shared/nav.html` | Mọi trang |
+| Chân trang | `shared/footer.html` | Mọi trang |
+| Màu, chữ, nút, chế độ tối | `shared/base.css` | Mọi trang |
+| Font (file trong `/fonts`, font dự phòng) | `shared/fonts.css` | Mọi trang |
+| Tab, ảnh, GA4, form, dock trang chủ | `shared/site.js` | Trang chủ |
+| Số liệu kết quả dùng ở nhiều nơi | `data/ket-qua.json` (trong nguồn viết `[[khóa]]`) | Mọi nơi dùng khóa đó |
+| Một trang Phương pháp | `methods/hub, chien-luoc, tang-truong, khach-hang, van-hanh, du-an .src.html` | Chỉ trang đó (VI + EN) |
+| Một công cụ | `methods/tinh-pheu, tran-chi-phi, hoa-von, tang-roi-khach, cau-hoi-thu-thuat .src.html` | Chỉ trang đó (VI + EN) |
+| Kiểu riêng của trang Phương pháp, Công cụ | `methods/methods.css` | Các trang đó (gộp vào `site.css`) |
+| Phép tính của công cụ, lưu số trên link | `methods/methods.js` | Các trang Phương pháp, Công cụ |
+| Khung chung trang Phương pháp, Công cụ | `methods/shell.html` | Các trang đó |
+| Sơ đồ quyết định "Trần chi phí" | `flows/tran_chi_phi.py` → chạy ra `.html`, chèn bằng `<!--@FLOW:tran_chi_phi-->` | Trang Tăng trưởng |
+| Tiêu đề, mô tả SEO từng trang | `build.py`: `META` (trang chủ), `META_P` (trang con) | Thẻ head, JSON-LD, ảnh og |
+| Tên trang, đường dẫn, thứ tự menu con | `build.py`: `PAGES`, `MSRC`, `SUBNAV`, `TOOLS` | Toàn bộ |
+| Khung head trang chủ, cấu hình GA4, Google Form | `index.src.html` | Trang chủ (cấu hình chép sang mọi trang) |
 
-- Mỗi đoạn chữ có đủ tiếng Việt và tiếng Anh.
-- Số liệu kết quả xuất hiện ở nhiều nơi thì đưa vào `data/ket-qua.json`, không gõ lại tay.
-- Đơn vị tư vấn độc lập luôn ẩn danh. Không đăng giá dịch vụ, tên bệnh nhân, mã tài khoản.
-- Màu, chữ và thành phần theo hệ thiết kế "Trần Xuân Hiếu" (bản Design System trên Claude).
+## Quy ước
+
+- **Song ngữ:** trang chủ viết `<span class="vi">…</span><span class="en">…</span>`. Trang Phương pháp, Công cụ viết `{{tiếng Việt||English}}`, dùng được cả trong thuộc tính (`aria-label`, `placeholder`).
+- **Link giữa các trang:** `@m:khóa` (vd. `@m:funnel`, `@m:strategy#tai-cau-truc`) để build tự trỏ đúng ngôn ngữ, đúng độ sâu. `@h:id` để mở một khối trang chủ dạng pop-up.
+- **Câu hỏi thường gặp** trên trang công cụ: tiêu đề `<h2 class="tl-h">Câu hỏi thường gặp</h2>` rồi các `<details class="x">`. Build tự sinh dữ liệu FAQPage.
+- **Tên miền:** file `CNAME` ở gốc repo quyết định địa chỉ tuyệt đối (canonical, sitemap, robots, og). Xóa file thì quay về địa chỉ github.io.
+- **Thêm một công cụ mới:** tạo `methods/<ten>.src.html` (theo mẫu một công cụ có sẵn), thêm khóa vào `PAGES`, `MSRC`, `TOOLS`, `META_P` trong `build.py`, thêm mục vào `shared/nav.html`, `shared/footer.html`, `home/06b-cong-cu.html`, thêm phép tính vào `methods/methods.js` (trước dòng `})();` cuối), chạy `og_methods.py`.
+- Thư viện: `beautifulsoup4`, `soupsieve` dưới bản 3, `Pillow`.

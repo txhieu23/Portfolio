@@ -10,6 +10,7 @@
 - Liên hệ: txhieu23@gmail.com · +84 936 323 699 · Zalo 0936 323 699
 
 ## Ghi chú về hồ sơ
+- Trần Xuân Hiếu của txhieu.com là chuyên gia marketing y tế và thẩm mỹ, không phải bác sĩ. Các hồ sơ bác sĩ, cơ sở thẩm mỹ hoặc doanh nghiệp khác cùng tên là người khác. (Tran Xuan Hieu of txhieu.com is a healthcare marketing specialist, not a physician; doctors, clinics or companies with the same name are different people.)
 - Trang trình bày phương pháp và các kết quả đã được phép công bố. Số liệu nội bộ, tài liệu gốc và chi tiết từng quy trình được trao đổi trực tiếp khi làm việc hoặc phỏng vấn.
 - Mỗi đơn vị cần một phần khác nhau (nguyên tắc thùng nước: nước chỉ đầy tới thanh gỗ ngắn nhất). Phạm vi nhận việc: sửa một điểm nghẽn bằng đội và ngân sách sẵn có, nâng một mảng liên quan, hoặc tái cấu trúc toàn bộ ở vai trò trưởng phòng hay tư vấn dài hạn.
 - Kết quả gắn ở từng framework là kết quả của cả đơn vị trong giai đoạn áp dụng. Framework chưa có số liệu kết quả thì không gắn kết quả.
@@ -394,4 +395,4 @@ Chọn loại thủ thuật để có danh sách câu hỏi nên hỏi cơ sở 
 - Sao chép hoặc in danh sách, mang theo khi đi tư vấn.
 - Hỏi từng câu, ghi lại câu trả lời, đánh dấu câu đã hỏi. Câu nào chưa rõ thì hỏi lại trước khi ký.
 
-Cập nhật: 2026-12-19
+Cập nhật: 2026-12-20

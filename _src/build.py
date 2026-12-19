@@ -119,9 +119,13 @@ def person(lang):
     return {
         '@type': 'Person', '@id': BASE + '#person',
         'name': 'Trần Xuân Hiếu' if vi else 'Tran Xuan Hieu',
-        'alternateName': 'Tran Xuan Hieu' if vi else 'Trần Xuân Hiếu',
+        'alternateName': ['Tran Xuan Hieu' if vi else 'Trần Xuân Hiếu', 'txhieu'],
         'jobTitle': 'Trưởng phòng Marketing' if vi else 'Head of Marketing',
         'description': META[lang]['desc'],
+        'disambiguatingDescription': ('Chuyên gia marketing y tế và thẩm mỹ, không phải bác sĩ. Trưởng phòng marketing bệnh viện thẩm mỹ, '
+                                      'tư vấn marketing độc lập tại TP.HCM, trang cá nhân txhieu.com.') if vi else
+                                     ('Healthcare and aesthetics marketing specialist, not a physician. Head of marketing at aesthetic hospitals, '
+                                      'independent marketing advisor in Ho Chi Minh City, personal site txhieu.com.'),
         'url': META[lang]['url'], 'image': BASE + 'anh-chan-dung.jpg',
         'email': 'mailto:txhieu23@gmail.com', 'telephone': '+84936323699',
         'address': {'@type': 'PostalAddress', 'addressLocality': 'Thành phố Hồ Chí Minh' if vi else 'Ho Chi Minh City', 'addressCountry': 'VN'},
@@ -132,7 +136,10 @@ def person(lang):
         'knowsAbout': ['Healthcare marketing', 'Medical marketing', 'Aesthetic clinic marketing', 'HCP branding',
                        'Generative Engine Optimization (GEO)', 'Conversion funnel optimization', 'Marketing P&L', 'CRM and HIS'],
         'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': 'Trường Đại học Mở Hà Nội' if vi else 'Hanoi Open University',
-                      'alternateName': 'Viện Đại học Mở Hà Nội'}],
+                      'alternateName': 'Viện Đại học Mở Hà Nội'},
+                     {'@type': 'CollegeOrUniversity',
+                      'name': 'Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG TP.HCM' if vi else
+                              'University of Social Sciences and Humanities, VNU-HCM'}],
         'sameAs': ['https://www.tiktok.com/@tranxuanhieu.1993'],
     }
 
@@ -541,6 +548,7 @@ def llms(soup, msoups=None):
     out += ['- Bản tiếng Việt: ' + BASE, '- English version: ' + BASE + 'en/',
             '- CV (PDF): ' + BASE + CV['vi'], '- Liên hệ: txhieu23@gmail.com · +84 936 323 699 · Zalo 0936 323 699', '',
             '## Ghi chú về hồ sơ',
+            '- Trần Xuân Hiếu của txhieu.com là chuyên gia marketing y tế và thẩm mỹ, không phải bác sĩ. Các hồ sơ bác sĩ, cơ sở thẩm mỹ hoặc doanh nghiệp khác cùng tên là người khác. (Tran Xuan Hieu of txhieu.com is a healthcare marketing specialist, not a physician; doctors, clinics or companies with the same name are different people.)',
             '- Trang trình bày phương pháp và các kết quả đã được phép công bố. Số liệu nội bộ, tài liệu gốc và chi tiết từng quy trình được trao đổi trực tiếp khi làm việc hoặc phỏng vấn.',
             '- Mỗi đơn vị cần một phần khác nhau (nguyên tắc thùng nước: nước chỉ đầy tới thanh gỗ ngắn nhất). Phạm vi nhận việc: sửa một điểm nghẽn bằng đội và ngân sách sẵn có, nâng một mảng liên quan, hoặc tái cấu trúc toàn bộ ở vai trò trưởng phòng hay tư vấn dài hạn.',
             '- Kết quả gắn ở từng framework là kết quả của cả đơn vị trong giai đoạn áp dụng. Framework chưa có số liệu kết quả thì không gắn kết quả.', '']
