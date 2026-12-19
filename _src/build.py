@@ -13,10 +13,10 @@ SRC = os.path.join(ROOT, '_src', 'index.src.html')
 MDIR = os.path.join(ROOT, '_src', 'methods')
 PAGES = {'home': '', 'hub': 'cach-lam/', 'strategy': 'cach-lam/chien-luoc/', 'growth': 'cach-lam/tang-truong/',
          'patient': 'cach-lam/khach-hang/', 'ops': 'cach-lam/van-hanh/', 'projects': 'cach-lam/du-an/',
-         'funnel': 'cong-cu/tinh-pheu/'}
+         'funnel': 'cong-cu/tinh-pheu/', 'ceiling': 'cong-cu/tran-chi-phi/'}
 MSRC = {'hub': 'hub', 'strategy': 'chien-luoc', 'growth': 'tang-truong', 'patient': 'khach-hang', 'ops': 'van-hanh',
-        'projects': 'du-an', 'funnel': 'tinh-pheu'}
-TOOLS = {'funnel'}   # trang công cụ: dùng khung trang Phương pháp, không có thanh điều hướng con
+        'projects': 'du-an', 'funnel': 'tinh-pheu', 'ceiling': 'tran-chi-phi'}
+TOOLS = {'funnel', 'ceiling'}   # trang công cụ: dùng khung trang Phương pháp, không có thanh điều hướng con
 SUBNAV = [('hub', '', 'Tổng quan', 'Overview'), ('strategy', '01–02', 'Chiến lược', 'Strategy'),
           ('growth', '03–05', 'Tăng trưởng', 'Growth'), ('patient', '06–07', 'Tâm lý khách', 'Patient psychology'),
           ('ops', 'SOP', 'Vận hành', 'Operations'), ('projects', '', 'Dự án ngoài', 'External projects')]
@@ -50,7 +50,7 @@ ALT = {
 }
 ARIA_EN = {'Số liệu chính': 'Key figures', 'Cách tôi làm': 'How I work',
            'Chu trình quản lý ngân sách': 'Budget management cycle', 'Ngôn ngữ / Language': 'Language',
-           'Lịch sử khung': 'Framework history', 'Phương pháp': 'Methods', 'Chế độ sáng tối': 'Light or dark mode', 'Trần Xuân Hiếu, trang chủ': 'Tran Xuan Hieu, home', 'Khung': 'Frameworks', 'Hành trình dịch vụ': 'Service journey'}
+           'Lịch sử khung': 'Framework history', 'Phương pháp': 'Methods', 'Chế độ sáng tối': 'Light or dark mode', 'Trần Xuân Hiếu, trang chủ': 'Tran Xuan Hieu, home', 'Khung': 'Frameworks', 'Hành trình dịch vụ': 'Service journey', 'Đóng': 'Close'}
 CV = {'vi': 'CV-Tran-Xuan-Hieu.pdf', 'en': 'CV-Tran-Xuan-Hieu-EN.pdf'}
 META_P = {
     'hub': {'vi': ('Phương pháp · 7 framework, 4 SOP, 2 dự án · Trần Xuân Hiếu',
@@ -77,6 +77,10 @@ META_P = {
                       'Công cụ miễn phí: nhập doanh thu mục tiêu hoặc ngân sách quảng cáo, ra số tin nhắn, số điện thoại chất lượng, booking, người đến cửa và chi phí cho từng tầng phễu 6 tầng F03.'),
                'en': ('Conversion funnel calculator for clinics and private hospitals · Tran Xuan Hieu',
                       'Free tool: enter a revenue target or ad budget to get the messages, quality phone numbers, bookings, check-ins and cost at each level of the 6-level F03 funnel.')},
+    'ceiling': {'vi': ('Công cụ tính trần chi phí quảng cáo cho 1 khách tiềm năng · Trần Xuân Hiếu',
+                       'Công cụ miễn phí: tính chi phí quảng cáo tối đa cho 1 khách tiềm năng và 1 khách chốt theo giá trị đơn, tỷ lệ chốt và ROAS hoặc lợi nhuận muốn giữ. Nhiều dịch vụ cùng lúc, so với chi phí đang trả.'),
+                'en': ('Ad cost ceiling calculator: max cost per lead · Tran Xuan Hieu',
+                       'Free tool: the most you can pay in ads per lead and per customer, from order value, close rate and target ROAS or the profit you want to keep. Several services at once, compared with what you pay now.')},
     'projects': {'vi': ('Dự án ngoài: kế hoạch marketing viện thẩm mỹ và chuỗi nha khoa · Trần Xuân Hiếu',
                         'Hai kế hoạch tư vấn độc lập, ẩn danh: viện thẩm mỹ tại TP.HCM (kế hoạch 6 tháng qua Tết, sửa phễu trước khi tăng ads) và chuỗi nha khoa mở cơ sở tại TP.HCM (trụ dịch vụ theo nhu cầu tìm kiếm, kênh 2 giai đoạn).'),
                  'en': ('External projects: aesthetic institute and dental chain plans · Tran Xuan Hieu',
@@ -177,6 +181,8 @@ def assemble_methods(page):
     body = data_tokens(body, 'bi')
     body = re.sub(r'<!--@FLOW:(\w+)-->', lambda mm: open(os.path.join(ROOT, '_src', 'flows', mm.group(1) + '.html'), encoding='utf-8').read(), body)
     body = body.replace('<!--@SUBNAV-->', sub).replace('<!--@NEXTP-->', nx).replace('<!--@ENDCTA-->', cta)
+    # {{vi||en}} trong thuộc tính (value, aria-label, placeholder): đánh dấu, chọn ngôn ngữ ở build()
+    body = re.sub(r'="([^"<>]*\{\{[^"<>]*)"', lambda mm: '="' + re.sub(r'\{\{(.*?)\|\|(.*?)\}\}', '\u27ea\\1\u27eb\u27ea\\2\u27eb', mm.group(1)) + '"', body)
     body = re.sub(r'\{\{(.*?)\|\|(.*?)\}\}', lambda mm: bi(mm.group(1), mm.group(2)), body, flags=re.S)
     assert '{{' not in body and '||' not in body, 'build: còn {{ }}'
     mcss = open(os.path.join(MDIR, 'methods.css'), encoding='utf-8').read()
@@ -322,6 +328,11 @@ def build(lang, page='home'):
         else:
             del el['class']
     soup.html['lang'] = lang
+    ATTR_BI = re.compile('\u27ea(.*?)\u27eb\u27ea(.*?)\u27eb')
+    for el in soup.find_all(True):
+        for k, v in list(el.attrs.items()):
+            if isinstance(v, str) and '\u27ea' in v:
+                el[k] = ATTR_BI.sub(lambda mm: mm.group(1) if lang == 'vi' else mm.group(2), v)
 
     # 2. Ghi chú: báo tệp được tạo tự động
     for c in soup.find_all(string=lambda t: isinstance(t, Comment)):

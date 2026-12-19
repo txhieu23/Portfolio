@@ -21,6 +21,8 @@ PAGES = {
          ('Hành trình 4 chặng · Chăm sóc · Tiếp nhận · Duyệt nội dung', '4-stage journey · Care · Intake · Content review')),
  'funnel': ('f(x)', ('Công cụ miễn phí', 'Free tool'), ('Tính phễu|chuyển đổi', 'Funnel|calculator'),
             ('Từ doanh số ra số cần ở 6 tầng phễu', 'From revenue to the numbers at 6 funnel levels')),
+ 'ceiling': ('max', ('Công cụ miễn phí', 'Free tool'), ('Trần chi phí|quảng cáo', 'Ad cost|ceiling'),
+             ('Tối đa bao nhiêu cho 1 khách tiềm năng', 'The most you can pay per lead')),
  'projects': ('2', ('Dự án ngoài', 'External projects'), ('Hai kế hoạch mẫu|tư vấn độc lập', 'Two sample plans|from advisory'),
               ('Viện thẩm mỹ · Chuỗi nha khoa tại TP.HCM', 'Aesthetic institute · Dental chain in HCMC')),
 }

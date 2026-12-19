@@ -367,4 +367,10 @@ Từ doanh thu mục tiêu ra số tin nhắn, số điện thoại chất lư�
 - Thay tỷ lệ mẫu bằng số của 1 đến 3 tháng gần nhất, lấy từ báo cáo tư vấn và lễ tân.
 - Tầng có chi phí tăng mạnh nhất là chỗ cần sửa trước khi tăng ngân sách.
 
+## Công cụ: Tính trần chi phí quảng cáo (https://txhieu23.github.io/Portfolio/cong-cu/tran-chi-phi/)
+Biết được 1 khách tiềm năng (số điện thoại, tin nhắn để lại thông tin, form đăng ký) đáng giá tối đa bao nhiêu tiền quảng cáo, theo giá trị đơn và tỷ lệ chốt của chính anh/chị. Dùng cho spa, phòng khám, trung tâm đào tạo, dịch vụ và agency. Miễn phí, không lưu số nhập.
+- Chọn mục tiêu: ROAS nếu đã có con số quen dùng, hoặc lợi nhuận muốn giữ nếu biết biên lợi nhuận gộp.
+- Nhập từng dịch vụ với giá trị 1 khách và tỷ lệ khách tiềm năng thành khách của 1 đến 3 tháng gần nhất.
+- Dịch vụ vượt trần thì sửa tỷ lệ chốt hoặc nội dung quảng cáo trước, chưa tăng ngân sách.
+
 Cập nhật: 2026-12-19

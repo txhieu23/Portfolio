@@ -69,5 +69,41 @@ gn.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;fk(k).va
 c.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&gq(k))gq(k).value=e.target.value;gupd()});c.addEventListener('change',gupd);gupd();
 let gt;gn.addEventListener('change',()=>{clearTimeout(gt);gt=setTimeout(()=>track('calculator_use',{tool:'quick',place:'funnel'}),400)})}
 let t;c.addEventListener('change',()=>{clearTimeout(t);t=setTimeout(()=>track('calculator_use',{tool:'funnel',mode:c.querySelector('[name=mode]:checked').value}),400)})}
+/* Trần chi phí: trần 1 khách tiềm năng = giá trị 1 khách × tỷ lệ chốt ÷ ROAS */
+const tc=$('ceil');if(tc){const en=document.documentElement.lang==='en';const nf=(v,d=0)=>v.toLocaleString(en?'en-US':'vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=vnd=>{if(!isFinite(vnd)||vnd<=0)return '–';return vnd<1e6?(en?'VND '+nf(Math.round(vnd/1e3))+'k':nf(Math.round(vnd/1e3))+' ngàn'):(en?'VND '+nf(vnd/1e6,vnd<1e7?1:0)+'M':nf(vnd/1e6,vnd<1e7?1:0)+' triệu')};
+const num=el=>{const v=parseFloat(el&&el.value);return isFinite(v)&&v>0?v:0};const K=k=>tc.querySelector('[data-k='+k+']');const T=k=>tc.querySelector('[data-t='+k+']');
+const body=tc.querySelector('tbody'),add=T('add'),MAX=6;const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const goal=()=>{const mode=tc.querySelector('[name=tmode]:checked').value;tc.querySelectorAll('[data-show]').forEach(e=>e.hidden=e.dataset.show!==mode);
+if(mode==='roas'){const r=num(K('roas'));return {roas:r,share:r?1/r:0,ok:r>0}}
+const gm=Math.min(num(K('gm')),100)/100,np=Math.min(num(K('np')),100)/100,s=gm-np;return {roas:s>0?1/s:0,share:s>0?s:0,ok:s>0,gm,np}};
+const rows=()=>[...body.rows].map(tr=>{const f=k=>tr.querySelector('[data-f='+k+']');return {name:f('name').value.trim()||(en?'Service':'Dịch vụ'),val:num(f('val'))*1e6,rate:Math.min(num(f('rate')),100)/100,cur:num(f('cur'))*1e3}});
+const run=()=>{const g=goal(),gl=T('goal');gl.className='cgoal'+(g.ok?'':' bad');gl.replaceChildren();
+if(!g.ok){gl.textContent=en?'Your margin leaves nothing for ads at that profit level. Lower the profit to keep, or raise the margin.':'Biên lợi nhuận không còn chỗ cho quảng cáo ở mức lãi này. Giảm lợi nhuận muốn giữ hoặc tăng biên lợi nhuận.'}
+else{gl.append(en?'ROAS needed ':'ROAS cần đạt ',mk('b','',nf(g.roas,1)),en?' · ads at most ':' · quảng cáo tối đa ',mk('b','',nf(g.share*100,g.share<.1?1:0)+'%'),en?' of revenue':' doanh thu')}
+const rs=rows().map(r=>{const ceil=g.ok?r.val*r.rate/g.roas:0,cust=g.ok?r.val/g.roas:0;return Object.assign(r,{ceil,cust})});
+const mx=Math.max(1,...rs.map(r=>Math.max(r.ceil,r.cur)));const bars=T('bars'),chk=T('chk');bars.replaceChildren();chk.replaceChildren();
+rs.forEach(r=>{const cb=mk('div','cb'),h=mk('div','cb-h');h.append(mk('span','',r.name),mk('b','',money(r.ceil)));const t=mk('div','cb-t'),i=mk('i');i.style.width=(100*r.ceil/mx)+'%';t.append(i);
+if(r.cur){const u=mk('u');u.style.left=Math.min(100,100*r.cur/mx)+'%';t.append(u)}
+cb.append(h,t,mk('p','cb-s',(en?'Per customer at most ':'Tối đa cho 1 khách chốt: ')+money(r.cust)));bars.append(cb);
+const d=mk('div');const nm=mk('b','',r.name);
+if(!r.ceil){d.className='na';d.append(nm,!g.ok?(en?'Set a goal that leaves room for ads first.':'Đặt mục tiêu còn chỗ cho quảng cáo trước.'):!r.val?(en?'Enter the value per customer.':'Nhập giá trị 1 khách.'):(en?'Enter a close rate above 0 to get a ceiling.':'Nhập tỷ lệ chốt lớn hơn 0 để có trần.'))}
+else if(!r.cur){d.className='na';d.append(nm,en?'Enter what you pay per lead to compare.':'Nhập chi phí đang trả cho 1 khách tiềm năng để so.')}
+else{const over=r.cur>r.ceil,need=r.cur*g.roas/r.val,act=r.val*r.rate/r.cur;d.className=over?'ov':'ok';
+const pct=over?(r.cur/r.ceil-1)*100:(1-r.cur/r.ceil)*100;
+d.append(nm,mk('em','',over?(en?'Over the ceiling by ':'Vượt trần ')+nf(pct,pct<10?1:0)+'%':(en?'Within the ceiling, ':'Trong trần, còn dư ')+nf(pct,pct<10?1:0)+'%'),
+(en?'. Estimated ROAS now: ':'. ROAS ước tính hiện tại: ')+nf(act,1)+(en?'. To keep this cost you need a close rate of at least ':'. Muốn giữ mức chi phí này cần chốt tối thiểu ')+(need>1?(en?'over 100%, so the cost must come down':'trên 100%, tức phải giảm chi phí'):nf(need*100,need<.1?1:0)+'%')+'.')}
+chk.append(d)});
+add.hidden=body.rows.length>=MAX;body.querySelectorAll('.x').forEach(b=>b.hidden=body.rows.length<=1);if(window._tcGon)window._tcGon(g,rs[0])};
+add.addEventListener('click',()=>{if(body.rows.length>=MAX)return;const tr=body.rows[body.rows.length-1].cloneNode(true);tr.querySelectorAll('input').forEach(i=>{i.value=i.dataset.f==='name'?(en?'Service ':'Dịch vụ ')+(body.rows.length+1):i.dataset.f==='cur'?'':i.value});body.append(tr);run();tr.querySelector('input').focus()});
+body.addEventListener('click',e=>{const b=e.target.closest('.x');if(!b||body.rows.length<=1)return;b.closest('tr').remove();run()});
+tc.addEventListener('input',run);tc.addEventListener('change',run);
+const gn=$('tc-gon');if(gn){const G=k=>gn.querySelector('[data-g='+k+']'),F=k=>body.rows[0].querySelector('[data-f='+k+']');
+G('val').value=F('val').value;G('rate').value=F('rate').value;G('roas').value=K('roas').value;
+window._tcGon=(g,r)=>{const o={lead:money(r.ceil),cust:money(r.cust),share:g.ok?nf(g.share*100,g.share<.1?1:0)+'%':'–',per100:money(r.ceil*100)};for(const k in o)gn.querySelector('[data-t-o='+k+']').textContent=o[k];
+if(document.activeElement&&gn.contains(document.activeElement))return;G('val').value=F('val').value;G('rate').value=F('rate').value;if(tc.querySelector('[name=tmode]:checked').value==='roas')G('roas').value=K('roas').value};
+gn.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;if(k==='roas'){tc.querySelector('[name=tmode][value=roas]').checked=true;K('roas').value=e.target.value}else F(k).value=e.target.value;run()});
+let gt;gn.addEventListener('change',()=>{clearTimeout(gt);gt=setTimeout(()=>track('calculator_use',{tool:'ceiling_quick'}),400)})}
+run();let t2;tc.addEventListener('change',()=>{clearTimeout(t2);t2=setTimeout(()=>track('calculator_use',{tool:'ceiling',mode:tc.querySelector('[name=tmode]:checked').value}),400)})}
 })();
 </script>

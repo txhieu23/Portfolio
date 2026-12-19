@@ -1,0 +1,77 @@
+<section class="band mh">
+  <div class="wrap">
+    <p class="crumb"><a href="./" data-home>Trần Xuân Hiếu</a> / {{Công cụ||Tools}} / {{Trần chi phí quảng cáo||Ad cost ceiling}}</p>
+    <h1>{{Tính trần chi phí quảng cáo||Ad cost ceiling calculator}}</h1>
+    <p class="lead">{{Biết được 1 khách tiềm năng (số điện thoại, tin nhắn để lại thông tin, form đăng ký) đáng giá tối đa bao nhiêu tiền quảng cáo, theo giá trị đơn và tỷ lệ chốt của chính anh/chị. Dùng cho spa, phòng khám, trung tâm đào tạo, dịch vụ và agency. Miễn phí, không lưu số nhập.||Find the most you can pay in ads for one lead (a phone number, a message with contact details, a sign-up form), based on your own order value and close rate. For spas, clinics, training centres, services and agencies. Free, nothing you enter is stored.}}</p>
+    <p class="tl-help"><a href="@m:growth#tran-chi-phi" data-ev="tool_why" data-place="ceiling">{{Vì sao tính như vậy?||Why it works this way}}</a><a href="@m:funnel" data-ev="tool_open" data-place="ceiling">{{Chưa biết tỷ lệ chốt? Tính ở công cụ phễu||No close rate yet? Use the funnel calculator}}</a></p>
+  </div>
+</section>
+
+<section class="band mb">
+  <div class="wrap">
+    <div class="mcalc" id="tc-gon">
+      <div class="mc-h"><p class="mc-t">{{Bản gọn||Quick view}}</p><p class="mc-s">{{Ba số cho một dịch vụ. Bản gọn dùng chung số với dòng đầu tiên ở bản đầy đủ bên dưới.||Three numbers for one service. The quick view shares its numbers with the first row of the full model below.}}</p></div>
+      <div class="mc-in">
+        <label class="mc-i"><span class="mc-l">{{Giá trị trung bình 1 khách chốt||Average value per customer}}</span><input type="number" inputmode="decimal" data-g="val" value="15" min="0" step="0.5"><span class="mc-u">{{triệu đồng||VND M}}</span></label>
+        <label class="mc-i"><span class="mc-l">{{Tỷ lệ khách tiềm năng thành khách||Lead-to-customer rate}}</span><input type="number" inputmode="decimal" data-g="rate" value="10" min="0" step="0.5"><span class="mc-u">{{%||%}}</span></label>
+        <label class="mc-i"><span class="mc-l">{{ROAS mục tiêu||Target ROAS}}</span><input type="number" inputmode="decimal" data-g="roas" value="5" min="0" step="0.5"><span class="mc-u">{{lần||×}}</span></label>
+      </div>
+      <div class="mc-out" aria-live="polite">
+        <div class="hl"><b data-t-o="lead">0</b><span>{{Trần chi phí 1 khách tiềm năng||Max cost per lead}}</span></div>
+        <div class="hl"><b data-t-o="cust">0</b><span>{{Trần chi phí 1 khách chốt||Max cost per customer}}</span></div>
+        <div><b data-t-o="share">0</b><span>{{Quảng cáo chiếm tối đa trên doanh thu||Max ad spend as a share of revenue}}</span></div>
+        <div><b data-t-o="per100">0</b><span>{{Chi tối đa cho 100 khách tiềm năng||Max spend per 100 leads}}</span></div>
+      </div>
+      <a class="mc-full" href="#day-du" data-ev="calculator_full" data-place="ceiling">{{Tính nhiều dịch vụ, so với chi phí đang trả||Several services, compared with what you pay now}}<i aria-hidden="true">↓</i></a>
+    </div>
+
+    <h2 class="tl-h" id="day-du">{{Bản đầy đủ||Full model}}</h2>
+    <p class="tl-s">{{Đặt mục tiêu theo ROAS hoặc theo lợi nhuận muốn giữ, nhập từng dịch vụ hay gói, rồi so trần với chi phí đang trả.||Set the goal by ROAS or by the profit you want to keep, enter each service or package, then compare the ceiling with what you pay now.}}</p>
+    <div class="calc c2" id="ceil">
+      <div class="cmode" role="radiogroup"><label><input type="radio" name="tmode" value="roas" checked><span>{{Theo ROAS mục tiêu||By target ROAS}}</span></label><label><input type="radio" name="tmode" value="pro"><span>{{Theo lợi nhuận muốn giữ||By profit to keep}}</span></label></div>
+      <div class="cin">
+        <p class="cih">{{1. Mục tiêu||1. Goal}}</p>
+        <div class="ig">
+          <label class="ir" data-show="roas"><span class="ino">×</span><span class="ilab">{{ROAS mục tiêu (doanh thu ÷ chi quảng cáo)||Target ROAS (revenue ÷ ad spend)}}</span><input type="number" inputmode="decimal" data-k="roas" value="5" min="0" step="0.5"><span class="iu">{{lần||times}}</span></label>
+          <label class="ir" data-show="pro" hidden><span class="ino">①</span><span class="ilab">{{Biên lợi nhuận gộp trước quảng cáo||Gross margin before ads}}</span><input type="number" inputmode="decimal" data-k="gm" value="45" min="0" max="100" step="1"><span class="iu">%</span></label>
+          <label class="ir" data-show="pro" hidden><span class="ino">②</span><span class="ilab">{{Lợi nhuận muốn giữ sau quảng cáo||Profit to keep after ads}}</span><input type="number" inputmode="decimal" data-k="np" value="20" min="0" max="100" step="1"><span class="iu">%</span></label>
+          <p class="cgoal" data-t="goal"></p>
+        </div>
+        <p class="cih">{{2. Dịch vụ hoặc gói||2. Services or packages}}</p>
+        <table class="ct">
+          <colgroup><col><col class="c-n"><col class="c-r"><col class="c-c"><col class="c-x"></colgroup>
+          <thead><tr><th>{{Tên||Name}}</th><th>{{Giá trị 1 khách (triệu)||Value (VND M)}}</th><th>{{Tỷ lệ chốt (%)||Close rate (%)}}</th><th>{{Đang trả 1 khách tiềm năng (ngàn)||Paying per lead (VND k)}}</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><input type="text" data-f="name" value="{{Gói cơ bản||Basic package}}" maxlength="40" aria-label="{{Tên dịch vụ hoặc gói||Service or package name}}"></td><td><input type="number" inputmode="decimal" data-f="val" value="3" min="0" step="0.5" aria-label="{{Giá trị 1 khách, triệu đồng||Value per customer, VND M}}"></td><td><input type="number" inputmode="decimal" data-f="rate" value="15" min="0" max="100" step="0.5" aria-label="{{Tỷ lệ thành khách, %||Close rate, %}}"></td><td><input type="number" inputmode="decimal" data-f="cur" value="" min="0" step="10" placeholder="–" aria-label="{{Chi phí đang trả cho 1 khách tiềm năng, ngàn đồng||Current cost per lead, VND k}}"></td><td><button type="button" class="x" aria-label="{{Xóa dòng||Remove row}}">×</button></td></tr>
+            <tr><td><input type="text" data-f="name" value="{{Gói phổ biến||Popular package}}" maxlength="40" aria-label="{{Tên dịch vụ hoặc gói||Service or package name}}"></td><td><input type="number" inputmode="decimal" data-f="val" value="15" min="0" step="0.5" aria-label="{{Giá trị 1 khách, triệu đồng||Value per customer, VND M}}"></td><td><input type="number" inputmode="decimal" data-f="rate" value="10" min="0" max="100" step="0.5" aria-label="{{Tỷ lệ thành khách, %||Close rate, %}}"></td><td><input type="number" inputmode="decimal" data-f="cur" value="350" min="0" step="10" placeholder="–" aria-label="{{Chi phí đang trả cho 1 khách tiềm năng, ngàn đồng||Current cost per lead, VND k}}"></td><td><button type="button" class="x" aria-label="{{Xóa dòng||Remove row}}">×</button></td></tr>
+            <tr><td><input type="text" data-f="name" value="{{Gói cao cấp||Premium package}}" maxlength="40" aria-label="{{Tên dịch vụ hoặc gói||Service or package name}}"></td><td><input type="number" inputmode="decimal" data-f="val" value="40" min="0" step="0.5" aria-label="{{Giá trị 1 khách, triệu đồng||Value per customer, VND M}}"></td><td><input type="number" inputmode="decimal" data-f="rate" value="8" min="0" max="100" step="0.5" aria-label="{{Tỷ lệ thành khách, %||Close rate, %}}"></td><td><input type="number" inputmode="decimal" data-f="cur" value="700" min="0" step="10" placeholder="–" aria-label="{{Chi phí đang trả cho 1 khách tiềm năng, ngàn đồng||Current cost per lead, VND k}}"></td><td><button type="button" class="x" aria-label="{{Xóa dòng||Remove row}}">×</button></td></tr>
+          </tbody>
+        </table>
+        <button type="button" class="cadd" data-t="add">{{+ Thêm dòng||+ Add a row}}</button>
+        <p class="ct-n">{{Ô "đang trả" bỏ trống được. Nhập vào thì công cụ so với trần.||The "paying" field can be left blank. Fill it in to compare with the ceiling.}}</p>
+      </div>
+      <div class="cout" aria-live="polite">
+        <p class="cih">{{3. Trần chi phí từng dịch vụ||3. Ceiling per service}}</p>
+        <div class="cbar" data-t="bars"></div>
+        <div class="legend"><span><i></i>{{Trần 1 khách tiềm năng||Ceiling per lead}}</span><span><i class="mk"></i>{{Chi phí đang trả||What you pay now}}</span></div>
+        <p class="cih">{{4. Chi phí đang trả so với trần||4. What you pay against the ceiling}}</p>
+        <div class="cchk" data-t="chk"></div>
+      </div>
+    </div>
+    <p class="mn">{{Số minh họa, không phải mức chuẩn của ngành hay của đơn vị nào. Trần chỉ đúng khi tỷ lệ chốt đo trên cùng một định nghĩa khách tiềm năng: nếu tính cả tin nhắn hỏi giá thì tỷ lệ sẽ thấp hơn nhiều so với chỉ tính số điện thoại.||Illustrative figures, not an industry or company benchmark. The ceiling only holds if the close rate is measured on the same definition of a lead: counting price-check messages gives a much lower rate than counting phone numbers only.}}</p>
+
+    <h2 class="tl-h">{{Cách dùng trong 3 bước||How to use it in 3 steps}}</h2>
+    <ol class="tl-how">
+      <li>{{Chọn mục tiêu: ROAS nếu đã có con số quen dùng, hoặc lợi nhuận muốn giữ nếu biết biên lợi nhuận gộp.||Pick the goal: ROAS if you already work to one, or profit to keep if you know your gross margin.}}</li>
+      <li>{{Nhập từng dịch vụ với giá trị 1 khách và tỷ lệ khách tiềm năng thành khách của 1 đến 3 tháng gần nhất.||Enter each service with its value per customer and its lead-to-customer rate over the last 1 to 3 months.}}</li>
+      <li>{{Dịch vụ vượt trần thì sửa tỷ lệ chốt hoặc nội dung quảng cáo trước, chưa tăng ngân sách.||Where a service is over the ceiling, fix the close rate or the ads first, before adding budget.}}</li>
+    </ol>
+
+    <h2 class="tl-h">{{Câu hỏi thường gặp||Common questions}}</h2>
+    <details class="x"><summary>{{ROAS mục tiêu nên đặt bao nhiêu?||What target ROAS should I use?}}</summary><div class="body"><p>{{Tùy biên lợi nhuận của từng dịch vụ, không có một con số chung. ROAS hòa vốn bằng 1 chia biên lợi nhuận gộp: biên 40% thì ROAS 2,5 mới hòa vốn tiền quảng cáo. Mục tiêu phải cao hơn mức hòa vốn đủ để còn lãi. Nếu chưa chắc, chọn chế độ "Theo lợi nhuận muốn giữ" để công cụ tự tính ROAS.||It depends on each service's margin; there is no single number. Break-even ROAS is 1 divided by gross margin: at a 40% margin you need ROAS 2.5 just to cover the ads. The target must sit far enough above break-even to leave a profit. If unsure, use "By profit to keep" and let the tool work out the ROAS.}}</p></div></details>
+    <details class="x"><summary>{{Tỷ lệ chốt lấy ở đâu?||Where does the close rate come from?}}</summary><div class="body"><p>{{Lấy số khách chốt chia số khách tiềm năng của cùng kỳ, cùng nguồn quảng cáo. Nếu chưa tách được theo dịch vụ, dùng tỷ lệ chung trước rồi tách dần. Công cụ tính phễu giúp tìm tỷ lệ này qua từng tầng.||Divide customers won by leads from the same period and the same ad source. If you cannot split it by service yet, start with the overall rate. The funnel calculator helps you find it stage by stage.}}</p></div></details>
+    <details class="x"><summary>{{Vì sao mỗi dịch vụ có trần khác nhau?||Why does each service have a different ceiling?}}</summary><div class="body"><p>{{Vì giá trị đơn và tỷ lệ chốt khác nhau. Dùng một mức chi phí chung cho mọi dịch vụ sẽ làm dịch vụ giá trị cao bị cắt ngân sách oan, còn dịch vụ giá thấp lại được chi quá tay.||Because order value and close rate differ. One cost target for everything starves high-value services and overspends on cheap ones.}}</p></div></details>
+    <div class="tl-rel"><a class="toolcard" href="@m:funnel" data-ev="tool_open" data-place="ceiling_related"><span class="tc-b"><span class="tc-k">{{Công cụ liên quan||Related tool}}</span><span class="tc-t">{{Tính phễu chuyển đổi||Conversion funnel calculator}}</span><span class="tc-d">{{Từ doanh thu mục tiêu ra số khách tiềm năng, booking, người đến cửa cần có và tỷ lệ chốt thực tế.||From a revenue target to the leads, bookings and visits you need, and your real close rate.}}</span></span><span class="tc-go">{{Mở công cụ||Open the tool}}<i aria-hidden="true">→</i></span></a></div>
+    <!--@ENDCTA-->
+  </div>
+</section>

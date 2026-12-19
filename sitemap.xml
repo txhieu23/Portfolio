@@ -112,4 +112,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://txhieu23.github.io/Portfolio/en/cong-cu/tinh-pheu/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://txhieu23.github.io/Portfolio/cong-cu/tinh-pheu/"/>
   </url>
+  <url>
+    <loc>https://txhieu23.github.io/Portfolio/cong-cu/tran-chi-phi/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://txhieu23.github.io/Portfolio/cong-cu/tran-chi-phi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://txhieu23.github.io/Portfolio/en/cong-cu/tran-chi-phi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://txhieu23.github.io/Portfolio/cong-cu/tran-chi-phi/"/>
+  </url>
+  <url>
+    <loc>https://txhieu23.github.io/Portfolio/en/cong-cu/tran-chi-phi/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://txhieu23.github.io/Portfolio/cong-cu/tran-chi-phi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://txhieu23.github.io/Portfolio/en/cong-cu/tran-chi-phi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://txhieu23.github.io/Portfolio/cong-cu/tran-chi-phi/"/>
+  </url>
 </urlset>
