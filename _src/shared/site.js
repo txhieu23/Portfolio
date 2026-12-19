@@ -38,7 +38,7 @@ const mrun=()=>{const g=k=>Math.max(0,parseFloat(mc.querySelector('[data-q='+k+'
 const cases=Math.ceil(rev/bill),acases=Math.ceil(cases*.7),checkin=Math.ceil(acases/.7),book=Math.ceil(checkin/.6),qphones=Math.ceil(book/.25),budget=qphones*cpp/1000,cac=acases?budget*1e6/acases:0;
 const o={budget:nf(Math.round(budget)),cac:cac<=0?'–':cac<1e6?(en?'VND '+nf(Math.round(cac/1e3))+'k':nf(Math.round(cac/1e3))+' ngàn'):(en?'VND '+nf(cac/1e6,1)+'M':nf(cac/1e6,1)+' triệu'),qphones:nf(qphones),book:nf(book)};
 for(const k in o)mc.querySelector('[data-q-o='+k+']').textContent=o[k];
-full.href=base+'?rev='+rev+'&bill='+g('bill')+'&cpp='+cpp+'#calc'};
+full.href=base+'?rev='+rev+'&bill='+g('bill')+'&cpp='+cpp+'#day-du'};
 mc.addEventListener('input',mrun);mrun();let mt;mc.addEventListener('change',()=>{clearTimeout(mt);mt=setTimeout(()=>track('calculator_use',{tool:'quick',place:'home'}),400)})}
 
 /* Menu ẩn khi cuộn xuống, hiện khi cuộn lên; cụm liên hệ hiện khi cuộn xuống */

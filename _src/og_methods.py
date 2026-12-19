@@ -19,6 +19,8 @@ PAGES = {
              ('Tư vấn theo đánh giá y khoa · Rào cản khách', 'Assessment-led consults · Patient barriers')),
  'ops': ('SOP', ('SOP vận hành', 'Operating SOPs'), ('Ai làm gì,|kiểm ở đâu', 'Who does what,|checked where'),
          ('Hành trình 4 chặng · Chăm sóc · Tiếp nhận · Duyệt nội dung', '4-stage journey · Care · Intake · Content review')),
+ 'funnel': ('f(x)', ('Công cụ miễn phí', 'Free tool'), ('Tính phễu|chuyển đổi', 'Funnel|calculator'),
+            ('Từ doanh số ra số cần ở 6 tầng phễu', 'From revenue to the numbers at 6 funnel levels')),
  'projects': ('2', ('Dự án ngoài', 'External projects'), ('Hai kế hoạch mẫu|tư vấn độc lập', 'Two sample plans|from advisory'),
               ('Viện thẩm mỹ · Chuỗi nha khoa tại TP.HCM', 'Aesthetic institute · Dental chain in HCMC')),
 }

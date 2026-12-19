@@ -58,6 +58,16 @@ if(a===b){P('rate').textContent='100%';P('cost').textContent=money(cost(b));P('m
 else{const rt=o[a]?o[b]/o[a]:0;P('rate').textContent=nf(rt*100,rt<.1?1:0)+'%';P('cost').textContent=money(cost(b));P('mult').textContent='×'+nf(o[b]?o[a]/o[b]:0,1);
 P('say').textContent=en?'Out of every 100 '+NAME[a]+', about '+nf(rt*100,rt<.1?1:0)+' become '+NAME[b]+'.':'Cứ 100 '+NAME[a]+' thì có khoảng '+nf(rt*100,rt<.1?1:0)+' '+NAME[b]+'.'}
 P('costl').textContent=(en?'Cost per ':'Chi phí 1 ')+NAME[b].replace(/s$/,'')};
-c.addEventListener('input',run);c.addEventListener('change',run);run();let t;c.addEventListener('change',()=>{clearTimeout(t);t=setTimeout(()=>track('calculator_use',{tool:'funnel',mode:c.querySelector('[name=mode]:checked').value}),400)})}
+c.addEventListener('input',run);c.addEventListener('change',run);run();
+/* Bản gọn trên trang công cụ: 3 ô nhập dùng chung với bản đầy đủ, tỷ lệ lấy từ bản đầy đủ */
+const gn=$('gon');if(gn){const gq=k=>gn.querySelector('[data-g='+k+']'),fk=k=>c.querySelector('[data-k='+k+']');
+const gupd=()=>{const v=k=>Math.max(0,parseFloat(fk(k).value)||0),pc=k=>Math.max(Math.min(v(k),100),.01)/100;const bill=Math.max(v('bill'),.01),ads=Math.min(v('ads'),100)/100;
+const cases=Math.ceil(v('rev')/bill),acases=Math.ceil(cases*ads),checkin=Math.ceil(acases/pc('close')),book=Math.ceil(checkin/pc('show')),qphones=Math.ceil(book/pc('bk')),budget=qphones*v('cpp')/1000;
+const o={budget:nf(Math.round(budget)),cac:money(acases?budget*1e6/acases:NaN),qphones:nf(qphones),book:nf(book)};for(const k in o)gn.querySelector('[data-g-o='+k+']').textContent=o[k]};
+['rev','bill','cpp'].forEach(k=>gq(k).value=fk(k).value);
+gn.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;fk(k).value=e.target.value;c.querySelector('[name=mode][value=back]').checked=true;c.querySelector('[name=basis][value=cpp]').checked=true;run();gupd()});
+c.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&gq(k))gq(k).value=e.target.value;gupd()});c.addEventListener('change',gupd);gupd();
+let gt;gn.addEventListener('change',()=>{clearTimeout(gt);gt=setTimeout(()=>track('calculator_use',{tool:'quick',place:'funnel'}),400)})}
+let t;c.addEventListener('change',()=>{clearTimeout(t);t=setTimeout(()=>track('calculator_use',{tool:'funnel',mode:c.querySelector('[name=mode]:checked').value}),400)})}
 })();
 </script>

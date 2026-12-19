@@ -430,3 +430,27 @@ dialog.pop::backdrop{background:rgba(10,8,7,.62)}
 @media(max-width:760px){.cmode{width:100%}.cmode label{flex:1}.cmode span{text-align:center;padding:9px 6px;font-size:13px}.calc .ir{grid-template-columns:20px minmax(0,1fr) 76px 52px;gap:6px}.fr .fx{gap:2px 12px}.kp b{font-size:24px}.calc .ir{grid-template-columns:20px minmax(0,1fr) 68px 44px}.ir .iu{font-size:11px}.cmpo b{font-size:19px}}
 
 strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-variant-numeric:tabular-nums}
+
+/* Thẻ mở công cụ trên trang Phương pháp */
+.toolcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;margin-top:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acf);padding:20px;text-decoration:none;color:var(--ink)}
+.tc-b>span{display:block}
+.tc-k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--act);margin-bottom:4px}
+.tc-t{font:800 clamp(22px,2.4vw,28px)/1.1 "Barlow Condensed",sans-serif;margin-bottom:6px}
+.tc-d{color:var(--mute);font-size:14.5px;line-height:1.5;max-width:640px;margin-bottom:12px}
+.tc-s{display:flex!important;flex-wrap:wrap;gap:6px}
+.tc-s i{font-style:normal;font-size:12.5px;font-weight:600;padding:4px 8px;background:var(--soft);border:1px solid var(--line)}
+.tc-go{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.tc-go i{font-style:normal}
+.toolcard:hover .tc-go,.toolcard:focus-visible .tc-go{background:var(--acf);color:#fff}
+.toolcard:hover .tc-t{color:var(--act)}
+@media(max-width:760px){.toolcard{grid-template-columns:1fr}.tc-go{justify-self:start}}
+/* Trang công cụ */
+.tl-help{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0}
+.tl-help a{font-weight:600;color:var(--ink);text-underline-offset:4px}
+.tl-help a::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border:1.5px solid var(--ink);border-radius:50%;font-size:12px;font-weight:800;text-decoration:none}
+.tl-help a:hover{color:var(--act)}
+#gon{margin-top:0}
+.tl-h{margin:clamp(30px,4vw,46px) 0 6px;scroll-margin-top:calc(var(--navh,64px) + 16px)}
+.tl-s{margin:0 0 14px;color:var(--mute);max-width:720px}
+.tl-how{margin:6px 0 0;padding-left:22px;max-width:760px}
+.tl-how li{margin-bottom:8px}

@@ -1,0 +1,83 @@
+<section class="band mh">
+  <div class="wrap">
+    <p class="crumb"><a href="./" data-home>Trần Xuân Hiếu</a> / {{Công cụ||Tools}} / {{Tính phễu chuyển đổi||Funnel calculator}}</p>
+    <h1>{{Tính phễu chuyển đổi||Conversion funnel calculator}}</h1>
+    <p class="lead">{{Từ doanh thu mục tiêu ra số tin nhắn, số điện thoại chất lượng, booking và người đến cửa cần có mỗi tháng, kèm chi phí ở từng tầng. Miễn phí, tính ngay trên trình duyệt, không lưu số anh/chị nhập.||From a revenue target to the messages, quality phone numbers, bookings and check-ins you need each month, with the cost at every level. Free, runs in your browser, nothing you enter is stored.}}</p>
+    <p class="tl-help"><a href="@m:growth#phieu-tinh-nguoc" data-ev="tool_why" data-place="funnel">{{Vì sao tính như vậy?||Why it works this way}}</a><a href="@m:growth#tran-chi-phi" data-ev="tool_why" data-place="funnel">{{Chi phí 1 số bao nhiêu là hợp lý?||What should one number cost?}}</a></p>
+  </div>
+</section>
+
+<section class="band mb">
+  <div class="wrap">
+    <div class="mcalc" id="gon">
+      <div class="mc-h"><p class="mc-t">{{Bản gọn||Quick view}}</p><p class="mc-s">{{Ba số là đủ để biết cần bao nhiêu ngân sách. Bản gọn dùng các tỷ lệ đang đặt ở bản đầy đủ bên dưới.||Three numbers are enough to size the budget. The quick view uses the rates set in the full model below.}}</p></div>
+      <div class="mc-in">
+        <label class="mc-i"><span class="mc-l">{{Doanh thu mục tiêu tháng||Monthly revenue target}}</span><input type="number" inputmode="decimal" data-g="rev" value="2000" min="0" step="100"><span class="mc-u">{{triệu đồng||VND M}}</span></label>
+        <label class="mc-i"><span class="mc-l">{{Giá trị trung bình 1 ca||Average case value}}</span><input type="number" inputmode="decimal" data-g="bill" value="40" min="0" step="1"><span class="mc-u">{{triệu đồng||VND M}}</span></label>
+        <label class="mc-i"><span class="mc-l">{{Chi phí 1 số chất lượng||Cost per quality number}}</span><input type="number" inputmode="decimal" data-g="cpp" value="800" min="0" step="50"><span class="mc-u">{{ngàn đồng||VND k}}</span></label>
+      </div>
+      <div class="mc-out" aria-live="polite">
+        <div class="hl"><b data-g-o="budget">0</b><span>{{Ngân sách quảng cáo cần (triệu đồng)||Ad budget needed (VND M)}}</span></div>
+        <div class="hl"><b data-g-o="cac">0</b><span>{{Chi phí 1 ca từ quảng cáo||Cost per ad-sourced case}}</span></div>
+        <div><b data-g-o="qphones">0</b><span>{{Số chất lượng cần||Quality numbers needed}}</span></div>
+        <div><b data-g-o="book">0</b><span>{{Booking cần||Bookings needed}}</span></div>
+      </div>
+      <a class="mc-full" href="#day-du" data-ev="calculator_full" data-place="funnel">{{Xem đủ 6 tầng, tự đổi tỷ lệ||See all 6 levels, set your own rates}}<i aria-hidden="true">↓</i></a>
+    </div>
+
+    <h2 class="tl-h" id="day-du">{{Bản đầy đủ||Full model}}</h2>
+    <p class="tl-s">{{Đổi chiều tính, nhập tỷ lệ của đơn vị mình, xem chi phí cho 1 lượt ở mỗi tầng và so hai tầng bất kỳ.||Switch direction, enter your own rates, see the cost per unit at each level and compare any two levels.}}</p>
+      <div class="calc c2" id="calc">
+        <div class="cmode" role="radiogroup"><label><input type="radio" name="mode" value="back" checked><span>{{Tính ngược từ mục tiêu||Back from target}}</span></label><label><input type="radio" name="mode" value="fwd"><span>{{Tính xuôi từ ngân sách||Forward from budget}}</span></label></div>
+        <div class="cin">
+          <p class="cih">{{1. Số đầu vào||1. Inputs}}</p>
+          <div class="ibasis" role="radiogroup" aria-labelledby="ibl"><span id="ibl">{{Nhập chi phí theo||Enter cost as}}</span><label><input type="radio" name="basis" value="cpp" checked><span>{{1 số chất lượng||per quality number}}</span></label><label><input type="radio" name="basis" value="bud"><span>{{tổng ngân sách||total budget}}</span></label></div>
+          <div class="ig ig1">
+            <label class="ir" data-show="rev"><span class="ilab">{{Doanh thu mục tiêu tháng||Monthly revenue target}}</span><input type="number" inputmode="decimal" data-k="rev" value="2000" min="0" step="100"><span class="iu">{{triệu đồng||VND M}}</span></label>
+            <label class="ir" data-show="bud"><span class="ilab">{{Ngân sách quảng cáo tháng||Monthly ad budget}}</span><input type="number" inputmode="decimal" data-k="bud" value="270" min="0" step="10"><span class="iu">{{triệu đồng||VND M}}</span></label>
+            <label class="ir"><span class="ilab">{{Giá trị trung bình 1 ca||Average case value}}</span><input type="number" inputmode="decimal" data-k="bill" value="40" min="0" step="1"><span class="iu">{{triệu đồng||VND M}}</span></label>
+            <label class="ir" data-show="cpp"><span class="ilab">{{Chi phí 1 số chất lượng||Cost per quality number}}</span><input type="number" inputmode="decimal" data-k="cpp" value="800" min="0" step="50"><span class="iu">{{ngàn đồng||VND k}}</span></label>
+            <label class="ir"><span class="ilab">{{Tỷ trọng ca đến từ quảng cáo||Share of cases from ads}}</span><input type="number" inputmode="decimal" data-k="ads" value="70" min="0" step="5"><span class="iu">%</span></label>
+          </div>
+          <p class="cih">{{2. Tỷ lệ chuyển đổi||2. Conversion rates}}</p>
+          <div class="ig ig2">
+            <label class="ir"><span class="ino">①</span><span class="ilab">{{Tin nhắn → Tin nhắn chất lượng||Message → Quality message}}</span><input type="number" inputmode="decimal" data-k="qm" value="60" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">②</span><span class="ilab">{{Tin chất lượng → Số (data, QR)||Quality message → Number}}</span><input type="number" inputmode="decimal" data-k="m2p" value="50" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">③</span><span class="ilab">{{Số → Số chất lượng||Number → Quality number}}</span><input type="number" inputmode="decimal" data-k="qp" value="60" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">④</span><span class="ilab">{{Số chất lượng → Booking||Quality number → Booking}}</span><input type="number" inputmode="decimal" data-k="bk" value="25" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">⑤</span><span class="ilab">{{Booking → Đến cửa||Booking → Check-in}}</span><input type="number" inputmode="decimal" data-k="show" value="60" min="0" max="100" step="1"><span class="iu">%</span></label>
+            <label class="ir"><span class="ino">⑥</span><span class="ilab">{{Đến cửa → Chốt ca||Check-in → Case}}</span><input type="number" inputmode="decimal" data-k="close" value="70" min="0" max="100" step="1"><span class="iu">%</span></label>
+          </div>
+        </div>
+        <div class="cout" aria-live="polite">
+          <p class="cih">{{3. Kết quả từng tầng||3. Each stage}}</p>
+          <div class="fun">
+            <div class="fr f1"><div class="fl"><b>{{Tin nhắn||Messages}}</b><span>{{Mọi tin nhắn vào trang, gồm cả tin rác||Every message in, spam included}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="msgs">0</b><span>{{tin||msgs}}</span></div><p class="fx"><b data-c="msgs">0</b><span data-r="msgs"></span><span data-t="msgs"></span></p></div><div class="fr f2"><div class="fl"><b>{{Tin nhắn chất lượng||Quality messages}}</b><span>{{Hỏi đúng dịch vụ đang quảng cáo||Asking about the advertised service}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="qmsgs">0</b><span>{{tin||msgs}}</span></div><p class="fx"><b data-c="qmsgs">0</b><span data-r="qmsgs"></span><span data-t="qmsgs"></span></p></div><div class="fr f3"><div class="fl"><b>{{Số điện thoại, data, mã QR||Phones, data, QR scans}}</b><span>{{Gồm cả số rác, số ít nhu cầu và số có nhu cầu||Junk, low-intent and real-intent numbers together}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="phones">0</b><span>{{số||numbers}}</span></div><p class="fx"><b data-c="phones">0</b><span data-r="phones"></span><span data-t="phones"></span></p></div><div class="fr f4"><div class="fl"><b>{{Số chất lượng||Quality numbers}}</b><span>{{Quan tâm dịch vụ, nghe máy hoặc trả lời tin nhắn liên quan||Interested, answers the call or replies about the service}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="qphones">0</b><span>{{số||numbers}}</span></div><p class="fx"><b data-c="qphones">0</b><span data-r="qphones"></span><span data-t="qphones"></span></p></div><div class="fr f5"><div class="fl"><b>{{Booking||Bookings}}</b><span>{{Đã chốt ngày giờ hẹn||A date and time agreed}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="book">0</b><span>{{lịch||bookings}}</span></div><p class="fx"><b data-c="book">0</b><span data-r="book"></span><span data-t="book"></span></p></div><div class="fr f6"><div class="fl"><b>{{Đến cửa||Check-ins}}</b><span>{{Khách có mặt tại cơ sở||The patient arrives}}</span></div><div class="ft"><i style="width:60%"></i></div><div class="fv"><b data-o="checkin">0</b><span>{{người||people}}</span></div><p class="fx"><b data-c="checkin">0</b><span data-r="checkin"></span><span data-t="checkin"></span></p></div>
+            <div class="fsplit"><div class="fa"><b data-o="acases">0</b><span>{{Ca từ quảng cáo||Cases from ads}}</span><em><span>{{Chi phí 1 ca||Cost per case}}</span> <b data-c="acases">0</b></em></div><div class="fb"><b data-o="rcases">0</b><span>{{Ca giới thiệu, khách cũ||Referral and returning}}</span><em>{{Không tính vào chi phí quảng cáo||Not charged to ad spend}}</em></div></div>
+          </div>
+          <div class="kp">
+            <div><b data-o="cases">0</b><span data-l="cases"></span></div>
+            <div><b data-o="money">0</b><span data-l="money"></span></div>
+            <div><b data-o="roas">0</b><span>{{ROAS phần quảng cáo||ROAS on ad cases}}</span></div>
+            <div><b data-c="acases">0</b><span>{{Chi phí 1 ca từ quảng cáo||Cost per ad-sourced case}}</span></div>
+          </div>
+          <p class="cih">{{4. So hai tầng bất kỳ||4. Compare any two stages}}</p>
+          <div class="cmp">
+            <label>{{Từ tầng||From}}<select data-s="a"><option value="msgs">{{Tin nhắn||Messages}}</option><option value="qmsgs">{{Tin nhắn chất lượng||Quality messages}}</option><option value="phones">{{Số điện thoại, data, mã QR||Phones, data, QR scans}}</option><option value="qphones">{{Số chất lượng||Quality numbers}}</option><option value="book">{{Booking||Bookings}}</option><option value="checkin">{{Đến cửa||Check-ins}}</option><option value="acases">{{Ca chốt từ quảng cáo||Ad-sourced cases}}</option></select></label>
+            <label>{{Đến tầng||To}}<select data-s="b"><option value="msgs">{{Tin nhắn||Messages}}</option><option value="qmsgs">{{Tin nhắn chất lượng||Quality messages}}</option><option value="phones">{{Số điện thoại, data, mã QR||Phones, data, QR scans}}</option><option value="qphones">{{Số chất lượng||Quality numbers}}</option><option value="book">{{Booking||Bookings}}</option><option value="checkin">{{Đến cửa||Check-ins}}</option><option value="acases">{{Ca chốt từ quảng cáo||Ad-sourced cases}}</option></select></label>
+            <div class="cmpo"><div><b data-p="rate">0</b><span>{{Tỷ lệ||Rate}}</span></div><div><b data-p="cost">0</b><span data-p="costl"></span></div><div><b data-p="mult">0</b><span>{{Chi phí tăng giữa hai tầng||Cost step-up}}</span></div></div>
+            <p class="cmps" data-p="say"></p>
+          </div>
+        </div>
+      </div>
+      <p class="mn">{{Số minh họa, không phải số của đơn vị nào. Phễu chỉ tính phần ca đến từ quảng cáo; ca giới thiệu và khách cũ có chỉ tiêu riêng, không chia vào ngân sách. Chi phí cho 1 lượt bằng ngân sách quảng cáo chia số lượng của tầng đó.||Illustrative, not any organization's data. The funnel covers ad-sourced cases only; referral and returning cases have their own target and are not charged to the budget. Cost per unit is the ad budget divided by that stage's count.}}</p>
+
+    <h2 class="tl-h">{{Cách dùng trong 3 bước||How to use it in 3 steps}}</h2>
+    <ol class="tl-how">
+      <li>{{Nhập doanh thu mục tiêu và giá trị trung bình 1 ca của dịch vụ đang chạy quảng cáo.||Enter the revenue target and the average case value of the service you advertise.}}</li>
+      <li>{{Thay tỷ lệ mẫu bằng số của 1 đến 3 tháng gần nhất, lấy từ báo cáo tư vấn và lễ tân.||Replace the sample rates with your last 1 to 3 months, from consultant and front-desk reports.}}</li>
+      <li>{{Tầng có chi phí tăng mạnh nhất là chỗ cần sửa trước khi tăng ngân sách.||The level where cost jumps most is the one to fix before adding budget.}}</li>
+    </ol>
+    <!--@ENDCTA-->
+  </div>
+</section>

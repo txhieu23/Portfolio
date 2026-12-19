@@ -12,9 +12,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src', 'index.src.html')
 MDIR = os.path.join(ROOT, '_src', 'methods')
 PAGES = {'home': '', 'hub': 'cach-lam/', 'strategy': 'cach-lam/chien-luoc/', 'growth': 'cach-lam/tang-truong/',
-         'patient': 'cach-lam/khach-hang/', 'ops': 'cach-lam/van-hanh/', 'projects': 'cach-lam/du-an/'}
+         'patient': 'cach-lam/khach-hang/', 'ops': 'cach-lam/van-hanh/', 'projects': 'cach-lam/du-an/',
+         'funnel': 'cong-cu/tinh-pheu/'}
 MSRC = {'hub': 'hub', 'strategy': 'chien-luoc', 'growth': 'tang-truong', 'patient': 'khach-hang', 'ops': 'van-hanh',
-        'projects': 'du-an'}
+        'projects': 'du-an', 'funnel': 'tinh-pheu'}
+TOOLS = {'funnel'}   # trang công cụ: dùng khung trang Phương pháp, không có thanh điều hướng con
 SUBNAV = [('hub', '', 'Tổng quan', 'Overview'), ('strategy', '01–02', 'Chiến lược', 'Strategy'),
           ('growth', '03–05', 'Tăng trưởng', 'Growth'), ('patient', '06–07', 'Tâm lý khách', 'Patient psychology'),
           ('ops', 'SOP', 'Vận hành', 'Operations'), ('projects', '', 'Dự án ngoài', 'External projects')]
@@ -64,13 +66,17 @@ META_P = {
             'en': ('Operating SOPs in healthcare marketing · Tran Xuan Hieu',
                    'A 4-stage service journey with 5 control points, a care cadence per service, medical vs aesthetic intake routing, a 4-round medical content review and a 12-item handover.')},
     'growth': {'vi': ('Tăng trưởng và đo lường: phễu tính ngược, trần chi phí · Trần Xuân Hiếu',
-                      'Phễu 6 tầng đo bằng số chất lượng, tính ngược từ doanh số với mô hình tính thử, trần chi phí theo giá trị ca, 4 điều kiện dừng chi và mô hình hai cửa vào.'),
+                      'Phễu 6 tầng đo bằng số chất lượng, tính ngược từ doanh số, kèm công cụ tính phễu, trần chi phí theo giá trị ca, 4 điều kiện dừng chi và mô hình hai cửa vào.'),
                'en': ('Growth and measurement: reverse funnel, cost ceilings · Tran Xuan Hieu',
-                      'A funnel counted in quality numbers in 6 levels and worked back from revenue, with a calculator; cost ceilings by case value, 4 stop rules and a two-door model.')},
+                      'A funnel counted in quality numbers in 6 levels and worked back from revenue, with a calculator tool; cost ceilings by case value, 4 stop rules and a two-door model.')},
     'patient': {'vi': ('Tâm lý khách và nội dung trong marketing thẩm mỹ · Trần Xuân Hiếu',
                        'Tư vấn dựa trên đánh giá y khoa với 4 tầng giá theo cấp độ, kết quả tại Bệnh viện Á Âu; xử lý 4 rào cản của khách theo thứ tự với giá đứng thứ tư, và khung video 45 giây.'),
                 'en': ('Patient psychology and content in aesthetic marketing · Tran Xuan Hieu',
                        'Assessment-led consults with 4 price tiers by level, with results at Á Âu Hospital; patient barriers handled in order with price fourth, and a 45-second video frame.')},
+    'funnel': {'vi': ('Công cụ tính phễu chuyển đổi cho phòng khám, bệnh viện tư · Trần Xuân Hiếu',
+                      'Công cụ miễn phí: nhập doanh thu mục tiêu hoặc ngân sách quảng cáo, ra số tin nhắn, số điện thoại chất lượng, booking, người đến cửa và chi phí cho từng tầng phễu 6 tầng F03.'),
+               'en': ('Conversion funnel calculator for clinics and private hospitals · Tran Xuan Hieu',
+                      'Free tool: enter a revenue target or ad budget to get the messages, quality phone numbers, bookings, check-ins and cost at each level of the 6-level F03 funnel.')},
     'projects': {'vi': ('Dự án ngoài: kế hoạch marketing viện thẩm mỹ và chuỗi nha khoa · Trần Xuân Hiếu',
                         'Hai kế hoạch tư vấn độc lập, ẩn danh: viện thẩm mỹ tại TP.HCM (kế hoạch 6 tháng qua Tết, sửa phễu trước khi tăng ads) và chuỗi nha khoa mở cơ sở tại TP.HCM (trụ dịch vụ theo nhu cầu tìm kiếm, kênh 2 giai đoạn).'),
                  'en': ('External projects: aesthetic institute and dental chain plans · Tran Xuan Hieu',
@@ -118,8 +124,9 @@ def jsonld_m(lang, page):
     title, desc = META_P[page][lang]
     root = META[lang]['url']
     url = root + PAGES[page]
-    crumbs = [('Trần Xuân Hiếu' if lang == 'vi' else 'Tran Xuan Hieu', root),
-              ('Phương pháp' if lang == 'vi' else 'Methods', root + PAGES['hub'])]
+    crumbs = [('Trần Xuân Hiếu' if lang == 'vi' else 'Tran Xuan Hieu', root)]
+    if page not in TOOLS:
+        crumbs.append(('Phương pháp' if lang == 'vi' else 'Methods', root + PAGES['hub']))
     if page != 'hub':
         crumbs.append((title.split(' · ')[0].split(':')[0], url))
     data = {'@context': 'https://schema.org', '@type': 'CollectionPage' if page == 'hub' else 'WebPage',
@@ -129,7 +136,12 @@ def jsonld_m(lang, page):
             'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]}}
     if page == 'hub':
-        data['hasPart'] = [{'@type': 'WebPage', 'name': META_P[k][lang][0], 'url': root + PAGES[k]} for k in MSRC if k != 'hub']
+        data['hasPart'] = [{'@type': 'WebPage', 'name': META_P[k][lang][0], 'url': root + PAGES[k]} for k in MSRC if k != 'hub' and k not in TOOLS]
+    if page in TOOLS:
+        data['mainEntity'] = {'@type': 'WebApplication', 'name': title.split(' · ')[0], 'url': url, 'description': desc,
+                              'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Any', 'inLanguage': lang,
+                              'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'VND'},
+                              'author': {'@id': BASE + '#person'}}
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
@@ -150,7 +162,7 @@ def assemble_methods(page):
         for k, n, v, e in SUBNAV) + '</div>'
     order = [k for k, *_ in SUBNAV]
     nx = ''
-    if page != 'hub':
+    if page != 'hub' and page in order:
         i = order.index(page)
         prv = SUBNAV[i - 1] if i > 1 else None
         nxt = SUBNAV[i + 1] if i + 1 < len(SUBNAV) else SUBNAV[0]
@@ -477,6 +489,10 @@ def llms(soup, msoups=None):
                 out.append('- ' + (' · '.join(text_of(k) for k in kids) if len(kids) > 1 else text_of(li)))
     for key, ms in (msoups or {}).items():
         if key == 'hub':
+            continue
+        if key in TOOLS:
+            out += ['', '## Công cụ: ' + text_of(ms.select_one('h1')) + ' (' + BASE + PAGES[key] + ')', text_of(ms.select_one('.lead'))]
+            out += ['- ' + text_of(x) for x in ms.select('.tl-how li')]
             continue
         out += ['', '## Phương pháp: ' + text_of(ms.select_one('h1')) + ' (' + BASE + PAGES[key] + ')']
         for art in ms.select('article.fw'):

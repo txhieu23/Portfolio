@@ -98,4 +98,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://txhieu23.github.io/Portfolio/en/cach-lam/du-an/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://txhieu23.github.io/Portfolio/cach-lam/du-an/"/>
   </url>
+  <url>
+    <loc>https://txhieu23.github.io/Portfolio/cong-cu/tinh-pheu/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://txhieu23.github.io/Portfolio/cong-cu/tinh-pheu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://txhieu23.github.io/Portfolio/en/cong-cu/tinh-pheu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://txhieu23.github.io/Portfolio/cong-cu/tinh-pheu/"/>
+  </url>
+  <url>
+    <loc>https://txhieu23.github.io/Portfolio/en/cong-cu/tinh-pheu/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://txhieu23.github.io/Portfolio/cong-cu/tinh-pheu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://txhieu23.github.io/Portfolio/en/cong-cu/tinh-pheu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://txhieu23.github.io/Portfolio/cong-cu/tinh-pheu/"/>
+  </url>
 </urlset>
