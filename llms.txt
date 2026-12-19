@@ -4,9 +4,9 @@
 > Doanh thu tháng từ 1,8 lên 9,1 tỷ sau 4 tháng: Bệnh viện Á Âu, 06 → 10/2025, trước mùa cao điểm, qua cả tháng 7 âm lịch.
 > Tôi tái cấu trúc dịch vụ, phân loại và chia nhỏ phễu chuyển đổi, đào tạo đội marketing cho bệnh viện, chuỗi phòng khám tư nhân, rồi mới mở rộng ngân sách quảng cáo.
 
-- Bản tiếng Việt: https://txhieu23.github.io/Portfolio/
-- English version: https://txhieu23.github.io/Portfolio/en/
-- CV (PDF): https://txhieu23.github.io/Portfolio/CV-Tran-Xuan-Hieu.pdf
+- Bản tiếng Việt: https://txhieu.com/
+- English version: https://txhieu.com/en/
+- CV (PDF): https://txhieu.com/CV-Tran-Xuan-Hieu.pdf
 - Liên hệ: txhieu23@gmail.com · +84 936 323 699 · Zalo 0936 323 699
 
 ## Ghi chú về hồ sơ
@@ -99,7 +99,7 @@ Dược phẩm Speclife · Cổ đông sáng lập · 06/2022 – 07/2025
 - Lãnh đạo và quản trị điều hành thời đại 4.0, TS. Alok Bharadwaj (2018)
 - Trí tuệ cảm xúc, TS. Lê Thẩm Dương (2017)
 
-## Phương pháp: Chiến lược và kế hoạch (https://txhieu23.github.io/Portfolio/cach-lam/chien-luoc/)
+## Phương pháp: Chiến lược và kế hoạch (https://txhieu.com/cach-lam/chien-luoc/)
 
 ### Tái cấu trúc 10 bước trên 4 lớp
 - Vấn đề: Doanh thu giảm thì tăng quảng cáo, trong khi chỗ tắc nằm ở dịch vụ, phễu hoặc phối hợp.
@@ -131,7 +131,7 @@ Dược phẩm Speclife · Cổ đông sáng lập · 06/2022 – 07/2025
 - ↺Người duyệt chỉnh khung thì làm lại vòng 1. Không tự nhảy sang vòng 2 khi khung chưa được duyệt.
 - Đã dùng cho Hai kế hoạch mẫu cấp độ 5 ở mục Dự án ngoài: một viện thẩm mỹ và một chuỗi nha khoa mở cơ sở mới. Xem: Viện thẩm mỹ · Chuỗi nha khoa
 
-## Phương pháp: Tăng trưởng và đo lường (https://txhieu23.github.io/Portfolio/cach-lam/tang-truong/)
+## Phương pháp: Tăng trưởng và đo lường (https://txhieu.com/cach-lam/tang-truong/)
 
 ### Phễu 6 tầng đo bằng số chất lượng, tính ngược từ doanh số
 - Vấn đề: Lead tính bằng tin nhắn, dễ làm đẹp và không nói gì về tiền.
@@ -175,7 +175,7 @@ Dược phẩm Speclife · Cổ đông sáng lập · 06/2022 – 07/2025
 - Chỉ nhắm từ 18 tuổiCửa phổ thông không nhắm người dưới 18 tuổi.
 - Nơi dùngDùng trong kế hoạch mẫu cho một viện thẩm mỹ tại TP.HCM. Khung này chưa gắn số liệu kết quả. Xem dự án →
 
-## Phương pháp: Tâm lý khách và nội dung (https://txhieu23.github.io/Portfolio/cach-lam/khach-hang/)
+## Phương pháp: Tâm lý khách và nội dung (https://txhieu.com/cach-lam/khach-hang/)
 
 ### Tư vấn dựa trên đánh giá y khoa, không dựa trên giảm giá
 - Vấn đề: Khách nhận báo giá trước khi biết mình cần gì, so giá rồi bỏ đi.
@@ -217,7 +217,7 @@ Dược phẩm Speclife · Cổ đông sáng lập · 06/2022 – 07/2025
 - 38–45sLời mờiMột hành động
 - Nơi dùngDùng trong kế hoạch cho Bệnh viện Á Âu Q4/2026 và kế hoạch mẫu cho một viện thẩm mỹ tại TP.HCM. Khung này chưa gắn số liệu kết quả. Xem dự án →
 
-## Phương pháp: Vận hành và SOP (https://txhieu23.github.io/Portfolio/cach-lam/van-hanh/)
+## Phương pháp: Vận hành và SOP (https://txhieu.com/cach-lam/van-hanh/)
 
 ### Hành trình dịch vụ 4 chặng, 5 điểm kiểm soát
 - Vấn đề: Sai sót nằm ở chỗ giao giữa các bộ phận: tư vấn ghi một đằng, phòng mổ làm một nẻo, khiếu nại không ai nhận.
@@ -311,7 +311,7 @@ Quy trình chỉ có giá trị khi người sau dùng được. Mỗi lần r�
 - Phân công nhân sự
 - Thiết bị
 
-## Phương pháp: Dự án ngoài (https://txhieu23.github.io/Portfolio/cach-lam/du-an/)
+## Phương pháp: Dự án ngoài (https://txhieu.com/cach-lam/du-an/)
 
 ### Kế hoạch 6 tháng qua Tết: sửa phễu trước, tăng ads sau
 - Bối cảnh: Doanh số đạt đỉnh 2,62 tỷ ở T8/2026 rồi còn 1,56 tỷ ở T10. Cần kế hoạch 6 tháng qua mùa Tết.
@@ -364,31 +364,31 @@ Quy trình chỉ có giá trị khi người sau dùng được. Mỗi lần r�
 - 6,5–9T10~38% 11,5–15,5T11~30% 14–18T12~30% 20Q1/2027~22% 20Ổn định20%
 - Framework dùng
 
-## Công cụ: Tính phễu chuyển đổi (https://txhieu23.github.io/Portfolio/cong-cu/tinh-pheu/)
+## Công cụ: Tính phễu chuyển đổi (https://txhieu.com/cong-cu/tinh-pheu/)
 Từ doanh thu mục tiêu ra số tin nhắn, số điện thoại chất lượng, booking và người đến cửa cần có mỗi tháng, kèm chi phí ở từng tầng. Miễn phí, tính ngay trên trình duyệt, không lưu số anh/chị nhập.
 - Nhập doanh thu mục tiêu và giá trị trung bình 1 ca của dịch vụ đang chạy quảng cáo.
 - Thay tỷ lệ mẫu bằng số của 1 đến 3 tháng gần nhất, lấy từ báo cáo tư vấn và lễ tân.
 - Tầng có chi phí tăng mạnh nhất là chỗ cần sửa trước khi tăng ngân sách.
 
-## Công cụ: Tính trần chi phí quảng cáo (https://txhieu23.github.io/Portfolio/cong-cu/tran-chi-phi/)
+## Công cụ: Tính trần chi phí quảng cáo (https://txhieu.com/cong-cu/tran-chi-phi/)
 Biết được 1 khách tiềm năng (số điện thoại, tin nhắn để lại thông tin, form đăng ký) đáng giá tối đa bao nhiêu tiền quảng cáo, theo giá trị đơn và tỷ lệ chốt của chính anh/chị. Dùng cho spa, phòng khám, trung tâm đào tạo, dịch vụ và agency. Miễn phí, không lưu số nhập.
 - Chọn mục tiêu: ROAS nếu đã có con số quen dùng, hoặc lợi nhuận muốn giữ nếu biết biên lợi nhuận gộp.
 - Nhập từng dịch vụ với giá trị 1 khách và tỷ lệ khách tiềm năng thành khách của 1 đến 3 tháng gần nhất.
 - Dịch vụ vượt trần thì sửa tỷ lệ chốt hoặc nội dung quảng cáo trước, chưa tăng ngân sách.
 
-## Công cụ: Tính điểm hòa vốn quảng cáo bán hàng (https://txhieu23.github.io/Portfolio/cong-cu/hoa-von/)
+## Công cụ: Tính điểm hòa vốn quảng cáo bán hàng (https://txhieu.com/cong-cu/hoa-von/)
 Biết mỗi đơn được chi tối đa bao nhiêu tiền quảng cáo mà chưa lỗ, ROAS bao nhiêu mới hòa vốn, và quảng cáo đang chạy có thật sự có lãi sau phí sàn, ship, đơn hoàn. Dùng cho shop online, bán trên sàn, website hay mạng xã hội. Miễn phí, không lưu số nhập.
 - Nhập giá bán, giá vốn, ship và phí sàn của một đơn, tính cả tỷ lệ hoàn hủy thực tế.
 - Đọc chi phí quảng cáo tối đa cho 1 đơn và ROAS hòa vốn: thấp hơn mức này là đang bán lỗ.
 - Nhập số quảng cáo tháng gần nhất để biết lãi thật, và cần bao nhiêu đơn để gánh chi phí cố định.
 
-## Công cụ: Tìm tầng phễu đang rơi nhiều khách nhất (https://txhieu23.github.io/Portfolio/cong-cu/tang-roi-khach/)
+## Công cụ: Tìm tầng phễu đang rơi nhiều khách nhất (https://txhieu.com/cong-cu/tang-roi-khach/)
 Nhập số khách ở từng tầng trong tháng, từ lúc hỏi đến lúc chốt, cùng tỷ lệ của tháng tốt nhất hoặc mục tiêu của anh/chị. Công cụ chỉ ra tầng đáng sửa trước và sửa xong thì thêm bao nhiêu ca, bao nhiêu doanh thu. Dùng cho chủ và quản lý phòng khám, spa, trung tâm dịch vụ. Miễn phí, không lưu số nhập.
 - Lấy số tháng gần nhất ở từng tầng: khách hỏi, để lại số, đặt lịch, đến cửa, chốt.
 - Điền tỷ lệ so sánh từ tháng tốt nhất của chính anh/chị, hoặc mục tiêu đội đã thống nhất.
 - Sửa tầng đứng đầu bảng trước, dùng các câu hỏi gợi ý để tìm nguyên nhân, rồi đo lại tháng sau.
 
-## Công cụ: Danh sách câu hỏi trước khi làm thủ thuật (https://txhieu23.github.io/Portfolio/cong-cu/cau-hoi-thu-thuat/)
+## Công cụ: Danh sách câu hỏi trước khi làm thủ thuật (https://txhieu.com/cong-cu/cau-hoi-thu-thuat/)
 Chọn loại thủ thuật để có danh sách câu hỏi nên hỏi cơ sở và bác sĩ trước khi quyết định: về người làm, rủi ro, chi phí và chăm sóc sau đó. Đánh dấu câu đã hỏi, sao chép hoặc in ra mang theo. Dành cho người sắp khám, làm thẩm mỹ và người nhà. Miễn phí, không lưu gì.
 - Chọn loại thủ thuật, đánh dấu nếu anh/chị hỏi cho người nhà.
 - Sao chép hoặc in danh sách, mang theo khi đi tư vấn.
