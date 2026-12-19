@@ -22,6 +22,7 @@ python _src/og_methods.py     # chỉ khi đổi tiêu đề trang Phương phá
 | Hành trình nghề, học vấn | `home/08-hanh-trinh.html` | Chỉ trang chủ |
 | Kênh cá nhân | `home/09-kenh.html` | Chỉ trang chủ |
 | Thùng nước, Bài toán thường gặp | `home/10-thung-nuoc.html` | Chỉ trang chủ |
+| Câu hỏi thường gặp trang chủ (tự sinh FAQPage, vào llms.txt) | `home/10b-hoi-dap.html` | Trang chủ |
 | Khối liên hệ | `home/11-lien-he.html` | Chỉ trang chủ |
 | Thanh liên hệ nổi (Gọi, Zalo, Email) | `home/12-dock.html` | Chỉ trang chủ |
 | Menu trên cùng, menu Phương pháp và Công cụ | `shared/nav.html` | Mọi trang |

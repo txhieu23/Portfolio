@@ -307,7 +307,7 @@ def add_pops(soup, lang, page):
                 for at in ('id', 'data-ev'):
                     if el.has_attr(at):
                         del el[at]
-            full = t.new_tag('a', href='@m:%s#%s' % (k, h), target='_blank', rel='noopener')
+            full = t.new_tag('a', href='@m:%s#%s' % (k, h))
             full['class'] = 'pop-full'
             full.string = 'Xem đầy đủ →' if lang == 'vi' else 'Open in full →'
             box.append(full)
@@ -436,15 +436,12 @@ def build(lang, page='home'):
         add_pops(soup, lang, page)
         for a in soup.select('a[href^="@h:"]'):
             a['href'] = home_rel + a['href'][3:]
-            a['target'] = '_blank'; a['rel'] = 'noopener'
-    # 5c. Link giữa các trang Phương pháp; từ trang chủ mở tab mới
+    # 5c. Link giữa các trang: mọi link nội bộ mở cùng tab (tab mới chỉ cho PDF và link ra ngoài)
     for a in soup.select('a[href^="@m:"]'):
         k, _, h = a['href'][3:].partition('#')
         a['href'] = ('./' if k == page else home_rel + PAGES[k]) + ('#' + h if h else '')
         if k == page and not h:
             a['aria-current'] = 'page'
-        if page == 'home' and not a.find_parent('footer'):
-            a['target'] = '_blank'; a['rel'] = 'noopener'
 
     # 6. Nút đổi ngôn ngữ thành link thật
     sw = soup.select_one('.lang')
@@ -492,8 +489,11 @@ def build(lang, page='home'):
     if fh is not None:
         qa = []
         for d in fh.find_next_siblings('details'):
+            # Bỏ đoạn chỉ chứa một link dẫn (vd. "Xem case…", "Mở công cụ…") khỏi câu trả lời
+            ans = ' '.join(text_of(x) for x in d.select_one('.body').find_all(['p', 'li', 'ul', 'ol'], recursive=False)
+                           if not (x.name == 'p' and x.a is not None and text_of(x) == text_of(x.a)))
             qa.append({'@type': 'Question', 'name': text_of(d.summary),
-                       'acceptedAnswer': {'@type': 'Answer', 'text': text_of(d.select_one('.body'))}})
+                       'acceptedAnswer': {'@type': 'Answer', 'text': ans or text_of(d.select_one('.body'))}})
         if qa:
             fq = soup.new_tag('script', type='application/ld+json')
             fq.string = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': qa}, ensure_ascii=False, indent=1)
@@ -577,6 +577,11 @@ def llms(soup, msoups=None):
             for li in sec.select('li'):
                 kids = [k for k in li.find_all(True, recursive=False) if text_of(k)]
                 out.append('- ' + (' · '.join(text_of(k) for k in kids) if len(kids) > 1 else text_of(li)))
+    faq = soup.select('#hoi-dap details.x')
+    if faq:
+        out += ['', '## Câu hỏi thường gặp']
+        for d in faq:
+            out.append('- ' + text_of(d.select_one('summary')) + ' ' + text_of(d.select_one('.body > p')))
     for key, ms in (msoups or {}).items():
         if key == 'hub':
             continue
