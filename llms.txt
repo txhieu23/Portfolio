@@ -13,10 +13,11 @@
 - Kết quả gắn ở từng framework là kết quả của cả đơn vị trong giai đoạn áp dụng. Framework chưa có số liệu kết quả thì không gắn kết quả.
 
 ## Số liệu chính
-- 10 năm: Trong bệnh viện, phòng khám thẩm mỹ và dược mỹ phẩm
-- 8: Bệnh viện, phòng khám đã trực tiếp làm marketing
-- 20: Nhân sự marketing quản lý trực tiếp
-- 2,2 tỷ: Ngân sách quảng cáo mỗi tháng lớn nhất từng tự quản lý và vận hành
+- 10 năm: Gắn bó cùng bệnh viện, phòng khám thẩm mỹ và dược mỹ phẩm
+- 8: Bệnh viện, phòng khám đã trực tiếp đồng hành mảng marketing
+- 20: Nhân sự marketing và telesale từng trực tiếp dẫn dắt
+- 2,2 tỷ: Ngân sách quảng cáo/tháng lớn nhất từng tự tay vận hành
+- 8,1 tỷ: Tổng ngân sách quảng cáo/tháng lớn nhất từng quản lý cùng đội ngũ
 
 ## Case study
 

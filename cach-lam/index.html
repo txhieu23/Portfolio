@@ -192,11 +192,26 @@ nav .links .mm-p a{white-space:normal}
 @media(prefers-reduced-motion:reduce){.hst{--p:1!important}}
 </style>
 <style>
-.figs{border-block:1px solid var(--line);padding-block:26px;background:var(--card)}
-.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px}
-.figs strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,4vw,50px);line-height:1;color:var(--ac)}
-.figs .wrap>div>span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
-@media(max-width:760px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs{border-block:1px solid var(--line);padding-block:28px;background:var(--card)}
+.figs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.figs .wrap>div{padding:4px 18px;border-left:1px solid var(--line)}
+.figs .wrap>div:first-child{border-left:0;padding-left:0}
+.figs .wrap>div:last-child{padding-right:0}
+.figs strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,3.4vw,48px);line-height:1;color:var(--ac);white-space:nowrap}
+.figs .wrap>div>span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:var(--mute);text-wrap:balance}
+@media(max-width:1100px){
+  .figs .wrap{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}
+  .figs .wrap>div{grid-column:span 2}
+  .figs .wrap>div:nth-child(n+4){grid-column:span 3}
+  .figs .wrap>div:nth-child(4){border-left:0;padding-left:0}
+}
+@media(max-width:760px){
+  .figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+  .figs .wrap>div,.figs .wrap>div:nth-child(n+4){grid-column:span 1;padding:0 0 0 14px;border-left:1px solid var(--line)}
+  .figs .wrap>div:first-child{grid-column:1/-1;border-left:0;padding-left:0}
+  .figs .wrap>div:nth-child(2n){border-left:0;padding-left:0}
+  .figs .wrap>div>span{font-size:13.5px}
+}
 </style>
 <style>
 .cases{display:grid;gap:24px;margin-top:24px}

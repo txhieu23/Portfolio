@@ -1,14 +1,30 @@
 <!-- ============ SỐ LIỆU CHÍNH ============ -->
 <style>
-.figs{border-block:1px solid var(--line);padding-block:26px;background:var(--card)}
-.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px}
-.figs strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,4vw,50px);line-height:1;color:var(--ac)}
-.figs .wrap>div>span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
-@media(max-width:760px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs{border-block:1px solid var(--line);padding-block:28px;background:var(--card)}
+.figs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.figs .wrap>div{padding:4px 18px;border-left:1px solid var(--line)}
+.figs .wrap>div:first-child{border-left:0;padding-left:0}
+.figs .wrap>div:last-child{padding-right:0}
+.figs strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,3.4vw,48px);line-height:1;color:var(--ac);white-space:nowrap}
+.figs .wrap>div>span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:var(--mute);text-wrap:balance}
+@media(max-width:1100px){
+  .figs .wrap{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}
+  .figs .wrap>div{grid-column:span 2}
+  .figs .wrap>div:nth-child(n+4){grid-column:span 3}
+  .figs .wrap>div:nth-child(4){border-left:0;padding-left:0}
+}
+@media(max-width:760px){
+  .figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+  .figs .wrap>div,.figs .wrap>div:nth-child(n+4){grid-column:span 1;padding:0 0 0 14px;border-left:1px solid var(--line)}
+  .figs .wrap>div:first-child{grid-column:1/-1;border-left:0;padding-left:0}
+  .figs .wrap>div:nth-child(2n){border-left:0;padding-left:0}
+  .figs .wrap>div>span{font-size:13.5px}
+}
 </style>
 <section class="band figs" aria-label="Số liệu chính"><div class="wrap">
-  <div><strong><span class="vi">10 năm</span><span class="en">10 yrs</span></strong><span><span class="vi">Trong bệnh viện, phòng khám thẩm mỹ và dược mỹ phẩm</span><span class="en">In hospitals, aesthetic clinics and dermocosmetics</span></span></div>
-  <div><strong>8</strong><span><span class="vi">Bệnh viện, phòng khám đã trực tiếp làm marketing</span><span class="en">Hospitals and clinics I have run marketing for</span></span></div>
-  <div><strong>20</strong><span><span class="vi">Nhân sự marketing quản lý trực tiếp</span><span class="en">Marketing staff managed directly</span></span></div>
-  <div><strong><span class="vi">2,2 tỷ</span><span class="en">VND 2.2B</span></strong><span><span class="vi">Ngân sách quảng cáo mỗi tháng lớn nhất từng tự quản lý và vận hành</span><span class="en">Largest monthly ad budget I managed and ran myself</span></span></div>
+  <div><strong><span class="vi">10 năm</span><span class="en">10 yrs</span></strong><span><span class="vi">Gắn bó cùng bệnh viện, phòng khám thẩm mỹ và dược mỹ&nbsp;phẩm</span><span class="en">With hospitals, aesthetic clinics and dermocosmetics</span></span></div>
+  <div><strong>8</strong><span><span class="vi">Bệnh viện, phòng khám đã trực tiếp đồng hành mảng&nbsp;marketing</span><span class="en">Hospitals and clinics I have worked with directly on marketing</span></span></div>
+  <div><strong>20</strong><span><span class="vi">Nhân sự marketing và telesale từng trực tiếp dẫn&nbsp;dắt</span><span class="en">Marketing and telesales staff I have led directly</span></span></div>
+  <div><strong><span class="vi">2,2 tỷ</span><span class="en">VND 2.2B</span></strong><span><span class="vi">Ngân sách quảng cáo/tháng lớn nhất từng tự tay vận hành</span><span class="en">Largest monthly ad&nbsp;budget I have run hands-on</span></span></div>
+  <div><strong><span class="vi">8,1 tỷ</span><span class="en">VND 8.1B</span></strong><span><span class="vi">Tổng ngân sách quảng cáo/tháng lớn nhất từng quản lý cùng đội&nbsp;ngũ</span><span class="en">Largest total monthly ad&nbsp;budget managed with my&nbsp;team</span></span></div>
 </div></section>
