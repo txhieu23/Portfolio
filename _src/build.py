@@ -5,7 +5,7 @@ llms.txt và sitemap.xml từ các file nguồn song ngữ trong _src/.
 Chạy từ thư mục gốc repo:  python3 _src/build.py
 Sửa nội dung ở _src/index.src.html, không sửa trực tiếp index.html hay en/index.html.
 """
-import datetime, json, os, re
+import datetime, hashlib, json, os, re
 from bs4 import BeautifulSoup, Comment
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,18 +23,22 @@ SUBNAV = [('hub', '', 'Tổng quan', 'Overview'), ('strategy', '01–02', 'Chi�
           ('growth', '03–05', 'Tăng trưởng', 'Growth'), ('patient', '06–07', 'Tâm lý khách', 'Patient psychology'),
           ('ops', 'SOP', 'Vận hành', 'Operations'), ('projects', '', 'Dự án ngoài', 'External projects')]
 BASE = 'https://txhieu23.github.io/Portfolio/'
+# Tên miền riêng: khi gốc repo có file CNAME (vd. txhieu.com), mọi link tuyệt đối, sitemap, robots chuyển sang tên miền đó
+_cname = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'CNAME')
+if os.path.exists(_cname):
+    BASE = 'https://' + open(_cname, encoding='utf-8').read().strip().strip('/') + '/'
 TODAY = datetime.date.today().isoformat()
 
 META = {
     'vi': dict(
         title='Trần Xuân Hiếu · Trưởng phòng Marketing y tế và thẩm mỹ',
-        desc='Trần Xuân Hiếu, Trưởng phòng Marketing y tế và thẩm mỹ, 10 năm kinh nghiệm. Doanh thu tháng 1,8 lên 9,1 tỷ sau 4 tháng tại Bệnh viện Á Âu. Quản lý đội marketing 20 người.',
+        desc='Trưởng phòng Marketing y tế và thẩm mỹ, 10 năm. Doanh thu tháng 1,8 lên 9,1 tỷ sau 4 tháng tại Bệnh viện Á Âu, dẫn dắt đội 20 người. Case study, SOP, công cụ.',
         og_title='Trần Xuân Hiếu · Trưởng phòng Marketing y tế và thẩm mỹ',
         og_desc='Doanh thu tháng 1,8 lên 9,1 tỷ sau 4 tháng. Quản lý đội marketing 20 người. Case study, hành trình người bệnh, quy trình 10 bước.',
         og_image='og-cover.jpg', locale='vi_VN', url=BASE),
     'en': dict(
         title='Tran Xuan Hieu · Head of Marketing, Healthcare & Aesthetics',
-        desc='Tran Xuan Hieu, Head of Marketing in healthcare and aesthetics with 10 years of experience. Monthly revenue from VND 1.8B to 9.1B in 4 months at Á Âu Hospital. Led marketing teams of 20.',
+        desc='Head of Marketing in healthcare and aesthetics, 10 years. Monthly revenue from VND 1.8B to 9.1B in 4 months at Á Âu Hospital, leading a team of 20.',
         og_title='Tran Xuan Hieu · Head of Marketing, Healthcare & Aesthetics',
         og_desc='Monthly revenue from VND 1.8B to 9.1B in 4 months. Led a 20-person marketing team. Case studies, patient journey and a 10-step process.',
         og_image='og-cover-en.jpg', locale='en_US', url=BASE + 'en/'),
@@ -45,60 +49,60 @@ ALT = {
                           'Portrait of Tran Xuan Hieu, Head of Marketing in healthcare and aesthetics'),
     'anh-chan-dung-tach.webp': ('Chân dung Trần Xuân Hiếu, Trưởng phòng Marketing y tế và thẩm mỹ',
                                 'Portrait of Tran Xuan Hieu, Head of Marketing in healthcare and aesthetics'),
-    'case-speclife.jpg': ('Bọt vệ sinh nam giới S1 For Men của Speclife',
+    'case-speclife.webp': ('Bọt vệ sinh nam giới S1 For Men của Speclife',
                           'Speclife S1 For Men hygiene foam'),
-    'hoi-thao.jpg': ('Hội thảo ra mắt công nghệ mới', 'Launch seminar for a new technology'),
-    'doi-ngu.jpg': ('Hoạt động cùng đội ngũ marketing', 'Activity with the marketing team'),
+    'hoi-thao.webp': ('Hội thảo ra mắt công nghệ mới', 'Launch seminar for a new technology'),
+    'doi-ngu.webp': ('Hoạt động cùng đội ngũ marketing', 'Activity with the marketing team'),
 }
 ARIA_EN = {'Số liệu chính': 'Key figures', 'Cách tôi làm': 'How I work',
            'Chu trình quản lý ngân sách': 'Budget management cycle', 'Ngôn ngữ / Language': 'Language',
            'Lịch sử khung': 'Framework history', 'Phương pháp': 'Methods', 'Chế độ sáng tối': 'Light or dark mode', 'Trần Xuân Hiếu, trang chủ': 'Tran Xuan Hieu, home', 'Khung': 'Frameworks', 'Hành trình dịch vụ': 'Service journey', 'Đóng': 'Close'}
 CV = {'vi': 'CV-Tran-Xuan-Hieu.pdf', 'en': 'CV-Tran-Xuan-Hieu-EN.pdf'}
 META_P = {
-    'hub': {'vi': ('Phương pháp · 7 framework, 4 SOP, 2 dự án · Trần Xuân Hiếu',
-                   'Framework, SOP và dự án ngoài của Trần Xuân Hiếu trong marketing y tế và thẩm mỹ: tái cấu trúc 10 bước, kế hoạch 3 đầu vào, phễu tính ngược, trần chi phí, hai cửa vào, tư vấn theo đánh giá y khoa, rào cản khách hàng, cùng 4 SOP vận hành. Mỗi khung ghi rõ nơi áp dụng và kết quả.'),
-            'en': ('Methods · 7 frameworks, 4 SOPs, 2 projects · Tran Xuan Hieu',
-                   'Frameworks, SOPs and external projects by Tran Xuan Hieu in healthcare and aesthetic marketing: 10-step restructuring, 3-input planning, a reverse funnel, cost ceilings, two doors, assessment-led consults, patient barriers and 4 operating SOPs, each with where it ran and what happened.')},
-    'strategy': {'vi': ('Chiến lược và kế hoạch: tái cấu trúc 10 bước, kế hoạch 3 đầu vào · Trần Xuân Hiếu',
-                        'Tái cấu trúc 10 bước trên 4 lớp (chẩn đoán, hiểu khách, chiến lược, thực thi) với kết quả tại Bệnh viện Á Âu, Dr. Đắc Quang và Bệnh viện Sante; lập kế hoạch 3 đầu vào, 5 cấp độ sâu, 2 vòng duyệt.'),
-                 'en': ('Strategy and planning: 10-step restructuring, 3-input plans · Tran Xuan Hieu',
-                        '10-step restructuring on 4 layers (audit, customer intelligence, strategy, execution) with results at Á Âu Hospital, Dr. Đắc Quang and Sante Hospital; 3-input planning with 5 depth levels and 2 review rounds.')},
-    'ops': {'vi': ('SOP vận hành trong marketing y tế · Trần Xuân Hiếu',
-                   'Hành trình dịch vụ 4 chặng với 5 điểm kiểm soát, nhịp chăm sóc theo nhóm dịch vụ, tiếp nhận và phân luồng bệnh lý, thẩm mỹ, duyệt nội dung y tế 4 vòng, bàn giao 12 hạng mục.'),
-            'en': ('Operating SOPs in healthcare marketing · Tran Xuan Hieu',
-                   'A 4-stage service journey with 5 control points, a care cadence per service, medical vs aesthetic intake routing, a 4-round medical content review and a 12-item handover.')},
-    'growth': {'vi': ('Tăng trưởng và đo lường: phễu tính ngược, trần chi phí · Trần Xuân Hiếu',
-                      'Phễu 6 tầng đo bằng số chất lượng, tính ngược từ doanh số, kèm công cụ tính phễu, trần chi phí theo giá trị ca, 4 điều kiện dừng chi và mô hình hai cửa vào.'),
-               'en': ('Growth and measurement: reverse funnel, cost ceilings · Tran Xuan Hieu',
-                      'A funnel counted in quality numbers in 6 levels and worked back from revenue, with a calculator tool; cost ceilings by case value, 4 stop rules and a two-door model.')},
-    'patient': {'vi': ('Tâm lý khách và nội dung trong marketing thẩm mỹ · Trần Xuân Hiếu',
-                       'Tư vấn dựa trên đánh giá y khoa với 4 tầng giá theo cấp độ, kết quả tại Bệnh viện Á Âu; xử lý 4 rào cản của khách theo thứ tự với giá đứng thứ tư, và khung video 45 giây.'),
-                'en': ('Patient psychology and content in aesthetic marketing · Tran Xuan Hieu',
-                       'Assessment-led consults with 4 price tiers by level, with results at Á Âu Hospital; patient barriers handled in order with price fourth, and a 45-second video frame.')},
-    'funnel': {'vi': ('Công cụ tính phễu chuyển đổi cho phòng khám, bệnh viện tư · Trần Xuân Hiếu',
-                      'Công cụ miễn phí: nhập doanh thu mục tiêu hoặc ngân sách quảng cáo, ra số tin nhắn, số điện thoại chất lượng, booking, người đến cửa và chi phí cho từng tầng phễu 6 tầng F03.'),
-               'en': ('Conversion funnel calculator for clinics and private hospitals · Tran Xuan Hieu',
-                      'Free tool: enter a revenue target or ad budget to get the messages, quality phone numbers, bookings, check-ins and cost at each level of the 6-level F03 funnel.')},
-    'ceiling': {'vi': ('Công cụ tính trần chi phí quảng cáo cho 1 khách tiềm năng · Trần Xuân Hiếu',
-                       'Công cụ miễn phí: tính chi phí quảng cáo tối đa cho 1 khách tiềm năng và 1 khách chốt theo giá trị đơn, tỷ lệ chốt và ROAS hoặc lợi nhuận muốn giữ. Nhiều dịch vụ cùng lúc, so với chi phí đang trả.'),
-                'en': ('Ad cost ceiling calculator: max cost per lead · Tran Xuan Hieu',
-                       'Free tool: the most you can pay in ads per lead and per customer, from order value, close rate and target ROAS or the profit you want to keep. Several services at once, compared with what you pay now.')},
-    'breakeven': {'vi': ('Công cụ tính điểm hòa vốn quảng cáo cho shop online · Trần Xuân Hiếu',
-                         'Công cụ miễn phí: chi phí quảng cáo tối đa cho 1 đơn, ROAS hòa vốn và ROAS cần để giữ lãi, tính cả phí sàn, ship, đơn hoàn. Kiểm tra quảng cáo đang chạy lãi hay lỗ.'),
-                  'en': ('Ad break-even calculator for online shops · Tran Xuan Hieu',
-                         'Free tool: the max ad cost per order, break-even ROAS and the ROAS needed to keep profit, after platform fees, shipping and returns. Check whether running ads make or lose money.')},
-    'leak': {'vi': ('Công cụ tìm tầng phễu rơi khách cho phòng khám, spa · Trần Xuân Hiếu',
-                    'Công cụ miễn phí: nhập số khách từng tầng từ lúc hỏi đến lúc chốt, biết tầng nào rơi nhiều nhất, sửa xong thêm bao nhiêu ca và doanh thu, kèm câu hỏi kiểm tra từng tầng.'),
-             'en': ('Funnel leak finder for clinics and spas · Tran Xuan Hieu',
-                    'Free tool: enter customers at each stage from enquiry to purchase, find the stage losing the most, the extra cases and revenue a fix brings, with check questions for each stage.')},
-    'askdoc': {'vi': ('Danh sách câu hỏi trước khi làm thủ thuật, thẩm mỹ · Trần Xuân Hiếu',
-                      'Công cụ miễn phí cho người sắp khám, làm thẩm mỹ và người nhà: danh sách câu hỏi nên hỏi về người làm, rủi ro, chi phí, chăm sóc sau thủ thuật. Không phải lời khuyên y khoa.'),
-               'en': ('Questions to ask before a medical or aesthetic procedure · Tran Xuan Hieu',
-                      'Free tool for patients and families: the questions to ask about who does it, the risks, the cost and the aftercare before a procedure. Not medical advice.')},
-    'projects': {'vi': ('Dự án ngoài: kế hoạch marketing viện thẩm mỹ và chuỗi nha khoa · Trần Xuân Hiếu',
-                        'Hai kế hoạch tư vấn độc lập, ẩn danh: viện thẩm mỹ tại TP.HCM (kế hoạch 6 tháng qua Tết, sửa phễu trước khi tăng ads) và chuỗi nha khoa mở cơ sở tại TP.HCM (trụ dịch vụ theo nhu cầu tìm kiếm, kênh 2 giai đoạn).'),
-                 'en': ('External projects: aesthetic institute and dental chain plans · Tran Xuan Hieu',
-                        'Two anonymized advisory plans: an aesthetic institute in HCMC (6 months through Tết, fixing the funnel before adding spend) and a dental chain opening in HCMC (service pillars from search demand, channels in 2 phases).')},
+    'hub': {'vi': ('Phương pháp marketing y tế, thẩm mỹ · Trần Xuân Hiếu',
+            '7 framework và 4 SOP marketing y tế, thẩm mỹ: tái cấu trúc 10 bước, phễu tính ngược, trần chi phí, tư vấn theo đánh giá y khoa. Ghi rõ nơi áp dụng, kết quả.'),
+        'en': ('Healthcare marketing methods: 7 frameworks · Tran Xuan Hieu',
+            '7 frameworks and 4 SOPs for healthcare and aesthetic marketing: 10-step restructuring, a reverse funnel, cost ceilings, assessment-led consults, with results.')},
+    'strategy': {'vi': ('Tái cấu trúc marketing 10 bước · Trần Xuân Hiếu',
+            'Tái cấu trúc marketing 10 bước trên 4 lớp, kết quả tại Bệnh viện Á Âu, Dr. Đắc Quang, Bệnh viện Sante; lập kế hoạch 3 đầu vào, 5 cấp độ sâu, 2 vòng duyệt.'),
+        'en': ('10-step marketing restructuring · Tran Xuan Hieu',
+            '10-step restructuring on 4 layers, with results at Á Âu Hospital, Dr. Đắc Quang and Sante Hospital; 3-input planning with 5 depth levels and 2 review rounds.')},
+    'ops': {'vi': ('SOP vận hành marketing y tế · Trần Xuân Hiếu',
+            'Hành trình dịch vụ 4 chặng, 5 điểm kiểm soát, nhịp chăm sóc theo dịch vụ, phân luồng bệnh lý và thẩm mỹ, duyệt nội dung y tế 4 vòng, bàn giao 12 hạng mục.'),
+        'en': ('Operating SOPs in healthcare marketing · Tran Xuan Hieu',
+            'A 4-stage service journey with 5 control points, care cadence per service, medical vs aesthetic intake, a 4-round medical content review, a 12-item handover.')},
+    'growth': {'vi': ('Phễu tính ngược và trần chi phí quảng cáo · Trần Xuân Hiếu',
+            'Phễu 6 tầng đo bằng số chất lượng, tính ngược từ doanh số; trần chi phí theo giá trị ca, 4 điều kiện dừng chi và mô hình hai cửa vào cho phòng khám.'),
+        'en': ('Reverse funnel and ad cost ceilings · Tran Xuan Hieu',
+            'A 6-level funnel counted in quality numbers and worked back from revenue; cost ceilings by case value, 4 stop rules and a two-door model for clinics.')},
+    'patient': {'vi': ('Tâm lý khách trong marketing thẩm mỹ · Trần Xuân Hiếu',
+            'Tư vấn dựa trên đánh giá y khoa với 4 tầng giá theo cấp độ, kết quả tại Bệnh viện Á Âu; xử lý 4 rào cản của khách theo thứ tự và khung video 45 giây.'),
+        'en': ('Patient psychology in aesthetic marketing · Tran Xuan Hieu',
+            'Assessment-led consults with 4 price tiers by level, results at Á Âu Hospital; patient barriers handled in order, price fourth; a 45-second video frame.')},
+    'funnel': {'vi': ('Công cụ tính phễu chuyển đổi phòng khám · Trần Xuân Hiếu',
+            'Công cụ miễn phí: từ doanh thu mục tiêu hoặc ngân sách ra số tin nhắn, số điện thoại chất lượng, booking, người đến cửa và chi phí từng tầng của phễu 6 tầng.'),
+        'en': ('Clinic conversion funnel calculator · Tran Xuan Hieu',
+            'Free tool: from a revenue target or ad budget to the messages, quality phone numbers, bookings, check-ins and cost at each level of a 6-level funnel.')},
+    'ceiling': {'vi': ('Công cụ tính trần chi phí quảng cáo · Trần Xuân Hiếu',
+            'Công cụ miễn phí: chi phí quảng cáo tối đa cho 1 khách tiềm năng và 1 khách chốt, theo giá trị đơn, tỷ lệ chốt, ROAS hoặc lợi nhuận muốn giữ, nhiều dịch vụ.'),
+        'en': ('Ad cost ceiling calculator per lead · Tran Xuan Hieu',
+            'Free tool: the most you can pay in ads per lead and per customer, from order value, close rate and target ROAS or profit to keep, for several services.')},
+    'breakeven': {'vi': ('Công cụ tính ROAS hòa vốn cho shop online · Trần Xuân Hiếu',
+            'Công cụ miễn phí: chi phí quảng cáo tối đa cho 1 đơn, ROAS hòa vốn, ROAS để giữ lãi, tính cả phí sàn, ship, đơn hoàn. Biết quảng cáo đang lãi hay lỗ.'),
+        'en': ('Break-even ROAS calculator for online shops · Tran Xuan Hieu',
+            'Free tool: max ad cost per order, break-even ROAS and the ROAS that keeps your profit, after platform fees, shipping and returns. See if your ads make money.')},
+    'leak': {'vi': ('Công cụ tìm tầng phễu rơi khách · Trần Xuân Hiếu',
+            'Công cụ miễn phí cho phòng khám, spa: nhập số khách từng tầng, biết tầng rơi nhiều nhất, sửa xong thêm bao nhiêu ca, doanh thu, kèm câu hỏi kiểm tra.'),
+        'en': ('Funnel leak finder for clinics and spas · Tran Xuan Hieu',
+            'Free tool: enter customers at each stage from enquiry to purchase, find the stage losing the most, and the extra cases and revenue a fix would bring.')},
+    'askdoc': {'vi': ('Câu hỏi nên hỏi trước khi làm thủ thuật · Trần Xuân Hiếu',
+            'Danh sách câu hỏi miễn phí cho người sắp khám, làm thẩm mỹ và người nhà: người thực hiện, rủi ro, chi phí, chăm sóc sau. Không phải lời khuyên y khoa.'),
+        'en': ('Questions to ask before a procedure · Tran Xuan Hieu',
+            'Free checklist for patients and families: what to ask about who does it, the risks, the cost and aftercare before a medical or aesthetic procedure.')},
+    'projects': {'vi': ('Dự án: viện thẩm mỹ và chuỗi nha khoa · Trần Xuân Hiếu',
+            'Hai kế hoạch tư vấn độc lập, ẩn danh: viện thẩm mỹ tại TP.HCM (6 tháng qua Tết, sửa phễu trước khi tăng ads) và chuỗi nha khoa mở cơ sở mới tại TP.HCM.'),
+        'en': ('Projects: aesthetic institute, dental chain · Tran Xuan Hieu',
+            'Two anonymized advisory plans: an aesthetic institute in HCMC (6 months through Tết, funnel fixed before more spend) and a dental chain opening in HCMC.')},
 }
 AUTO_NOTE = ' Tệp này được tạo tự động từ _src/index.src.html bằng _src/build.py. Sửa nội dung ở file nguồn, không sửa trực tiếp tệp này. '
 
@@ -167,13 +171,35 @@ def bi(vi, en):
     return '<span class="vi">%s</span><span class="en">%s</span>' % (vi, en)
 
 
+def css_fix(s):
+    """Các chỉnh CSS chung: bỏ CSS song ngữ, nút ngôn ngữ thành link, font dự phòng cùng kích thước."""
+    s = s.replace('html:not([data-lang=en]) .en,html[data-lang=en] .vi{display:none!important}\n', '')
+    s = s.replace('.lang button{', '.lang a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;')
+    s = s.replace('.lang button[aria-pressed=true]{', '.lang a[aria-current=page]{')
+    return re.sub(r'"Barlow Condensed"\s*,', '"Barlow Condensed","BC fb",', s).replace('"Be Vietnam Pro",', '"Be Vietnam Pro","BVP fb",')
+
+
+_SITE_CSS = []
+
+
+def site_css():
+    """CSS dùng chung cho trang Phương pháp và Công cụ, ghi ra site.css ở gốc để trình duyệt lưu đệm.
+    Trả về (nội dung, mã phiên bản)."""
+    if not _SITE_CSS:
+        src = read_src()
+        home = '\n'.join(re.sub(r'^<style>\n?|</style>$', '', b) for b in re.findall(r'<style>.*?</style>', src, re.S))
+        css = css_fix(home + '\n' + open(os.path.join(MDIR, 'methods.css'), encoding='utf-8').read())
+        _SITE_CSS.extend([css, hashlib.md5(css.encode('utf-8')).hexdigest()[:8]])
+    return _SITE_CSS
+
+
 def assemble_methods(page):
     src = read_src()
     m = open(os.path.join(MDIR, 'shell.html'), encoding='utf-8').read()
     body = open(os.path.join(MDIR, MSRC[page] + '.src.html'), encoding='utf-8').read()
-    fonts = '\n'.join(l for l in src.split('\n') if 'fonts.g' in l)
-    style = '\n'.join(re.findall(r'<style>.*?</style>', src, re.S))
-    nav = re.search(r'<nav id="nav">.*?</nav>\n<script>[^<]*</script>', src, re.S).group(0)
+    fonts = '\n'.join(l for l in src.split('\n') if 'as="font"' in l)
+    style = '<link rel="stylesheet" href="site.css?v=%s">' % site_css()[1]
+    nav =re.search(r'<nav id="nav">.*?</nav>\n<script>[^<]*</script>', src, re.S).group(0)
     conf = re.search(r'<!-- ===== CẤU HÌNH.*?HẾT PHẦN CẤU HÌNH ===== -->', src, re.S).group(0)
     sub = '<div class="subnav" role="navigation" aria-label="Phương pháp">' + ''.join(
         '<a href="@m:%s"%s>%s%s</a>' % (k, ' aria-current="page"' if k == page else '', ('<i>%s</i>' % n) if n else '', bi(v, e))
@@ -199,9 +225,10 @@ def assemble_methods(page):
     body = re.sub(r'="([^"<>]*\{\{[^"<>]*)"', lambda mm: '="' + re.sub(r'\{\{(.*?)\|\|(.*?)\}\}', '\u27ea\\1\u27eb\u27ea\\2\u27eb', mm.group(1)) + '"', body)
     body = re.sub(r'\{\{(.*?)\|\|(.*?)\}\}', lambda mm: bi(mm.group(1), mm.group(2)), body, flags=re.S)
     assert '{{' not in body and '||' not in body, 'build: còn {{ }}'
-    mcss = open(os.path.join(MDIR, 'methods.css'), encoding='utf-8').read()
-    mjs = open(os.path.join(MDIR, 'methods.js'), encoding='utf-8').read()
-    for k, v in (('<!--@FONTS-->', fonts), ('<!--@STYLE-->', style), ('<!--@NAV-->', nav), ('<!--@CONFIG-->', conf),
+    mcss = ''  # đã nằm trong site.css
+    mjs =open(os.path.join(MDIR, 'methods.js'), encoding='utf-8').read()
+    foot = re.sub(r'<style>.*?</style>\n?', '', open(os.path.join(ROOT, '_src', 'shared', 'footer.html'), encoding='utf-8').read(), flags=re.S)
+    for k, v in (('<!--@FOOTER-->', foot), ('<!--@FONTS-->', fonts), ('<!--@STYLE-->', style), ('<!--@NAV-->', nav), ('<!--@CONFIG-->', conf),
                  ('<!--@MAIN-->', body), ('/*@MSTYLE*/', mcss), ('<!--@MJS-->', mjs), ('@PAGE', page)):
         assert k in m, k
         m = m.replace(k, v)
@@ -408,7 +435,7 @@ def build(lang, page='home'):
         a['href'] = ('./' if k == page else home_rel + PAGES[k]) + ('#' + h if h else '')
         if k == page and not h:
             a['aria-current'] = 'page'
-        if page == 'home':
+        if page == 'home' and not a.find_parent('footer'):
             a['target'] = '_blank'; a['rel'] = 'noopener'
 
     # 6. Nút đổi ngôn ngữ thành link thật
@@ -424,6 +451,10 @@ def build(lang, page='home'):
         a.string = code.upper()
         sw.append(a)
     del sw['role']
+    fl = soup.select_one('a.ft-lang')
+    if fl is not None:
+        fl['href'] = pre + ('' if lang == 'en' else 'en/') + PAGES[page]
+        fl['hreflang'] = fl['lang'] = other
 
     # 7. Thẻ head theo ngôn ngữ
     head = soup.head
@@ -439,12 +470,26 @@ def build(lang, page='home'):
     meta('property', 'og:description', m['og_desc'])
     meta('property', 'og:image', BASE + m['og_image'])
     meta('property', 'og:locale', m['locale'])
+    meta('property', 'og:image:width', '1200')
+    meta('property', 'og:image:height', '630')
+    meta('name', 'twitter:card', 'summary_large_image')
     anchor = head.find('meta', attrs={'name': 'description'})
     tags = [soup.new_tag('link', rel='canonical', href=m['url'])]
     for code, url in (('vi', BASE), ('en', BASE + 'en/'), ('x-default', BASE)):
         tags.append(soup.new_tag('link', rel='alternate', hreflang=code, href=url + PAGES[page]))
     ld = soup.new_tag('script', type='application/ld+json'); ld.string = jsonld(lang) if page == 'home' else jsonld_m(lang, page)
     tags.append(ld)
+    # Câu hỏi thường gặp trên trang công cụ: thêm dữ liệu FAQPage cho Google và công cụ AI
+    fh = soup.find('h2', class_='tl-h', string=lambda s: s and s.strip() in ('Câu hỏi thường gặp', 'Common questions'))
+    if fh is not None:
+        qa = []
+        for d in fh.find_next_siblings('details'):
+            qa.append({'@type': 'Question', 'name': text_of(d.summary),
+                       'acceptedAnswer': {'@type': 'Answer', 'text': text_of(d.select_one('.body'))}})
+        if qa:
+            fq = soup.new_tag('script', type='application/ld+json')
+            fq.string = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': qa}, ensure_ascii=False, indent=1)
+            tags.append(fq)
     for t in reversed(tags):
         anchor.insert_after(t)
     if lang == 'vi' and page == 'home':
@@ -464,6 +509,13 @@ def build(lang, page='home'):
         "document.querySelectorAll('.ph img[data-pos]').forEach(i=>{const p=pos[i.dataset.pos];if(p)i.style.objectPosition=p});")
     html = html.replace('.lang button{', '.lang a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;')
     html = html.replace('.lang button[aria-pressed=true]{', '.lang a[aria-current=page]{')
+    html = html.replace('@YEAR', TODAY[:4]).replace('@UPD', TODAY[5:7] + '/' + TODAY[:4])
+    # 9. Font tự lưu: đường dẫn theo độ sâu trang, thêm font dự phòng cùng kích thước
+    html = html.replace('url(fonts/', 'url(' + pre + 'fonts/')
+    html = re.sub(r'"Barlow Condensed"\s*,', '"Barlow Condensed","BC fb",', html).replace('"Be Vietnam Pro",', '"Be Vietnam Pro","BVP fb",')
+    if lang == 'en':  # chữ Anh hẹp hơn: font dự phòng tiêu đề cần to hơn để xuống dòng giống font thật
+        html = html.replace('size-adjust:67.5%;ascent-override:148.1%;descent-override:29.6%', 'size-adjust:71%;ascent-override:140.8%;descent-override:28.2%')
+    assert 'fonts.googleapis' not in html, 'build: còn Google Fonts'
     assert 'setLang' not in html and "data-src" not in html, 'build: còn mã song ngữ'
     return html, soup
 
@@ -479,7 +531,11 @@ def llms(soup, msoups=None):
     out = ['# Trần Xuân Hiếu (Tran Xuan Hieu) · Trưởng phòng Marketing y tế và thẩm mỹ', '']
     hero = soup.select_one('#top') or soup.select_one('header')
     if hero:
-        out.append('> ' + ' '.join(text_of(p) for p in hero.select('h1, p')[:3]))
+        role, h1, proof, slogan = (text_of(hero.select_one(s)) for s in ('.role', 'h1', '.proof', '.slogan'))
+        out.append('> ' + role.rstrip('.') + '.')
+        out.append('> ' + h1 + ': ' + proof)
+        if slogan:
+            out.append('> ' + slogan)
         out.append('')
     out += ['- Bản tiếng Việt: ' + BASE, '- English version: ' + BASE + 'en/',
             '- CV (PDF): ' + BASE + CV['vi'], '- Liên hệ: txhieu23@gmail.com · +84 936 323 699 · Zalo 0936 323 699', '',
@@ -548,6 +604,51 @@ def sitemap():
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n')
 
 
+
+def page404():
+    """Trang 404 song ngữ, tự chứa (GitHub Pages trả trang này cho mọi đường dẫn sai, ở mọi độ sâu)."""
+    tools = [(k, META_P[k]['vi'][0].split(' · ')[0], META_P[k]['en'][0].split(' · ')[0]) for k in ('funnel', 'ceiling', 'breakeven', 'leak', 'askdoc')]
+    li = lambda pre, i: ''.join('<li><a href="%s%s">%s</a></li>' % (BASE + pre, PAGES[k], n[i]) for k, *n in tools)
+    return ('''<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Không tìm thấy trang · Page not found · Trần Xuân Hiếu</title>
+<link rel="icon" href="%(b)sfavicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f5f4f2;--ink:#141110;--mute:#57514e;--line:#e0dcd7;--act:#c8340d;--acf:#d4380f}
+@media(prefers-color-scheme:dark){:root{--bg:#14110f;--ink:#f1ebe7;--mute:#b6aca6;--line:#352d29;--act:#ff7f59}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:56px max(5vw,16px) 64px}
+.n{font:800 clamp(72px,14vw,140px)/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--act);margin:0}
+h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:12px 0 8px}
+p{margin:0 0 16px;color:var(--mute)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0}li a{display:inline-block;padding:6px 0;color:var(--ink)}li a:hover{color:var(--act)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:4px 8px 4px 0;background:var(--acf);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+@media(max-width:620px){.g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<p class="n">404</p>
+<h1>Không tìm thấy trang này</h1>
+<p>Đường dẫn có thể đã đổi hoặc gõ nhầm. <span lang="en">This page does not exist: the link may have changed or has a typo.</span></p>
+<a class="btn" href="%(b)s">Về trang chủ</a><a class="btn alt" href="%(b)sen/" lang="en">English home</a>
+<div class="g">
+<section><h2>Công cụ miễn phí</h2><ul>%(vi)s</ul></section>
+<section lang="en"><h2>Free tools</h2><ul>%(en)s</ul></section>
+</div>
+</main>
+</body>
+</html>
+''' % {'b': BASE, 'vi': li('', 0), 'en': li('en/', 1)})
+
+
 if __name__ == '__main__':
     vi_html, vi_soup = build('vi')
     en_html, en_soup = build('en')
@@ -569,4 +670,7 @@ if __name__ == '__main__':
                 msoups[page] = sp
     open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(llms(vi_soup, msoups))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
+    open(os.path.join(ROOT, 'site.css'), 'w', encoding='utf-8').write(site_css()[0])
+    open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n')
+    open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(page404())
     print('built', TODAY, len(vi_html), len(en_html))

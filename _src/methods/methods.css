@@ -546,3 +546,7 @@ strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-
 @media(max-width:760px){.alist{grid-template-columns:1fr}.ask{padding:14px}}
 @media print{nav,footer,.tl-help,.aact,.atop,.tl-rel,.tl-h,.tl-how,details.x,.ctaband,.endcta{display:none!important}.ag{break-inside:avoid}.ask,.ag{background:#fff;padding:0}}
 .ct-n{margin-bottom:16px}
+/* Ô tích dễ bấm trên điện thoại */
+.afam input,.alist input{width:22px;height:22px;margin:0}
+.afam{min-height:44px}
+.ag label{padding:6px 0;min-height:36px}

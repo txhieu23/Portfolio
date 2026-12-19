@@ -1,0 +1,42 @@
+<!-- ============ CHÂN TRANG (dùng chung trang chủ, Phương pháp, Công cụ) ============ -->
+<style>
+.ft{border-top:1px solid var(--line);background:var(--soft);padding:40px max(5vw,16px,calc((100% - 1200px) / 2)) 104px;font-size:14px;color:var(--mute)}
+.ft-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px 32px}
+.ft-me b{display:block;font:800 24px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.ft-me p{margin:6px 0 0;line-height:1.5}
+.ft h2{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ft li a{display:inline-block;padding:5px 0;color:var(--ink);text-decoration:none;line-height:1.35}
+.ft li a:hover{color:var(--act);text-decoration:underline}
+.ft-b{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
+.ft-b a{color:inherit}
+@media(max-width:860px){.ft-g{grid-template-columns:1fr 1fr}.ft-me{grid-column:1/-1}}
+@media(max-width:400px){.ft{font-size:13.5px}.ft-g{gap:24px 16px}}
+</style>
+<footer class="ft">
+  <div class="ft-g">
+    <div class="ft-me"><b>Trần Xuân Hiếu</b><p><span class="vi">Marketing y tế và thẩm mỹ · TP. Hồ Chí Minh</span><span class="en">Healthcare and aesthetic marketing · Ho Chi Minh City</span></p></div>
+    <div><h2><span class="vi">Công cụ miễn phí</span><span class="en">Free tools</span></h2><ul>
+      <li><a href="@m:funnel" data-ev="tool_open" data-place="footer"><span class="vi">Tính phễu chuyển đổi</span><span class="en">Funnel calculator</span></a></li>
+      <li><a href="@m:ceiling" data-ev="tool_open" data-place="footer"><span class="vi">Trần chi phí quảng cáo</span><span class="en">Ad cost ceiling</span></a></li>
+      <li><a href="@m:breakeven" data-ev="tool_open" data-place="footer"><span class="vi">Hòa vốn quảng cáo bán hàng</span><span class="en">Ad break-even for shops</span></a></li>
+      <li><a href="@m:leak" data-ev="tool_open" data-place="footer"><span class="vi">Tìm tầng rơi khách</span><span class="en">Funnel leak finder</span></a></li>
+      <li><a href="@m:askdoc" data-ev="tool_open" data-place="footer"><span class="vi">Câu hỏi trước thủ thuật</span><span class="en">Questions before a procedure</span></a></li>
+    </ul></div>
+    <div><h2><span class="vi">Phương pháp</span><span class="en">Methods</span></h2><ul>
+      <li><a href="@m:hub" data-ev="methods_open" data-place="footer"><span class="vi">Tổng quan</span><span class="en">Overview</span></a></li>
+      <li><a href="@m:strategy" data-ev="methods_open" data-place="footer"><span class="vi">Chiến lược và kế hoạch</span><span class="en">Strategy and planning</span></a></li>
+      <li><a href="@m:growth" data-ev="methods_open" data-place="footer"><span class="vi">Tăng trưởng và đo lường</span><span class="en">Growth and measurement</span></a></li>
+      <li><a href="@m:patient" data-ev="methods_open" data-place="footer"><span class="vi">Tâm lý khách và nội dung</span><span class="en">Patient psychology</span></a></li>
+      <li><a href="@m:ops" data-ev="methods_open" data-place="footer"><span class="vi">SOP vận hành</span><span class="en">Operating SOPs</span></a></li>
+      <li><a href="@m:projects" data-ev="methods_open" data-place="footer"><span class="vi">Dự án ngoài</span><span class="en">External projects</span></a></li>
+    </ul></div>
+    <div><h2><span class="vi">Liên hệ</span><span class="en">Contact</span></h2><ul>
+      <li><a href="CV-Tran-Xuan-Hieu.pdf" target="_blank" rel="noopener" data-ev="cv_download" data-place="footer"><span class="vi">Tải CV (PDF)</span><span class="en">Download CV (PDF)</span></a></li>
+      <li><a href="mailto:txhieu23@gmail.com" data-ev="contact_email" data-place="footer">txhieu23@gmail.com</a></li>
+      <li><a href="https://zalo.me/0936323699" target="_blank" rel="noopener" data-ev="contact_zalo" data-place="footer">Zalo 0936 323 699</a></li>
+      <li><a class="ft-lang" href="#" data-ev="language_change" data-place="footer"><span class="vi">English version</span><span class="en">Bản tiếng Việt</span></a></li>
+    </ul></div>
+  </div>
+  <div class="ft-b"><span>© @YEAR Trần Xuân Hiếu</span><span><span class="vi">Cập nhật</span><span class="en">Updated</span> @UPD</span></div>
+</footer>

@@ -18,6 +18,10 @@
 .edu ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
 @media(max-width:860px){.lanes,.edu{grid-template-columns:1fr}}
 @media(max-width:600px){.tl .d{display:none}.tl>li{padding-bottom:10px}}
+/* Điện thoại: hiện 4 mốc gần nhất, phần còn lại mở bằng nút */
+.tl-more,.tl-more[hidden]{display:none!important}
+@media(max-width:600px){#hanh-trinh:not(.open) .lane:not(.side) .tl>li:nth-child(n+5),#hanh-trinh:not(.open) .lane.side .tl>li:nth-child(n+3),#hanh-trinh:not(.open) .edu{display:none}
+.tl-more:not([hidden]){display:flex!important;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:14px;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}}
 </style>
 <section class="band soft" id="hanh-trinh">
   <div class="wrap">
@@ -57,5 +61,7 @@
         <li><span class="vi">Trí tuệ cảm xúc, TS. Lê Thẩm Dương (2017)</span><span class="en">Emotional Intelligence, Dr. Lê Thẩm Dương (2017)</span></li>
       </ul></div>
     </div>
+    <button type="button" class="tl-more" aria-expanded="false" data-ev="timeline_more"><span class="vi">Xem đầy đủ hành trình, học vấn</span><span class="en">See full career and education</span></button>
   </div>
 </section>
+<script>(function(){var s=document.getElementById('hanh-trinh'),b=s.querySelector('.tl-more');b.addEventListener('click',function(){var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);b.hidden=o;});})();</script>

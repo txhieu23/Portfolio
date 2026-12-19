@@ -34,3 +34,5 @@ details.x .body li{margin-bottom:6px}
 details.x .body p{margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;padding:10px 16px;background:var(--dark);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{top:8px}

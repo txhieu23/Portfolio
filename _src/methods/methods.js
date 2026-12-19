@@ -154,5 +154,27 @@ ak.addEventListener('change',run);run();
 ak.querySelector('[data-t=print]').addEventListener('click',()=>{track('calculator_use',{tool:'askdoc_print'});window.print()});
 const cp=ak.querySelector('[data-t=copy]'),cpl=cp.textContent;cp.addEventListener('click',async()=>{const tx=vis().map(g=>g.querySelector('h3').textContent+'\n'+[...g.querySelectorAll('li:not([hidden]) span')].map(s=>'- '+s.textContent).join('\n')).join('\n\n');
 try{await navigator.clipboard.writeText(document.querySelector('h1').textContent+'\n\n'+tx);cp.textContent=en?'Copied':'Đã sao chép'}catch(e){cp.textContent=en?'Copy failed, use Print':'Không sao chép được, hãy dùng In ra'}track('calculator_use',{tool:'askdoc_copy'});setTimeout(()=>cp.textContent=cpl,2000)})}}
+/* Lưu số đã nhập lên link: mở lại hoặc gửi link cho người khác vẫn giữ nguyên số */
+{const roots=['calc','ceil','be','leak','ask'].map(id=>$(id)).filter(Boolean);
+if(roots.length){const clean=s=>String(s).replace(/[|;]/g,' ').slice(0,40);
+const rowsOf=r=>[...r.querySelectorAll('tbody tr')].filter(tr=>tr.querySelector('[data-f]'));
+const save=()=>{const q=new URLSearchParams();roots.forEach(r=>{
+r.querySelectorAll('[data-k]').forEach(i=>{if(i.value!=='')q.set(i.dataset.k,i.value)});
+r.querySelectorAll('input[type=radio]:checked').forEach(i=>q.set(i.name,i.value));
+const rs=rowsOf(r);if(rs.length)q.set('r',rs.map(tr=>[...tr.querySelectorAll('[data-f]')].map(i=>clean(i.value)).join('|')).join(';'));
+const fam=r.querySelector('[data-fam]');if(fam&&fam.checked)q.set('fam','1');
+const cbs=[...r.querySelectorAll('input[type=checkbox]:not([data-fam])')];if(cbs.length){const on=cbs.map((b,i)=>b.checked?i:-1).filter(i=>i>=0);if(on.length)q.set('c',on.join('.'))}});
+history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)};
+const q=new URLSearchParams(location.search);
+if([...q.keys()].length){roots.forEach(r=>{
+r.querySelectorAll('[data-k]').forEach(i=>{const v=q.get(i.dataset.k);if(v!=null&&v!==''&&isFinite(parseFloat(v)))i.value=v});
+r.querySelectorAll('input[type=radio]').forEach(i=>{if(q.get(i.name)===i.value)i.checked=true});
+if(q.has('r')){const want=q.get('r').split(';').slice(0,6),add=r.querySelector('[data-t=add]');
+if(add)while(rowsOf(r).length<want.length&&!add.hidden){const n=rowsOf(r).length;add.click();if(rowsOf(r).length===n)break}
+rowsOf(r).forEach((tr,ri)=>{if(!want[ri])return;const vs=want[ri].split('|');tr.querySelectorAll('[data-f]').forEach((i,fi)=>{const v=vs[fi];if(v==null)return;if(i.type==='number'?isFinite(parseFloat(v))||v==='':true)i.value=v})})}
+const fam=r.querySelector('[data-fam]');if(fam&&q.has('fam'))fam.checked=true;
+if(q.has('c')){const cbs=[...r.querySelectorAll('input[type=checkbox]:not([data-fam])')];q.get('c').split('.').forEach(i=>{const b=cbs[+i];if(b)b.checked=true})}
+r.dispatchEvent(new Event('input',{bubbles:true}));if(r.id==='ask')r.dispatchEvent(new Event('change',{bubbles:true}))})}
+let st;const later=()=>{clearTimeout(st);st=setTimeout(save,350)};document.addEventListener('input',later);document.addEventListener('change',later);document.addEventListener('click',e=>{if(e.target.closest('[data-t=add],.x'))later()})}}
 })();
 </script>

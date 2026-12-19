@@ -11,9 +11,9 @@ Có thể dùng: giữa, trái, phải, trên, dưới, giữa trái, giữa ph�
 <script id="vi-tri-anh" type="text/plain">
 anh-chan-dung.jpg : giữa
 anh-chan-dung-tach.webp : giữa dưới
-case-speclife.jpg : giữa
-hoi-thao.jpg : giữa
-doi-ngu.jpg : giữa
+case-speclife.webp : giữa
+hoi-thao.webp : giữa
+doi-ngu.webp : giữa
 </script>
 <!-- ===== HẾT PHẦN VỊ TRÍ ẢNH ===== -->
 <!-- ===== CẤU HÌNH: dán mã GA4 và link Google Form sau dấu ":" rồi Commit changes =====
@@ -37,16 +37,20 @@ Form : https://forms.gle/jFQw4egJKCL6aruP7
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#e63e12">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="preload" href="fonts/bc-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bc-800-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bvp-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bvp-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+<!--@inc shared/fonts.css-->
 <!--@inc shared/base.css-->
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="vi">Bỏ qua menu</span><span class="en">Skip to content</span></a>
 
 <!--@inc shared/nav.html-->
+<main id="main">
 
 <!--@inc home/01-mo-dau.html-->
 
@@ -60,6 +64,8 @@ Form : https://forms.gle/jFQw4egJKCL6aruP7
 
 <!--@inc home/06-cach-lam.html-->
 
+<!--@inc home/06b-cong-cu.html-->
+
 <!--@inc home/07-nang-luc.html-->
 
 <!--@inc home/08-hanh-trinh.html-->
@@ -69,6 +75,8 @@ Form : https://forms.gle/jFQw4egJKCL6aruP7
 <!--@inc home/10-thung-nuoc.html-->
 
 <!--@inc home/11-lien-he.html-->
+</main>
+<!--@inc shared/footer.html-->
 
 <!--@inc home/12-dock.html-->
 <script>

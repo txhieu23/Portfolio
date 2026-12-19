@@ -32,6 +32,9 @@
 }
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hst{max-width:340px;justify-self:start;margin-bottom:22px}.duo{max-width:none}.hst-n{font-size:118px}.hst-c{max-width:92%;bottom:-26px}.tk b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.hst{--p:1!important}}
+/* Giữ chỗ 3 dòng cho tiêu đề Việt ở điện thoại hẹp: font dự phòng xuống 2 dòng, font thật 3 dòng */
+@media(max-width:379px){html[lang=vi] #top h1{min-height:3em}}
+@media(max-width:435px){html[lang=en] #top h1{min-height:3em}}
 </style>
 <header class="band" id="top" style="padding-block:0">
   <div class="wrap hero">

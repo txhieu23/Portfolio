@@ -1,0 +1,26 @@
+<!-- ============ 5 CÔNG CỤ MIỄN PHÍ ============ -->
+<style>
+.tools5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.tools5 a{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
+.tools5 a:hover,.tools5 a:focus-visible{border-color:var(--ac);background:var(--soft)}
+.tools5 i{font:800 22px/1 "Barlow Condensed",sans-serif;font-style:normal;color:var(--act)}
+.tools5 b{font-size:16px;line-height:1.3}
+.tools5 span.d{font-size:13.5px;line-height:1.45;color:var(--mute)}
+.tools5 span.go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--act)}
+#cong-cu{border-bottom:1px solid var(--line)}
+@media(max-width:1100px){.tools5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.tools5{grid-template-columns:1fr;gap:8px}.tools5 a{display:grid;grid-template-columns:44px 1fr;column-gap:10px;padding:12px 14px}.tools5 i{grid-row:1/3;align-self:center}.tools5 span.go{display:none}}
+</style>
+<section class="band" id="cong-cu">
+  <div class="wrap">
+    <h2><span class="vi">5 công cụ miễn phí</span><span class="en">5 free tools</span></h2>
+    <p class="lead"><span class="vi">Các phép tính tôi dùng khi lập kế hoạch, làm thành công cụ để đơn vị nào cũng tự kiểm tra được. Tính ngay trên trình duyệt, không cần đăng ký.</span><span class="en">The sums I use when planning, turned into tools any team can run on its own numbers. They work in the browser, no sign-up.</span></p>
+    <div class="tools5">
+      <a href="@m:funnel" data-ev="tool_open" data-place="home_tools"><i aria-hidden="true">f(x)</i><b><span class="vi">Tính phễu chuyển đổi</span><span class="en">Funnel calculator</span></b><span class="d"><span class="vi">Từ doanh thu mục tiêu ra số khách, booking và ngân sách cần có.</span><span class="en">From a revenue target to the leads, bookings and budget you need.</span></span><span class="go"><span class="vi">Mở công cụ →</span><span class="en">Open the tool →</span></span></a>
+      <a href="@m:ceiling" data-ev="tool_open" data-place="home_tools"><i aria-hidden="true">max</i><b><span class="vi">Trần chi phí quảng cáo</span><span class="en">Ad cost ceiling</span></b><span class="d"><span class="vi">Tối đa bao nhiêu tiền quảng cáo cho 1 khách tiềm năng.</span><span class="en">The most you can pay in ads for one lead.</span></span><span class="go"><span class="vi">Mở công cụ →</span><span class="en">Open the tool →</span></span></a>
+      <a href="@m:breakeven" data-ev="tool_open" data-place="home_tools"><i aria-hidden="true">=0</i><b><span class="vi">Hòa vốn quảng cáo bán hàng</span><span class="en">Ad break-even for shops</span></b><span class="d"><span class="vi">ROAS hòa vốn sau phí sàn, ship và đơn hoàn.</span><span class="en">Break-even ROAS after platform fees, shipping and returns.</span></span><span class="go"><span class="vi">Mở công cụ →</span><span class="en">Open the tool →</span></span></a>
+      <a href="@m:leak" data-ev="tool_open" data-place="home_tools"><i aria-hidden="true">%</i><b><span class="vi">Tìm tầng rơi khách</span><span class="en">Funnel leak finder</span></b><span class="d"><span class="vi">Tầng nào rơi nhiều khách nhất, sửa xong thêm bao nhiêu ca.</span><span class="en">Which stage loses the most, and what a fix adds.</span></span><span class="go"><span class="vi">Mở công cụ →</span><span class="en">Open the tool →</span></span></a>
+      <a href="@m:askdoc" data-ev="tool_open" data-place="home_tools"><i aria-hidden="true">?</i><b><span class="vi">Câu hỏi trước thủ thuật</span><span class="en">Questions before a procedure</span></b><span class="d"><span class="vi">Danh sách câu hỏi cho người sắp khám và người nhà.</span><span class="en">A checklist for patients and families.</span></span><span class="go"><span class="vi">Mở công cụ →</span><span class="en">Open the tool →</span></span></a>
+    </div>
+  </div>
+</section>
