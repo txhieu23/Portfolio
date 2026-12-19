@@ -146,7 +146,10 @@ def person(lang):
 
 def jsonld(lang):
     data = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': META[lang]['url'],
-            'inLanguage': lang, 'dateModified': STAMP, 'name': META[lang]['title'], 'mainEntity': person(lang)}
+            'inLanguage': lang, 'dateModified': STAMP, 'name': META[lang]['title'], 'mainEntity': person(lang),
+            'primaryImageOfPage': {'@type': 'ImageObject', 'url': BASE + 'anh-chan-dung.jpg', 'width': 900, 'height': 1125,
+                                   'caption': 'Trần Xuân Hiếu, Trưởng phòng Marketing y tế và thẩm mỹ' if lang == 'vi' else
+                                              'Tran Xuan Hieu, Head of Marketing, healthcare and aesthetics'}}
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
@@ -478,6 +481,8 @@ def build(lang, page='home'):
     meta('property', 'og:image:width', '1200')
     meta('property', 'og:image:height', '630')
     meta('name', 'twitter:card', 'summary_large_image')
+    # Cho Google dùng ảnh lớn và đoạn trích đầy đủ ở kết quả tìm kiếm, Discover
+    meta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1')
     anchor = head.find('meta', attrs={'name': 'description'})
     tags = [soup.new_tag('link', rel='canonical', href=m['url'])]
     for code, url in (('vi', BASE), ('en', BASE + 'en/'), ('x-default', BASE)):
