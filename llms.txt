@@ -361,4 +361,4 @@ Quy trình chỉ có giá trị khi người sau dùng được. Mỗi lần r�
 - 6,5–9T10~38% 11,5–15,5T11~30% 14–18T12~30% 20Q1/2027~22% 20Ổn định20%
 - Framework dùng
 
-Cập nhật: 2026-12-17
+Cập nhật: 2026-12-19

@@ -39,6 +39,8 @@ META = {
 ALT = {
     'anh-chan-dung.jpg': ('Chân dung Trần Xuân Hiếu, Trưởng phòng Marketing y tế và thẩm mỹ',
                           'Portrait of Tran Xuan Hieu, Head of Marketing in healthcare and aesthetics'),
+    'anh-chan-dung-tach.webp': ('Chân dung Trần Xuân Hiếu, Trưởng phòng Marketing y tế và thẩm mỹ',
+                                'Portrait of Tran Xuan Hieu, Head of Marketing in healthcare and aesthetics'),
     'case-speclife.jpg': ('Bọt vệ sinh nam giới S1 For Men của Speclife',
                           'Speclife S1 For Men hygiene foam'),
     'hoi-thao.jpg': ('Hội thảo ra mắt công nghệ mới', 'Launch seminar for a new technology'),
@@ -331,7 +333,7 @@ def build(lang, page='home'):
         w, h = img_size(name)
         img = soup.new_tag('img', src=name, alt=ALT.get(name, (f.get('data-alt', ''),) * 2)[0 if lang == 'vi' else 1],
                            width=str(w), height=str(h), decoding='async')
-        if name == 'anh-chan-dung.jpg':
+        if name.startswith('anh-chan-dung'):
             img['fetchpriority'] = 'high'
         else:
             img['loading'] = 'lazy'
