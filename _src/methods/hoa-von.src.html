@@ -1,0 +1,76 @@
+<section class="band mh">
+  <div class="wrap">
+    <p class="crumb"><a href="./" data-home>Trần Xuân Hiếu</a> / {{Công cụ||Tools}} / {{Hòa vốn quảng cáo bán hàng||Ad break-even for online sales}}</p>
+    <h1>{{Tính điểm hòa vốn quảng cáo bán hàng||Ad break-even calculator for online shops}}</h1>
+    <p class="lead">{{Biết mỗi đơn được chi tối đa bao nhiêu tiền quảng cáo mà chưa lỗ, ROAS bao nhiêu mới hòa vốn, và quảng cáo đang chạy có thật sự có lãi sau phí sàn, ship, đơn hoàn. Dùng cho shop online, bán trên sàn, website hay mạng xã hội. Miễn phí, không lưu số nhập.||Find the most you can spend on ads per order before losing money, the ROAS you need to break even, and whether your running ads really make a profit after platform fees, shipping and returns. For online shops on marketplaces, websites or social media. Free, nothing you enter is stored.}}</p>
+    <p class="tl-help"><a href="@m:ceiling" data-ev="tool_why" data-place="breakeven">{{Bán dịch vụ, không bán hàng? Dùng công cụ trần chi phí||Selling services? Use the cost ceiling tool}}</a></p>
+  </div>
+</section>
+
+<section class="band mb">
+  <div class="wrap">
+    <div class="mcalc" id="be-gon">
+      <div class="mc-h"><p class="mc-t">{{Bản gọn||Quick view}}</p><p class="mc-s">{{Ba số cho một sản phẩm. Ship, đóng gói và tỷ lệ hoàn lấy theo bản đầy đủ bên dưới.||Three numbers for one product. Shipping, packing and return rate come from the full model below.}}</p></div>
+      <div class="mc-in">
+        <label class="mc-i"><span class="mc-l">{{Giá bán 1 đơn||Order price}}</span><input type="number" inputmode="decimal" data-g="price" value="250" min="0" step="10"><span class="mc-u">{{ngàn đồng||VND k}}</span></label>
+        <label class="mc-i"><span class="mc-l">{{Giá vốn hàng 1 đơn||Product cost per order}}</span><input type="number" inputmode="decimal" data-g="cogs" value="90" min="0" step="5"><span class="mc-u">{{ngàn đồng||VND k}}</span></label>
+        <label class="mc-i"><span class="mc-l">{{Phí sàn, thanh toán, hoa hồng||Platform, payment and commission fees}}</span><input type="number" inputmode="decimal" data-g="fee" value="15" min="0" step="1"><span class="mc-u">{{% giá bán||% of price}}</span></label>
+      </div>
+      <div class="mc-out" aria-live="polite">
+        <div class="hl"><b data-g-o="becpa">0</b><span>{{Chi quảng cáo tối đa 1 đơn để hòa vốn||Max ad cost per order to break even}}</span></div>
+        <div class="hl"><b data-g-o="beroas">0</b><span>{{ROAS hòa vốn||Break-even ROAS}}</span></div>
+        <div><b data-g-o="tcpa">0</b><span>{{Chi tối đa 1 đơn nếu muốn giữ lãi||Max ad cost per order to keep your profit}}</span></div>
+        <div><b data-g-o="troas">0</b><span>{{ROAS cần đạt để giữ lãi||ROAS needed to keep your profit}}</span></div>
+      </div>
+      <a class="mc-full" href="#day-du" data-ev="calculator_full" data-place="breakeven">{{Thêm ship, đơn hoàn, kiểm tra quảng cáo đang chạy||Add shipping, returns, and check your running ads}}<i aria-hidden="true">↓</i></a>
+    </div>
+
+    <h2 class="tl-h" id="day-du">{{Bản đầy đủ||Full model}}</h2>
+    <p class="tl-s">{{Nhập chi phí của một đơn, mức lãi muốn giữ, rồi số quảng cáo tháng gần nhất để biết đang lãi hay lỗ.||Enter the costs of one order and the profit you want to keep, then last month's ad numbers to see whether you are making or losing money.}}</p>
+    <div class="calc c2" id="be">
+      <div class="cin">
+        <p class="cih">{{1. Một đơn hàng||1. One order}}</p>
+        <div class="ig">
+          <label class="ir"><span class="ino">1</span><span class="ilab">{{Giá bán 1 đơn||Order price}}</span><input type="number" inputmode="decimal" data-k="price" value="250" min="0" step="10"><span class="iu">{{ngàn||VND k}}</span></label>
+          <label class="ir"><span class="ino">2</span><span class="ilab">{{Giá vốn hàng 1 đơn||Product cost per order}}</span><input type="number" inputmode="decimal" data-k="cogs" value="90" min="0" step="5"><span class="iu">{{ngàn||VND k}}</span></label>
+          <label class="ir"><span class="ino">3</span><span class="ilab">{{Đóng gói, ship shop chịu mỗi đơn||Packing and shipping you pay per order}}</span><input type="number" inputmode="decimal" data-k="ship" value="25" min="0" step="1"><span class="iu">{{ngàn||VND k}}</span></label>
+          <label class="ir"><span class="ino">4</span><span class="ilab">{{Phí sàn, thanh toán, hoa hồng||Platform, payment and commission fees}}</span><input type="number" inputmode="decimal" data-k="fee" value="15" min="0" max="100" step="1"><span class="iu">{{%||%}}</span></label>
+          <label class="ir"><span class="ino">5</span><span class="ilab">{{Tỷ lệ đơn hoàn, hủy||Return and cancel rate}}</span><input type="number" inputmode="decimal" data-k="ret" value="10" min="0" max="100" step="1"><span class="iu">{{%||%}}</span></label>
+          <label class="ir"><span class="ino">6</span><span class="ilab">{{Lãi muốn giữ trên doanh thu||Profit to keep on revenue}}</span><input type="number" inputmode="decimal" data-k="margin" value="10" min="0" max="100" step="1"><span class="iu">{{%||%}}</span></label>
+        </div>
+        <p class="cih">{{2. Quảng cáo tháng gần nhất (bỏ trống được)||2. Last month's ads (optional)}}</p>
+        <div class="ig">
+          <label class="ir"><span class="ino">Σ</span><span class="ilab">{{Tổng chi quảng cáo||Total ad spend}}</span><input type="number" inputmode="decimal" data-k="spend" value="30" min="0" step="1"><span class="iu">{{triệu||VND M}}</span></label>
+          <label class="ir"><span class="ino">#</span><span class="ilab">{{Số đơn từ quảng cáo||Orders from ads}}</span><input type="number" inputmode="decimal" data-k="orders" value="400" min="0" step="10"><span class="iu">{{đơn||orders}}</span></label>
+          <label class="ir"><span class="ino">□</span><span class="ilab">{{Chi phí cố định tháng (mặt bằng, lương)||Monthly fixed costs (rent, staff)}}</span><input type="number" inputmode="decimal" data-k="fixed" value="15" min="0" step="1"><span class="iu">{{triệu||VND M}}</span></label>
+        </div>
+      </div>
+      <div class="cout" aria-live="polite">
+        <p class="cih">{{3. Tiền của một đơn đi đâu||3. Where the money from one order goes}}</p>
+        <div class="wf" data-t="wf"></div>
+        <p class="cih">{{4. Ngưỡng chi quảng cáo||4. Ad spend limits}}</p>
+        <div class="kp">
+          <div><b data-o="becpa">0</b><span>{{Chi tối đa 1 đơn để hòa vốn||Max ad cost per order, break-even}}</span></div>
+          <div><b data-o="beroas">0</b><span>{{ROAS hòa vốn||Break-even ROAS}}</span></div>
+          <div><b data-o="tcpa">0</b><span>{{Chi tối đa 1 đơn để giữ lãi||Max ad cost per order, keeping profit}}</span></div>
+          <div><b data-o="troas">0</b><span>{{ROAS cần để giữ lãi||ROAS needed to keep profit}}</span></div>
+        </div>
+        <p class="cih">{{5. Quảng cáo đang chạy||5. Your running ads}}</p>
+        <div class="cchk" data-t="run"></div>
+      </div>
+    </div>
+    <p class="mn">{{Số minh họa, không phải mức chuẩn của ngành hay của sàn nào. Công cụ coi hàng hoàn bán lại được, phí sàn chỉ tính trên đơn giao thành công, ship tính cho mọi đơn. ROAS tính trên giá trị đơn đặt, như cách nền tảng quảng cáo thường báo.||Illustrative figures, not an industry or marketplace benchmark. The tool assumes returned stock can be resold, platform fees apply only to delivered orders, and shipping applies to every order. ROAS is measured on the value of orders placed, the way ad platforms usually report it.}}</p>
+    <h2 class="tl-h">{{Cách dùng trong 3 bước||How to use it in 3 steps}}</h2>
+    <ol class="tl-how">
+      <li>{{Nhập giá bán, giá vốn, ship và phí sàn của một đơn, tính cả tỷ lệ hoàn hủy thực tế.||Enter the price, product cost, shipping and platform fees for one order, including your real return rate.}}</li>
+      <li>{{Đọc chi phí quảng cáo tối đa cho 1 đơn và ROAS hòa vốn: thấp hơn mức này là đang bán lỗ.||Read the max ad cost per order and the break-even ROAS: below that you are selling at a loss.}}</li>
+      <li>{{Nhập số quảng cáo tháng gần nhất để biết lãi thật, và cần bao nhiêu đơn để gánh chi phí cố định.||Enter last month's ad numbers to see the real profit, and how many orders cover your fixed costs.}}</li>
+    </ol>
+    <h2 class="tl-h">{{Câu hỏi thường gặp||Common questions}}</h2>
+    <details class="x"><summary>{{ROAS 3 là lãi hay lỗ?||Is a ROAS of 3 profitable?}}</summary><div class="body"><p>{{Tùy sản phẩm. Hàng lãi gộp cao có thể lãi ở ROAS 2, hàng lãi mỏng có thể lỗ ở ROAS 5. Vì vậy mỗi sản phẩm cần ROAS hòa vốn riêng, tính từ chính chi phí của nó.||It depends on the product. A high-margin product can profit at ROAS 2, a thin-margin one can lose at ROAS 5. Each product needs its own break-even ROAS, worked out from its own costs.}}</p></div></details>
+    <details class="x"><summary>{{Vì sao phải tính đơn hoàn?||Why include returns?}}</summary><div class="body"><p>{{Đơn hoàn vẫn tốn tiền quảng cáo và tiền ship nhưng không có doanh thu. Bỏ qua tỷ lệ hoàn, shop sẽ thấy lãi trên báo cáo quảng cáo trong khi tiền về tài khoản lại thiếu.||A returned order still costs ad money and shipping but brings no revenue. Ignore returns and the ad report shows a profit while the bank account falls short.}}</p></div></details>
+    <details class="x"><summary>{{Có nên tính chi phí cố định vào giá quảng cáo?||Should fixed costs go into the ad cost?}}</summary><div class="body"><p>{{Không nên trộn chung. Ngưỡng hòa vốn ở mục 4 chỉ dùng chi phí của từng đơn. Chi phí cố định để riêng ở mục 5, để biết cần bao nhiêu đơn mỗi tháng mới đủ gánh.||Better to keep them apart. The break-even limits in section 4 use only per-order costs. Fixed costs sit in section 5, to show how many orders a month you need to cover them.}}</p></div></details>
+    <div class="tl-rel"><a class="toolcard" href="@m:ceiling" data-ev="tool_open" data-place="breakeven_related"><span class="tc-b"><span class="tc-k">{{Công cụ liên quan||Related tool}}</span><span class="tc-t">{{Tính trần chi phí quảng cáo||Ad cost ceiling calculator}}</span><span class="tc-d">{{Cho dịch vụ có bước tư vấn, chốt khách: tối đa bao nhiêu cho 1 khách tiềm năng.||For services with a consultation step: the most to pay per lead.}}</span></span><span class="tc-go">{{Mở công cụ||Open the tool}}<i aria-hidden="true">→</i></span></a></div>
+    <!--@ENDCTA-->
+  </div>
+</section>

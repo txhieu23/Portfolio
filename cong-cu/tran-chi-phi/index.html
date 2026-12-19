@@ -935,11 +935,68 @@ strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-
 .tl-rel{margin-top:clamp(28px,4vw,40px)}
 @media(max-width:760px){.ct col.c-n{width:56px}.ct col.c-r{width:48px}.ct col.c-c{width:62px}.ct col.c-x{width:24px}.ct td{padding:3px 2px}.ct input{padding:7px 4px}.ct th{font-size:11px;padding:0 2px 6px}.ct .x{width:24px}}
 
+/* Công cụ hòa vốn */
+.wf{display:grid;gap:6px}
+.wf .w{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:4px 10px;align-items:center;background:var(--card);padding:8px 12px;font-size:13.5px}
+.wf .w b{text-align:right;font:800 20px/1 "Barlow Condensed",sans-serif}
+.wf .w i{grid-column:1/-1;display:block;height:8px;background:var(--soft);position:relative}
+.wf .w i u{position:absolute;top:0;bottom:0;background:#b08a76;text-decoration:none}
+.wf .w.in i u{background:var(--ink)}.wf .w.out b{color:var(--mute)}
+.wf .w.res{border-left:3px solid var(--acf)}.wf .w.res i u{background:var(--acf)}.wf .w.res b{color:var(--act)}
+.wf .w.neg{border-left-color:var(--ink)}.wf .w.neg b{color:var(--ink)}
+/* Công cụ tầng rơi khách */
+.lt col.c-n{width:84px}.lt col.c-r{width:72px}.lt col.c-c{width:84px}
+.lt td.ar{text-align:right;font-weight:700;padding-right:8px}.lt .na{display:block;text-align:center;color:var(--mute)}
+.lt .sn{font-size:13px;line-height:1.3;display:block}
+.lf{display:grid;gap:4px}
+.lf .s{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:3px 10px;align-items:center;font-size:13px}
+.lf .s i{grid-column:1/-1;height:20px;display:block;background:#0b6fb3;transition:width .3s ease;min-width:2px}
+.lf .s.hot i{background:var(--acf)}
+.lf .s b{text-align:right;font:800 18px/1 "Barlow Condensed",sans-serif}
+.lr{display:grid;gap:6px}
+.lr>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:var(--card);padding:9px 12px;border-left:3px solid var(--line);font-size:13.5px}
+.lr>div span{color:var(--mute);font-size:12.5px;grid-column:1}
+.lr>div b{grid-row:1/3;grid-column:2;font:800 22px/1 "Barlow Condensed",sans-serif;text-align:right}
+.lr>div.top{border-left-color:var(--acf)}.lr>div.top b{color:var(--act)}
+.lr>div.z b{color:var(--mute)}
+.lv{margin-top:10px;background:var(--card);padding:12px 14px;font-size:14px;line-height:1.5;border-left:3px solid var(--acf)}
+.lv strong{display:block;font-size:15px;margin-bottom:2px}
+.lq{background:var(--card);padding:4px 14px 10px;font-size:13.5px}
+.lq p{margin:0;padding-top:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lq ul{margin:6px 0 0;padding-left:18px;line-height:1.5}.lq li{margin-bottom:4px}
+.lq[hidden]{display:none}
+@media(max-width:760px){.lt col.c-n{width:64px}.lt col.c-r{width:56px}.lt col.c-c{width:60px}.lt .sn{font-size:12px}}
+/* Công cụ câu hỏi trước thủ thuật */
+.adis{background:var(--soft);border-left:4px solid var(--med);padding:12px 16px;font-size:14px;line-height:1.55;max-width:820px;margin:0 0 18px}
+.ask{background:var(--soft);padding:20px}
+.atype{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.atype label,.afam{position:relative;cursor:pointer;margin:0}
+.atype input{position:absolute;opacity:0;width:1px;height:1px}
+.atype span{display:block;padding:8px 12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.atype input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.atype input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.afam{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+.afam input,.alist input{width:18px;height:18px;accent-color:var(--acf);flex:none;margin:2px 0 0}
+.alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.ag{background:var(--card);padding:14px 16px}
+.ag[hidden]{display:none}
+.ag h3{margin:0 0 8px;font:800 20px/1.15 "Barlow Condensed",sans-serif}
+.ag ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ag li[hidden]{display:none}
+.ag label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
+.ag input:checked+span{color:var(--mute);text-decoration:line-through}
+.aact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.aact .cadd{margin:0;border-style:solid;background:var(--card)}
+.acount{font-size:13.5px;color:var(--mute);margin-right:auto}
+@media(max-width:760px){.alist{grid-template-columns:1fr}.ask{padding:14px}}
+@media print{nav,footer,.tl-help,.aact,.atop,.tl-rel,.tl-h,.tl-how,details.x,.ctaband,.endcta{display:none!important}.ag{break-inside:avoid}.ask,.ag{background:#fff;padding:0}}
+.ct-n{margin-bottom:16px}
+
 </style>
 <meta content="vi_VN" property="og:locale"/></head>
 <body data-page="ceiling">
 <nav id="nav"><div class="wrap"><a class="brand" data-ev="nav_home" href="../../#top">Trần Xuân Hiếu<i>.</i></a>
-<div class="links"><a href="../../#case">Case study</a><a class="dk" href="../../#nguoi-benh">Người bệnh</a><a class="dk" href="../../#cach-lam">Cách làm</a><div class="mm"><button aria-controls="mm-p" aria-expanded="false" class="mm-b" id="mm-b" type="button">Phương pháp<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="mm-p" hidden="" id="mm-p"><a data-ev="methods_open" data-place="menu" href="../../cach-lam/"><b>Tổng quan</b><span>7 framework, 4 SOP, 2 dự án ngoài</span></a><p class="mm-h">Framework</p><a data-ev="methods_open" data-place="menu" href="../../cach-lam/chien-luoc/"><b><i>01–02</i>Chiến lược và kế hoạch</b><span>Tái cấu trúc 10 bước, kế hoạch 3 đầu vào</span></a><a data-ev="methods_open" data-place="menu" href="../../cach-lam/tang-truong/"><b><i>03–05</i>Tăng trưởng và đo lường</b><span>Phễu tính ngược, trần chi phí, hai cửa vào</span></a><a data-ev="methods_open" data-place="menu" href="../../cach-lam/khach-hang/"><b><i>06–07</i>Tâm lý khách và nội dung</b><span>Tư vấn theo đánh giá y khoa, rào cản</span></a><p class="mm-h">Vận hành và dự án</p><a data-ev="methods_open" data-place="menu" href="../../cach-lam/van-hanh/"><b><i>SOP</i>Vận hành</b><span>Hành trình, chăm sóc, tiếp nhận, duyệt nội dung</span></a><a data-ev="methods_open" data-place="menu" href="../../cach-lam/du-an/"><b>Dự án ngoài</b><span>Viện thẩm mỹ, chuỗi nha khoa</span></a></div></div><div class="mm"><button aria-controls="mm-p2" aria-expanded="false" class="mm-b" id="mm-b2" type="button">Công cụ<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="mm-p" hidden="" id="mm-p2"><p class="mm-h">Miễn phí, dùng ngay</p><a data-ev="tool_open" data-place="menu" href="../../cong-cu/tinh-pheu/"><b><i>f(x)</i>Tính phễu chuyển đổi</b><span>Từ doanh thu mục tiêu ra số cần ở 6 tầng, chi phí từng tầng</span></a><a aria-current="page" data-ev="tool_open" data-place="menu" href="./"><b><i>max</i>Trần chi phí quảng cáo</b><span>Tối đa bao nhiêu tiền cho 1 khách tiềm năng, từng dịch vụ</span></a></div></div><a class="dk2" href="../../#hanh-trinh">Hành trình</a><a class="btn pri" data-ev="nav_contact" href="../../#lien-he">Liên hệ</a></div>
+<div class="links"><a href="../../#case">Case study</a><a class="dk" href="../../#nguoi-benh">Người bệnh</a><a class="dk" href="../../#cach-lam">Cách làm</a><div class="mm"><button aria-controls="mm-p" aria-expanded="false" class="mm-b" id="mm-b" type="button">Phương pháp<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="mm-p" hidden="" id="mm-p"><a data-ev="methods_open" data-place="menu" href="../../cach-lam/"><b>Tổng quan</b><span>7 framework, 4 SOP, 2 dự án ngoài</span></a><p class="mm-h">Framework</p><a data-ev="methods_open" data-place="menu" href="../../cach-lam/chien-luoc/"><b><i>01–02</i>Chiến lược và kế hoạch</b><span>Tái cấu trúc 10 bước, kế hoạch 3 đầu vào</span></a><a data-ev="methods_open" data-place="menu" href="../../cach-lam/tang-truong/"><b><i>03–05</i>Tăng trưởng và đo lường</b><span>Phễu tính ngược, trần chi phí, hai cửa vào</span></a><a data-ev="methods_open" data-place="menu" href="../../cach-lam/khach-hang/"><b><i>06–07</i>Tâm lý khách và nội dung</b><span>Tư vấn theo đánh giá y khoa, rào cản</span></a><p class="mm-h">Vận hành và dự án</p><a data-ev="methods_open" data-place="menu" href="../../cach-lam/van-hanh/"><b><i>SOP</i>Vận hành</b><span>Hành trình, chăm sóc, tiếp nhận, duyệt nội dung</span></a><a data-ev="methods_open" data-place="menu" href="../../cach-lam/du-an/"><b>Dự án ngoài</b><span>Viện thẩm mỹ, chuỗi nha khoa</span></a></div></div><div class="mm"><button aria-controls="mm-p2" aria-expanded="false" class="mm-b" id="mm-b2" type="button">Công cụ<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="mm-p" hidden="" id="mm-p2"><p class="mm-h">Miễn phí, dùng ngay</p><a data-ev="tool_open" data-place="menu" href="../../cong-cu/tinh-pheu/"><b><i>f(x)</i>Tính phễu chuyển đổi</b><span>Từ doanh thu mục tiêu ra số cần ở 6 tầng, chi phí từng tầng</span></a><a aria-current="page" data-ev="tool_open" data-place="menu" href="./"><b><i>max</i>Trần chi phí quảng cáo</b><span>Tối đa bao nhiêu tiền cho 1 khách tiềm năng, từng dịch vụ</span></a><a data-ev="tool_open" data-place="menu" href="../../cong-cu/hoa-von/"><b><i>=0</i>Hòa vốn quảng cáo bán hàng</b><span>Mỗi đơn được chi bao nhiêu, ROAS bao nhiêu mới có lãi</span></a><a data-ev="tool_open" data-place="menu" href="../../cong-cu/tang-roi-khach/"><b><i>%</i>Tìm tầng rơi khách</b><span>Tầng nào rơi nhiều khách nhất, sửa xong thêm bao nhiêu ca</span></a><a data-ev="tool_open" data-place="menu" href="../../cong-cu/cau-hoi-thu-thuat/"><b><i>?</i>Câu hỏi trước thủ thuật</b><span>Cho người bệnh và người nhà, hỏi đủ trước khi quyết định</span></a></div></div><a class="dk2" href="../../#hanh-trinh">Hành trình</a><a class="btn pri" data-ev="nav_contact" href="../../#lien-he">Liên hệ</a></div>
 <div aria-label="Ngôn ngữ" class="lang"><a aria-current="page" data-ev="language_change" data-place="vi" href="./" hreflang="vi" lang="vi">VI</a><a data-ev="language_change" data-place="en" href="../../en/cong-cu/tran-chi-phi/" hreflang="en" lang="en">EN</a></div>
 <button aria-label="Chế độ sáng tối" aria-pressed="false" class="theme" data-ev="theme_toggle" id="theme" type="button"><svg aria-hidden="true" class="moon" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg aria-hidden="true" class="sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
 </div></nav>
@@ -1140,6 +1197,55 @@ if(document.activeElement&&gn.contains(document.activeElement))return;G('val').v
 gn.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;if(k==='roas'){tc.querySelector('[name=tmode][value=roas]').checked=true;K('roas').value=e.target.value}else F(k).value=e.target.value;run()});
 let gt;gn.addEventListener('change',()=>{clearTimeout(gt);gt=setTimeout(()=>track('calculator_use',{tool:'ceiling_quick'}),400)})}
 run();let t2;tc.addEventListener('change',()=>{clearTimeout(t2);t2=setTimeout(()=>track('calculator_use',{tool:'ceiling',mode:tc.querySelector('[name=tmode]:checked').value}),400)})}
+
+/* Ba công cụ: hòa vốn, tầng rơi khách, câu hỏi trước thủ thuật */
+{const en=document.documentElement.lang==='en';const nf=(v,d=0)=>v.toLocaleString(en?'en-US':'vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=vnd=>{if(!isFinite(vnd))return '–';const a=Math.abs(vnd),s=vnd<0?'−':'';if(a<1e6)return s+(en?'VND '+nf(Math.round(a/1e3))+'k':nf(Math.round(a/1e3))+' ngàn');const d=a<1e7?1:0;return s+(en?'VND '+nf(a/1e6,d)+'M':nf(a/1e6,d)+' triệu')};
+const n0=el=>{const v=parseFloat(el&&el.value);return isFinite(v)&&v>0?v:0};const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pct=(v,d)=>nf(v*100,d==null?(v<.1?1:0):d)+'%';
+const be=$('be');if(be){const K=k=>be.querySelector('[data-k='+k+']'),V=k=>n0(K(k)),O=k=>be.querySelector('[data-o='+k+']');
+const run=()=>{const P=V('price')*1e3,G=V('cogs')*1e3,S=V('ship')*1e3,f=Math.min(V('fee'),100)/100,r=Math.min(V('ret'),100)/100,m=Math.min(V('margin'),100)/100,sp=V('spend')*1e6,ord=V('orders'),fx=V('fixed')*1e6;
+const d=1-r,rev=d*P,fee=rev*f,cg=d*G,C=rev-fee-cg-S,tc=C-m*rev;
+const o={becpa:C>0?money(C):'–',beroas:C>0?nf(P/C,1):'–',tcpa:tc>0?money(tc):'–',troas:tc>0?nf(P/tc,1):'–'};for(const k in o)O(k).textContent=o[k];
+const wf=be.querySelector('[data-t=wf]');wf.replaceChildren();const sc=P||1;
+[[en?'Order price':'Giá bán 1 đơn',P,'in'],[en?'Lost to returns and cancels':'Mất do hoàn, hủy',-(P-rev),'out'],[en?'Platform and payment fees':'Phí sàn, thanh toán',-fee,'out'],[en?'Product cost (delivered orders)':'Giá vốn (đơn giao thành công)',-cg,'out'],[en?'Packing and shipping':'Đóng gói, ship',-S,'out'],[en?'Left for ads and profit':'Còn lại cho quảng cáo và lãi',C,'res'+(C<=0?' neg':'')]]
+.forEach(([l,v,c])=>{const w=mk('div','w '+c);w.append(mk('span','',l),mk('b','',money(v)));const i=mk('i'),u=mk('u');u.style.left='0';u.style.width=Math.min(100,100*Math.abs(v)/sc)+'%';i.append(u);w.append(i);wf.append(w)});
+const ru=be.querySelector('[data-t=run]');ru.replaceChildren();const box=mk('div');
+if(C<=0){box.className='ov';box.append(mk('b','',en?'Each order loses money before any ads':'Mỗi đơn đã lỗ trước khi chạy quảng cáo'),en?'Raise the price, cut product or shipping cost, or lower returns first.':'Tăng giá, giảm giá vốn hoặc ship, hoặc giảm đơn hoàn trước đã.')}
+else if(!sp||!ord){box.className='na';box.append(mk('b','',en?'No ad numbers yet':'Chưa có số quảng cáo'),en?'Enter last month\'s ad spend and orders to check.':'Nhập chi quảng cáo và số đơn tháng gần nhất để kiểm.')}
+else{const cpa=sp/ord,roas=ord*P/sp,pf=ord*(C-cpa),net=pf-fx,ok=cpa<=C;box.className=ok?'ok':'ov';
+box.append(mk('b','',(en?'Ad cost per order now: ':'Chi quảng cáo 1 đơn hiện tại: ')+money(cpa)+' · ROAS '+nf(roas,1)),
+mk('em','',ok?(cpa<=tc?(en?'Profitable and within your profit target. ':'Có lãi và đạt mức lãi muốn giữ. '):(en?'Profitable, but below your profit target. ':'Có lãi nhưng chưa đạt mức lãi muốn giữ. ')):(en?'Losing money on every order from ads. ':'Đang lỗ trên mỗi đơn từ quảng cáo. ')),
+(en?'Profit from ads this month: ':'Lãi từ quảng cáo trong tháng: ')+money(pf)+'.');
+if(fx){const p2=mk('p','',(en?'After fixed costs: ':'Sau chi phí cố định: ')+money(net)+'. ');p2.style.margin='6px 0 0';if(C-cpa>0)p2.append((en?'Orders needed each month to cover fixed costs at this ad cost: ':'Số đơn cần mỗi tháng để gánh chi phí cố định ở mức chi này: ')+nf(Math.ceil(fx/(C-cpa)))+'.');box.append(p2)}}
+ru.append(box)};
+be.addEventListener('input',run);run();
+const gn=$('be-gon');if(gn){const G=k=>gn.querySelector('[data-g='+k+']');const sync=()=>{gn.querySelectorAll('[data-g-o]').forEach(e=>e.textContent=O(e.dataset.gO).textContent);gn.querySelectorAll('[data-g]').forEach(i=>{if(document.activeElement!==i)i.value=K(i.dataset.g).value})};
+gn.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;K(k).value=e.target.value;run();sync()});be.addEventListener('input',sync);sync();
+let gt;gn.addEventListener('change',()=>{clearTimeout(gt);gt=setTimeout(()=>track('calculator_use',{tool:'breakeven_quick'}),400)})}
+let t3;be.addEventListener('change',()=>{clearTimeout(t3);t3=setTimeout(()=>track('calculator_use',{tool:'breakeven'}),400)})}
+const lk=$('leak');if(lk){const rows=[...lk.querySelectorAll('tbody tr')];const T=k=>lk.querySelector('[data-t='+k+']');
+const run=()=>{const st=rows.map(tr=>({name:tr.querySelector('.sn').textContent,n:n0(tr.querySelector('[data-f=n]')),t:Math.min(n0(tr.querySelector('[data-f=t]')),100)/100,r:tr.querySelector('[data-r]')}));
+const last=st[st.length-1].n,val=n0(lk.querySelector('[data-k=val]'))*1e6;let warn=false;
+st.forEach((s,i)=>{if(!i){s.r.textContent='';return}const p=st[i-1].n;s.a=p?s.n/p:0;if(s.n>p)warn=true;s.r.textContent=p?pct(s.a):'–';
+s.gain=(s.a>0&&s.t>s.a)?last*(s.t/s.a-1):0});
+const steps=st.slice(1).map((s,i)=>Object.assign(s,{i:i+1,from:st[i].name})).sort((a,b)=>b.gain-a.gain);const top=steps[0]&&steps[0].gain>0?steps[0]:null;
+const bars=T('bars');bars.replaceChildren();const n1=st[0].n||1;st.forEach((s,i)=>{const e=mk('div','s'+(top&&top.i===i?' hot':''));e.append(mk('span','',s.name),mk('b','',nf(s.n)));const b=mk('i');b.style.width=Math.min(100,100*s.n/n1)+'%';e.append(b);bars.append(e)});
+const rk=T('rank');rk.replaceChildren();steps.forEach((s,j)=>{const e=mk('div',s.gain>0?(j===0?'top':''):'z');e.append(mk('strong','',s.from+' → '+s.name),mk('span','',(en?'Now ':'Hiện ')+(s.a?pct(s.a):'–')+(en?', compare ':', so sánh ')+(s.t?pct(s.t):'–')),mk('b','',s.gain>0?'+'+nf(s.gain,s.gain<10?1:0)+(en?' cases':' ca'):'0'));rk.append(e)});
+const v=T('verdict');v.replaceChildren();lk.querySelectorAll('.lq').forEach(q=>q.hidden=!top||+q.dataset.step!==top.i);
+if(warn){v.append(mk('strong','',en?'Check your counts':'Kiểm lại cách đếm'),en?'A later stage has more people than the stage above it. Count every stage over the same month and the same source.':'Có tầng sau nhiều người hơn tầng trước. Hãy đếm mọi tầng trong cùng một tháng, cùng một nguồn.')}
+else if(!top){v.append(mk('strong','',en?'Every stage meets its comparison rate':'Mọi tầng đã bằng hoặc vượt mức so sánh'),en?'Raise a comparison rate to find the next thing to fix.':'Nâng mức so sánh lên để tìm chỗ cần sửa tiếp theo.')}
+else{v.append(mk('strong','',(en?'Fix first: ':'Sửa trước: ')+top.from+' → '+top.name),(en?'Bringing this stage from ':'Đưa tầng này từ ')+pct(top.a)+(en?' to ':' lên ')+pct(top.t)+(en?' adds about ':' thêm khoảng ')+nf(top.gain,top.gain<10?1:0)+(en?' cases a month':' ca mỗi tháng')+(val?(en?', around ':', tương đương ')+money(top.gain*val)+(en?' in revenue.':' doanh thu.'):'.'))}};
+lk.addEventListener('input',run);run();let t4;lk.addEventListener('change',()=>{clearTimeout(t4);t4=setTimeout(()=>track('calculator_use',{tool:'leak'}),400)})}
+const ak=$('ask');if(ak){const fam=ak.querySelector('[data-fam]'),cnt=ak.querySelector('[data-t=count]');
+const vis=()=>[...ak.querySelectorAll('.ag')].filter(g=>!g.hidden);
+const run=()=>{const t=ak.querySelector('[name=atype]:checked').value,f=fam.checked;let n=0,d=0;
+ak.querySelectorAll('.ag').forEach(g=>{let k=0;g.querySelectorAll('li').forEach(li=>{const w=li.dataset.for;const on=w==='all'||w===t||(w==='family'&&f);li.hidden=!on;if(on){k++;if(li.querySelector('input').checked)d++}});g.hidden=!k;n+=k});
+cnt.textContent=en?n+' questions, '+d+' asked':n+' câu hỏi, đã hỏi '+d};
+ak.addEventListener('change',run);run();
+ak.querySelector('[data-t=print]').addEventListener('click',()=>{track('calculator_use',{tool:'askdoc_print'});window.print()});
+const cp=ak.querySelector('[data-t=copy]'),cpl=cp.textContent;cp.addEventListener('click',async()=>{const tx=vis().map(g=>g.querySelector('h3').textContent+'\n'+[...g.querySelectorAll('li:not([hidden]) span')].map(s=>'- '+s.textContent).join('\n')).join('\n\n');
+try{await navigator.clipboard.writeText(document.querySelector('h1').textContent+'\n\n'+tx);cp.textContent=en?'Copied':'Đã sao chép'}catch(e){cp.textContent=en?'Copy failed, use Print':'Không sao chép được, hãy dùng In ra'}track('calculator_use',{tool:'askdoc_copy'});setTimeout(()=>cp.textContent=cpl,2000)})}}
 })();
 </script>
 </body>

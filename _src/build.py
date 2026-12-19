@@ -13,10 +13,12 @@ SRC = os.path.join(ROOT, '_src', 'index.src.html')
 MDIR = os.path.join(ROOT, '_src', 'methods')
 PAGES = {'home': '', 'hub': 'cach-lam/', 'strategy': 'cach-lam/chien-luoc/', 'growth': 'cach-lam/tang-truong/',
          'patient': 'cach-lam/khach-hang/', 'ops': 'cach-lam/van-hanh/', 'projects': 'cach-lam/du-an/',
-         'funnel': 'cong-cu/tinh-pheu/', 'ceiling': 'cong-cu/tran-chi-phi/'}
+         'funnel': 'cong-cu/tinh-pheu/', 'ceiling': 'cong-cu/tran-chi-phi/',
+         'breakeven': 'cong-cu/hoa-von/', 'leak': 'cong-cu/tang-roi-khach/', 'askdoc': 'cong-cu/cau-hoi-thu-thuat/'}
 MSRC = {'hub': 'hub', 'strategy': 'chien-luoc', 'growth': 'tang-truong', 'patient': 'khach-hang', 'ops': 'van-hanh',
-        'projects': 'du-an', 'funnel': 'tinh-pheu', 'ceiling': 'tran-chi-phi'}
-TOOLS = {'funnel', 'ceiling'}   # trang công cụ: dùng khung trang Phương pháp, không có thanh điều hướng con
+        'projects': 'du-an', 'funnel': 'tinh-pheu', 'ceiling': 'tran-chi-phi',
+        'breakeven': 'hoa-von', 'leak': 'tang-roi-khach', 'askdoc': 'cau-hoi-thu-thuat'}
+TOOLS = {'funnel', 'ceiling', 'breakeven', 'leak', 'askdoc'}   # trang công cụ: dùng khung trang Phương pháp, không có thanh điều hướng con
 SUBNAV = [('hub', '', 'Tổng quan', 'Overview'), ('strategy', '01–02', 'Chiến lược', 'Strategy'),
           ('growth', '03–05', 'Tăng trưởng', 'Growth'), ('patient', '06–07', 'Tâm lý khách', 'Patient psychology'),
           ('ops', 'SOP', 'Vận hành', 'Operations'), ('projects', '', 'Dự án ngoài', 'External projects')]
@@ -81,6 +83,18 @@ META_P = {
                        'Công cụ miễn phí: tính chi phí quảng cáo tối đa cho 1 khách tiềm năng và 1 khách chốt theo giá trị đơn, tỷ lệ chốt và ROAS hoặc lợi nhuận muốn giữ. Nhiều dịch vụ cùng lúc, so với chi phí đang trả.'),
                 'en': ('Ad cost ceiling calculator: max cost per lead · Tran Xuan Hieu',
                        'Free tool: the most you can pay in ads per lead and per customer, from order value, close rate and target ROAS or the profit you want to keep. Several services at once, compared with what you pay now.')},
+    'breakeven': {'vi': ('Công cụ tính điểm hòa vốn quảng cáo cho shop online · Trần Xuân Hiếu',
+                         'Công cụ miễn phí: chi phí quảng cáo tối đa cho 1 đơn, ROAS hòa vốn và ROAS cần để giữ lãi, tính cả phí sàn, ship, đơn hoàn. Kiểm tra quảng cáo đang chạy lãi hay lỗ.'),
+                  'en': ('Ad break-even calculator for online shops · Tran Xuan Hieu',
+                         'Free tool: the max ad cost per order, break-even ROAS and the ROAS needed to keep profit, after platform fees, shipping and returns. Check whether running ads make or lose money.')},
+    'leak': {'vi': ('Công cụ tìm tầng phễu rơi khách cho phòng khám, spa · Trần Xuân Hiếu',
+                    'Công cụ miễn phí: nhập số khách từng tầng từ lúc hỏi đến lúc chốt, biết tầng nào rơi nhiều nhất, sửa xong thêm bao nhiêu ca và doanh thu, kèm câu hỏi kiểm tra từng tầng.'),
+             'en': ('Funnel leak finder for clinics and spas · Tran Xuan Hieu',
+                    'Free tool: enter customers at each stage from enquiry to purchase, find the stage losing the most, the extra cases and revenue a fix brings, with check questions for each stage.')},
+    'askdoc': {'vi': ('Danh sách câu hỏi trước khi làm thủ thuật, thẩm mỹ · Trần Xuân Hiếu',
+                      'Công cụ miễn phí cho người sắp khám, làm thẩm mỹ và người nhà: danh sách câu hỏi nên hỏi về người làm, rủi ro, chi phí, chăm sóc sau thủ thuật. Không phải lời khuyên y khoa.'),
+               'en': ('Questions to ask before a medical or aesthetic procedure · Tran Xuan Hieu',
+                      'Free tool for patients and families: the questions to ask about who does it, the risks, the cost and the aftercare before a procedure. Not medical advice.')},
     'projects': {'vi': ('Dự án ngoài: kế hoạch marketing viện thẩm mỹ và chuỗi nha khoa · Trần Xuân Hiếu',
                         'Hai kế hoạch tư vấn độc lập, ẩn danh: viện thẩm mỹ tại TP.HCM (kế hoạch 6 tháng qua Tết, sửa phễu trước khi tăng ads) và chuỗi nha khoa mở cơ sở tại TP.HCM (trụ dịch vụ theo nhu cầu tìm kiếm, kênh 2 giai đoạn).'),
                  'en': ('External projects: aesthetic institute and dental chain plans · Tran Xuan Hieu',

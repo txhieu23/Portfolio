@@ -23,6 +23,12 @@ PAGES = {
             ('Từ doanh số ra số cần ở 6 tầng phễu', 'From revenue to the numbers at 6 funnel levels')),
  'ceiling': ('max', ('Công cụ miễn phí', 'Free tool'), ('Trần chi phí|quảng cáo', 'Ad cost|ceiling'),
              ('Tối đa bao nhiêu cho 1 khách tiềm năng', 'The most you can pay per lead')),
+ 'breakeven': ('=0', ('Công cụ miễn phí', 'Free tool'), ('Hòa vốn|quảng cáo', 'Ad|break-even'),
+               ('Mỗi đơn được chi bao nhiêu mà chưa lỗ', 'How much per order before you lose money')),
+ 'leak': ('%', ('Công cụ miễn phí', 'Free tool'), ('Tìm tầng|rơi khách', 'Find the|leaking stage'),
+          ('Sửa tầng nào trước thì thêm nhiều ca nhất', 'Which fix brings the most extra cases')),
+ 'askdoc': ('?', ('Công cụ miễn phí', 'Free tool'), ('Câu hỏi trước|thủ thuật', 'Questions before|a procedure'),
+            ('Hỏi đủ, hỏi đúng trước khi quyết định', 'Ask the right questions before you decide')),
  'projects': ('2', ('Dự án ngoài', 'External projects'), ('Hai kế hoạch mẫu|tư vấn độc lập', 'Two sample plans|from advisory'),
               ('Viện thẩm mỹ · Chuỗi nha khoa tại TP.HCM', 'Aesthetic institute · Dental chain in HCMC')),
 }

@@ -1,0 +1,58 @@
+<section class="band mh">
+  <div class="wrap">
+    <p class="crumb"><a href="./" data-home>Trần Xuân Hiếu</a> / {{Công cụ||Tools}} / {{Tìm tầng rơi khách||Find the leaking stage}}</p>
+    <h1>{{Tìm tầng phễu đang rơi nhiều khách nhất||Find the funnel stage losing the most customers}}</h1>
+    <p class="lead">{{Nhập số khách ở từng tầng trong tháng, từ lúc hỏi đến lúc chốt, cùng tỷ lệ của tháng tốt nhất hoặc mục tiêu của anh/chị. Công cụ chỉ ra tầng đáng sửa trước và sửa xong thì thêm bao nhiêu ca, bao nhiêu doanh thu. Dùng cho chủ và quản lý phòng khám, spa, trung tâm dịch vụ. Miễn phí, không lưu số nhập.||Enter how many customers reached each stage this month, from first enquiry to purchase, plus the rates from your best month or your target. The tool shows which stage to fix first and how many extra cases and how much revenue that fix brings. For clinic, spa and service-centre owners and managers. Free, nothing you enter is stored.}}</p>
+    <p class="tl-help"><a href="@m:growth#phieu-tinh-nguoc" data-ev="tool_why" data-place="leak">{{Vì sao tính như vậy?||Why it works this way}}</a></p>
+  </div>
+</section>
+
+<section class="band mb">
+  <div class="wrap">
+    <div class="calc c2" id="leak">
+      <div class="cin">
+        <p class="cih">{{1. Số khách từng tầng trong tháng||1. Customers at each stage this month}}</p>
+        <table class="ct lt">
+          <colgroup><col><col class="c-n"><col class="c-r"><col class="c-c"></colgroup>
+          <thead><tr><th>{{Tầng||Stage}}</th><th>{{Số lượng||Count}}</th><th>{{Tỷ lệ thực||Actual rate}}</th><th>{{So sánh (%)||Compare (%)}}</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sn">{{Khách hỏi (tin nhắn, cuộc gọi)||Enquiries (messages, calls)}}</span></td><td><input type="number" inputmode="numeric" data-f="n" value="1000" min="0" step="1" aria-label="{{Số lượng||Count}}"></td><td class="ar" data-r></td><td><span class="na">–</span></td></tr>
+            <tr><td><span class="sn">{{Để lại số điện thoại||Left a phone number}}</span></td><td><input type="number" inputmode="numeric" data-f="n" value="400" min="0" step="1" aria-label="{{Số lượng||Count}}"></td><td class="ar" data-r></td><td><input type="number" inputmode="decimal" data-f="t" value="45" min="0" max="100" step="1" aria-label="{{Tỷ lệ so sánh, %||Comparison rate, %}}"></td></tr>
+            <tr><td><span class="sn">{{Đặt lịch hẹn||Booked an appointment}}</span></td><td><input type="number" inputmode="numeric" data-f="n" value="160" min="0" step="1" aria-label="{{Số lượng||Count}}"></td><td class="ar" data-r></td><td><input type="number" inputmode="decimal" data-f="t" value="45" min="0" max="100" step="1" aria-label="{{Tỷ lệ so sánh, %||Comparison rate, %}}"></td></tr>
+            <tr><td><span class="sn">{{Đến cửa||Showed up}}</span></td><td><input type="number" inputmode="numeric" data-f="n" value="80" min="0" step="1" aria-label="{{Số lượng||Count}}"></td><td class="ar" data-r></td><td><input type="number" inputmode="decimal" data-f="t" value="70" min="0" max="100" step="1" aria-label="{{Tỷ lệ so sánh, %||Comparison rate, %}}"></td></tr>
+            <tr><td><span class="sn">{{Chốt dịch vụ||Bought the service}}</span></td><td><input type="number" inputmode="numeric" data-f="n" value="48" min="0" step="1" aria-label="{{Số lượng||Count}}"></td><td class="ar" data-r></td><td><input type="number" inputmode="decimal" data-f="t" value="65" min="0" max="100" step="1" aria-label="{{Tỷ lệ so sánh, %||Comparison rate, %}}"></td></tr>
+          </tbody>
+        </table>
+        <p class="ct-n">{{Cột "So sánh" là tỷ lệ của tháng tốt nhất hoặc mục tiêu anh/chị đặt ra, tính từ tầng ngay trên.||The "Compare" column is the rate from your best month or your own target, measured from the stage above.}}</p>
+        <p class="cih">{{2. Giá trị||2. Value}}</p>
+        <div class="ig">
+          <label class="ir"><span class="ino">₫</span><span class="ilab">{{Giá trị trung bình 1 ca||Average value per case}}</span><input type="number" inputmode="decimal" data-k="val" value="8" min="0" step="0.5"><span class="iu">{{triệu||VND M}}</span></label>
+        </div>
+      </div>
+      <div class="cout" aria-live="polite">
+        <p class="cih">{{3. Phễu tháng này||3. This month's funnel}}</p>
+        <div class="lf" data-t="bars"></div>
+        <p class="cih">{{4. Sửa tầng nào được thêm nhiều ca nhất||4. Which fix brings the most extra cases}}</p>
+        <div class="lr" data-t="rank"></div>
+        <div class="lv" data-t="verdict"></div>
+        <div class="lq" data-step="1" hidden><p>{{Câu hỏi nên kiểm ở tầng này||Questions to check at this stage}}</p><ul><li>{{Tin nhắn được trả lời trong bao lâu, kể cả ngoài giờ?||How fast are messages answered, including out of hours?}}</li><li>{{Người trực có hỏi số điện thoại sau khi đã giải đáp nhu cầu chính của khách không?||Does the person answering ask for a phone number after addressing the main need?}}</li><li>{{Quảng cáo có đang kéo đúng người cần dịch vụ, hay nhiều người chỉ hỏi giá cho biết?||Are the ads reaching people who need the service, or mostly price-checkers?}}</li></ul></div>
+        <div class="lq" data-step="2" hidden><p>{{Câu hỏi nên kiểm ở tầng này||Questions to check at this stage}}</p><ul><li>{{Có số rồi thì bao lâu sau mới gọi lại?||How long after getting a number does someone call back?}}</li><li>{{Gọi bao nhiêu lần, vào giờ nào, trước khi bỏ một số?||How many calls, at what times, before a number is dropped?}}</li><li>{{Người gọi có đưa ra lịch cụ thể để khách chọn, hay chỉ hỏi "khi nào rảnh"?||Does the caller offer specific slots, or only ask "when are you free"?}}</li></ul></div>
+        <div class="lq" data-step="3" hidden><p>{{Câu hỏi nên kiểm ở tầng này||Questions to check at this stage}}</p><ul><li>{{Có nhắc lịch trước 1 ngày và trước vài giờ không?||Is there a reminder the day before and a few hours before?}}</li><li>{{Khách có biết trước chi phí dự kiến, đường đi, thời gian chờ không?||Do customers know the expected cost, the way there and the waiting time in advance?}}</li><li>{{Lịch hẹn có bị đặt quá xa so với ngày gọi không?||Are appointments booked too far from the day of the call?}}</li></ul></div>
+        <div class="lq" data-step="4" hidden><p>{{Câu hỏi nên kiểm ở tầng này||Questions to check at this stage}}</p><ul><li>{{Khách gặp người tư vấn ngay, hay phải chờ lâu?||Do customers see the consultant right away, or wait a long time?}}</li><li>{{Giá báo tại chỗ có khớp với giá đã nói qua điện thoại không?||Does the price quoted on site match what was said on the phone?}}</li><li>{{Có gói nhỏ, trả góp hoặc lịch hẹn lại cho người chưa sẵn sàng quyết không?||Is there a smaller package, instalments or a follow-up visit for those not ready to decide?}}</li></ul></div>
+      </div>
+    </div>
+    <p class="mn">{{Số minh họa, không phải mức chuẩn của ngành. Mỗi tầng được tính riêng: giữ nguyên các tầng khác, chỉ đưa tầng đó lên mức so sánh. Đếm đúng một định nghĩa cho mỗi tầng trong cả tháng thì kết quả mới so được.||Illustrative figures, not an industry benchmark. Each stage is worked out on its own: the others stay as they are, and only that stage moves up to its comparison rate. Count each stage by one definition for the whole month, or the result cannot be compared.}}</p>
+    <h2 class="tl-h">{{Cách dùng trong 3 bước||How to use it in 3 steps}}</h2>
+    <ol class="tl-how">
+      <li>{{Lấy số tháng gần nhất ở từng tầng: khách hỏi, để lại số, đặt lịch, đến cửa, chốt.||Take last month's count at each stage: enquiries, numbers left, bookings, visits, purchases.}}</li>
+      <li>{{Điền tỷ lệ so sánh từ tháng tốt nhất của chính anh/chị, hoặc mục tiêu đội đã thống nhất.||Fill in comparison rates from your own best month, or a target the team agreed on.}}</li>
+      <li>{{Sửa tầng đứng đầu bảng trước, dùng các câu hỏi gợi ý để tìm nguyên nhân, rồi đo lại tháng sau.||Fix the stage at the top of the list first, use the suggested questions to find the cause, then measure again next month.}}</li>
+    </ol>
+    <h2 class="tl-h">{{Câu hỏi thường gặp||Common questions}}</h2>
+    <details class="x"><summary>{{Vì sao không so với mức chuẩn ngành?||Why not compare with an industry benchmark?}}</summary><div class="body"><p>{{Vì tỷ lệ mỗi tầng phụ thuộc vào dịch vụ, giá, nguồn khách và cách đếm của từng nơi. So với tháng tốt nhất của chính mình là cách so công bằng và sửa được.||Because each stage's rate depends on the service, the price, the lead source and how each business counts. Comparing with your own best month is fair, and it points at something you can fix.}}</p></div></details>
+    <details class="x"><summary>{{Tầng có tỷ lệ thấp nhất có phải tầng cần sửa?||Is the stage with the lowest rate the one to fix?}}</summary><div class="body"><p>{{Chưa chắc. Tầng đầu phễu thường có tỷ lệ thấp vì nhiều người chỉ hỏi cho biết. Công cụ xếp theo số ca thêm được khi tầng đó đạt mức so sánh, không theo tỷ lệ thấp nhất.||Not necessarily. Early stages often have low rates because many people are only asking. The tool ranks by the extra cases you would gain if that stage hit its comparison rate, not by the lowest rate.}}</p></div></details>
+    <details class="x"><summary>{{Không có số ở một tầng thì sao?||What if I have no count for a stage?}}</summary><div class="body"><p>{{Đó là việc cần làm trước: bắt đầu đếm tầng đó từ tháng này. Tạm thời có thể nhập số ước tính, nhưng kết quả chỉ để tham khảo.||That is the first job: start counting that stage this month. You can enter an estimate for now, but treat the result as a rough guide.}}</p></div></details>
+    <div class="tl-rel"><a class="toolcard" href="@m:funnel" data-ev="tool_open" data-place="leak_related"><span class="tc-b"><span class="tc-k">{{Công cụ liên quan||Related tool}}</span><span class="tc-t">{{Tính phễu chuyển đổi||Conversion funnel calculator}}</span><span class="tc-d">{{Từ doanh thu mục tiêu ra số khách cần có ở từng tầng và chi phí từng tầng.||From a revenue target to the customers needed at each stage and the cost of each stage.}}</span></span><span class="tc-go">{{Mở công cụ||Open the tool}}<i aria-hidden="true">→</i></span></a></div>
+    <!--@ENDCTA-->
+  </div>
+</section>

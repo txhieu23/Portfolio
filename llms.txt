@@ -373,4 +373,22 @@ Biết được 1 khách tiềm năng (số điện thoại, tin nhắn để l�
 - Nhập từng dịch vụ với giá trị 1 khách và tỷ lệ khách tiềm năng thành khách của 1 đến 3 tháng gần nhất.
 - Dịch vụ vượt trần thì sửa tỷ lệ chốt hoặc nội dung quảng cáo trước, chưa tăng ngân sách.
 
+## Công cụ: Tính điểm hòa vốn quảng cáo bán hàng (https://txhieu23.github.io/Portfolio/cong-cu/hoa-von/)
+Biết mỗi đơn được chi tối đa bao nhiêu tiền quảng cáo mà chưa lỗ, ROAS bao nhiêu mới hòa vốn, và quảng cáo đang chạy có thật sự có lãi sau phí sàn, ship, đơn hoàn. Dùng cho shop online, bán trên sàn, website hay mạng xã hội. Miễn phí, không lưu số nhập.
+- Nhập giá bán, giá vốn, ship và phí sàn của một đơn, tính cả tỷ lệ hoàn hủy thực tế.
+- Đọc chi phí quảng cáo tối đa cho 1 đơn và ROAS hòa vốn: thấp hơn mức này là đang bán lỗ.
+- Nhập số quảng cáo tháng gần nhất để biết lãi thật, và cần bao nhiêu đơn để gánh chi phí cố định.
+
+## Công cụ: Tìm tầng phễu đang rơi nhiều khách nhất (https://txhieu23.github.io/Portfolio/cong-cu/tang-roi-khach/)
+Nhập số khách ở từng tầng trong tháng, từ lúc hỏi đến lúc chốt, cùng tỷ lệ của tháng tốt nhất hoặc mục tiêu của anh/chị. Công cụ chỉ ra tầng đáng sửa trước và sửa xong thì thêm bao nhiêu ca, bao nhiêu doanh thu. Dùng cho chủ và quản lý phòng khám, spa, trung tâm dịch vụ. Miễn phí, không lưu số nhập.
+- Lấy số tháng gần nhất ở từng tầng: khách hỏi, để lại số, đặt lịch, đến cửa, chốt.
+- Điền tỷ lệ so sánh từ tháng tốt nhất của chính anh/chị, hoặc mục tiêu đội đã thống nhất.
+- Sửa tầng đứng đầu bảng trước, dùng các câu hỏi gợi ý để tìm nguyên nhân, rồi đo lại tháng sau.
+
+## Công cụ: Danh sách câu hỏi trước khi làm thủ thuật (https://txhieu23.github.io/Portfolio/cong-cu/cau-hoi-thu-thuat/)
+Chọn loại thủ thuật để có danh sách câu hỏi nên hỏi cơ sở và bác sĩ trước khi quyết định: về người làm, rủi ro, chi phí và chăm sóc sau đó. Đánh dấu câu đã hỏi, sao chép hoặc in ra mang theo. Dành cho người sắp khám, làm thẩm mỹ và người nhà. Miễn phí, không lưu gì.
+- Chọn loại thủ thuật, đánh dấu nếu anh/chị hỏi cho người nhà.
+- Sao chép hoặc in danh sách, mang theo khi đi tư vấn.
+- Hỏi từng câu, ghi lại câu trả lời, đánh dấu câu đã hỏi. Câu nào chưa rõ thì hỏi lại trước khi ký.
+
 Cập nhật: 2026-12-19

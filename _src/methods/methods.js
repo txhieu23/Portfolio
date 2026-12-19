@@ -105,5 +105,54 @@ if(document.activeElement&&gn.contains(document.activeElement))return;G('val').v
 gn.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;if(k==='roas'){tc.querySelector('[name=tmode][value=roas]').checked=true;K('roas').value=e.target.value}else F(k).value=e.target.value;run()});
 let gt;gn.addEventListener('change',()=>{clearTimeout(gt);gt=setTimeout(()=>track('calculator_use',{tool:'ceiling_quick'}),400)})}
 run();let t2;tc.addEventListener('change',()=>{clearTimeout(t2);t2=setTimeout(()=>track('calculator_use',{tool:'ceiling',mode:tc.querySelector('[name=tmode]:checked').value}),400)})}
+
+/* Ba công cụ: hòa vốn, tầng rơi khách, câu hỏi trước thủ thuật */
+{const en=document.documentElement.lang==='en';const nf=(v,d=0)=>v.toLocaleString(en?'en-US':'vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=vnd=>{if(!isFinite(vnd))return '–';const a=Math.abs(vnd),s=vnd<0?'−':'';if(a<1e6)return s+(en?'VND '+nf(Math.round(a/1e3))+'k':nf(Math.round(a/1e3))+' ngàn');const d=a<1e7?1:0;return s+(en?'VND '+nf(a/1e6,d)+'M':nf(a/1e6,d)+' triệu')};
+const n0=el=>{const v=parseFloat(el&&el.value);return isFinite(v)&&v>0?v:0};const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pct=(v,d)=>nf(v*100,d==null?(v<.1?1:0):d)+'%';
+const be=$('be');if(be){const K=k=>be.querySelector('[data-k='+k+']'),V=k=>n0(K(k)),O=k=>be.querySelector('[data-o='+k+']');
+const run=()=>{const P=V('price')*1e3,G=V('cogs')*1e3,S=V('ship')*1e3,f=Math.min(V('fee'),100)/100,r=Math.min(V('ret'),100)/100,m=Math.min(V('margin'),100)/100,sp=V('spend')*1e6,ord=V('orders'),fx=V('fixed')*1e6;
+const d=1-r,rev=d*P,fee=rev*f,cg=d*G,C=rev-fee-cg-S,tc=C-m*rev;
+const o={becpa:C>0?money(C):'–',beroas:C>0?nf(P/C,1):'–',tcpa:tc>0?money(tc):'–',troas:tc>0?nf(P/tc,1):'–'};for(const k in o)O(k).textContent=o[k];
+const wf=be.querySelector('[data-t=wf]');wf.replaceChildren();const sc=P||1;
+[[en?'Order price':'Giá bán 1 đơn',P,'in'],[en?'Lost to returns and cancels':'Mất do hoàn, hủy',-(P-rev),'out'],[en?'Platform and payment fees':'Phí sàn, thanh toán',-fee,'out'],[en?'Product cost (delivered orders)':'Giá vốn (đơn giao thành công)',-cg,'out'],[en?'Packing and shipping':'Đóng gói, ship',-S,'out'],[en?'Left for ads and profit':'Còn lại cho quảng cáo và lãi',C,'res'+(C<=0?' neg':'')]]
+.forEach(([l,v,c])=>{const w=mk('div','w '+c);w.append(mk('span','',l),mk('b','',money(v)));const i=mk('i'),u=mk('u');u.style.left='0';u.style.width=Math.min(100,100*Math.abs(v)/sc)+'%';i.append(u);w.append(i);wf.append(w)});
+const ru=be.querySelector('[data-t=run]');ru.replaceChildren();const box=mk('div');
+if(C<=0){box.className='ov';box.append(mk('b','',en?'Each order loses money before any ads':'Mỗi đơn đã lỗ trước khi chạy quảng cáo'),en?'Raise the price, cut product or shipping cost, or lower returns first.':'Tăng giá, giảm giá vốn hoặc ship, hoặc giảm đơn hoàn trước đã.')}
+else if(!sp||!ord){box.className='na';box.append(mk('b','',en?'No ad numbers yet':'Chưa có số quảng cáo'),en?'Enter last month\'s ad spend and orders to check.':'Nhập chi quảng cáo và số đơn tháng gần nhất để kiểm.')}
+else{const cpa=sp/ord,roas=ord*P/sp,pf=ord*(C-cpa),net=pf-fx,ok=cpa<=C;box.className=ok?'ok':'ov';
+box.append(mk('b','',(en?'Ad cost per order now: ':'Chi quảng cáo 1 đơn hiện tại: ')+money(cpa)+' · ROAS '+nf(roas,1)),
+mk('em','',ok?(cpa<=tc?(en?'Profitable and within your profit target. ':'Có lãi và đạt mức lãi muốn giữ. '):(en?'Profitable, but below your profit target. ':'Có lãi nhưng chưa đạt mức lãi muốn giữ. ')):(en?'Losing money on every order from ads. ':'Đang lỗ trên mỗi đơn từ quảng cáo. ')),
+(en?'Profit from ads this month: ':'Lãi từ quảng cáo trong tháng: ')+money(pf)+'.');
+if(fx){const p2=mk('p','',(en?'After fixed costs: ':'Sau chi phí cố định: ')+money(net)+'. ');p2.style.margin='6px 0 0';if(C-cpa>0)p2.append((en?'Orders needed each month to cover fixed costs at this ad cost: ':'Số đơn cần mỗi tháng để gánh chi phí cố định ở mức chi này: ')+nf(Math.ceil(fx/(C-cpa)))+'.');box.append(p2)}}
+ru.append(box)};
+be.addEventListener('input',run);run();
+const gn=$('be-gon');if(gn){const G=k=>gn.querySelector('[data-g='+k+']');const sync=()=>{gn.querySelectorAll('[data-g-o]').forEach(e=>e.textContent=O(e.dataset.gO).textContent);gn.querySelectorAll('[data-g]').forEach(i=>{if(document.activeElement!==i)i.value=K(i.dataset.g).value})};
+gn.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;K(k).value=e.target.value;run();sync()});be.addEventListener('input',sync);sync();
+let gt;gn.addEventListener('change',()=>{clearTimeout(gt);gt=setTimeout(()=>track('calculator_use',{tool:'breakeven_quick'}),400)})}
+let t3;be.addEventListener('change',()=>{clearTimeout(t3);t3=setTimeout(()=>track('calculator_use',{tool:'breakeven'}),400)})}
+const lk=$('leak');if(lk){const rows=[...lk.querySelectorAll('tbody tr')];const T=k=>lk.querySelector('[data-t='+k+']');
+const run=()=>{const st=rows.map(tr=>({name:tr.querySelector('.sn').textContent,n:n0(tr.querySelector('[data-f=n]')),t:Math.min(n0(tr.querySelector('[data-f=t]')),100)/100,r:tr.querySelector('[data-r]')}));
+const last=st[st.length-1].n,val=n0(lk.querySelector('[data-k=val]'))*1e6;let warn=false;
+st.forEach((s,i)=>{if(!i){s.r.textContent='';return}const p=st[i-1].n;s.a=p?s.n/p:0;if(s.n>p)warn=true;s.r.textContent=p?pct(s.a):'–';
+s.gain=(s.a>0&&s.t>s.a)?last*(s.t/s.a-1):0});
+const steps=st.slice(1).map((s,i)=>Object.assign(s,{i:i+1,from:st[i].name})).sort((a,b)=>b.gain-a.gain);const top=steps[0]&&steps[0].gain>0?steps[0]:null;
+const bars=T('bars');bars.replaceChildren();const n1=st[0].n||1;st.forEach((s,i)=>{const e=mk('div','s'+(top&&top.i===i?' hot':''));e.append(mk('span','',s.name),mk('b','',nf(s.n)));const b=mk('i');b.style.width=Math.min(100,100*s.n/n1)+'%';e.append(b);bars.append(e)});
+const rk=T('rank');rk.replaceChildren();steps.forEach((s,j)=>{const e=mk('div',s.gain>0?(j===0?'top':''):'z');e.append(mk('strong','',s.from+' → '+s.name),mk('span','',(en?'Now ':'Hiện ')+(s.a?pct(s.a):'–')+(en?', compare ':', so sánh ')+(s.t?pct(s.t):'–')),mk('b','',s.gain>0?'+'+nf(s.gain,s.gain<10?1:0)+(en?' cases':' ca'):'0'));rk.append(e)});
+const v=T('verdict');v.replaceChildren();lk.querySelectorAll('.lq').forEach(q=>q.hidden=!top||+q.dataset.step!==top.i);
+if(warn){v.append(mk('strong','',en?'Check your counts':'Kiểm lại cách đếm'),en?'A later stage has more people than the stage above it. Count every stage over the same month and the same source.':'Có tầng sau nhiều người hơn tầng trước. Hãy đếm mọi tầng trong cùng một tháng, cùng một nguồn.')}
+else if(!top){v.append(mk('strong','',en?'Every stage meets its comparison rate':'Mọi tầng đã bằng hoặc vượt mức so sánh'),en?'Raise a comparison rate to find the next thing to fix.':'Nâng mức so sánh lên để tìm chỗ cần sửa tiếp theo.')}
+else{v.append(mk('strong','',(en?'Fix first: ':'Sửa trước: ')+top.from+' → '+top.name),(en?'Bringing this stage from ':'Đưa tầng này từ ')+pct(top.a)+(en?' to ':' lên ')+pct(top.t)+(en?' adds about ':' thêm khoảng ')+nf(top.gain,top.gain<10?1:0)+(en?' cases a month':' ca mỗi tháng')+(val?(en?', around ':', tương đương ')+money(top.gain*val)+(en?' in revenue.':' doanh thu.'):'.'))}};
+lk.addEventListener('input',run);run();let t4;lk.addEventListener('change',()=>{clearTimeout(t4);t4=setTimeout(()=>track('calculator_use',{tool:'leak'}),400)})}
+const ak=$('ask');if(ak){const fam=ak.querySelector('[data-fam]'),cnt=ak.querySelector('[data-t=count]');
+const vis=()=>[...ak.querySelectorAll('.ag')].filter(g=>!g.hidden);
+const run=()=>{const t=ak.querySelector('[name=atype]:checked').value,f=fam.checked;let n=0,d=0;
+ak.querySelectorAll('.ag').forEach(g=>{let k=0;g.querySelectorAll('li').forEach(li=>{const w=li.dataset.for;const on=w==='all'||w===t||(w==='family'&&f);li.hidden=!on;if(on){k++;if(li.querySelector('input').checked)d++}});g.hidden=!k;n+=k});
+cnt.textContent=en?n+' questions, '+d+' asked':n+' câu hỏi, đã hỏi '+d};
+ak.addEventListener('change',run);run();
+ak.querySelector('[data-t=print]').addEventListener('click',()=>{track('calculator_use',{tool:'askdoc_print'});window.print()});
+const cp=ak.querySelector('[data-t=copy]'),cpl=cp.textContent;cp.addEventListener('click',async()=>{const tx=vis().map(g=>g.querySelector('h3').textContent+'\n'+[...g.querySelectorAll('li:not([hidden]) span')].map(s=>'- '+s.textContent).join('\n')).join('\n\n');
+try{await navigator.clipboard.writeText(document.querySelector('h1').textContent+'\n\n'+tx);cp.textContent=en?'Copied':'Đã sao chép'}catch(e){cp.textContent=en?'Copy failed, use Print':'Không sao chép được, hãy dùng In ra'}track('calculator_use',{tool:'askdoc_copy'});setTimeout(()=>cp.textContent=cpl,2000)})}}
 })();
 </script>
