@@ -13,7 +13,7 @@
  "name": "Ad cost ceiling calculator per lead · Tran Xuan Hieu",
  "description": "Free tool: the most you can pay in ads per lead and per customer, from order value, close rate and target ROAS or profit to keep, for several services.",
  "inLanguage": "en",
- "dateModified": "2026-12-20T00:00:00+07:00",
+ "dateModified": "2026-12-21T00:00:00+07:00",
  "isPartOf": {
   "@type": "WebSite",
   "url": "https://txhieu.com/"
@@ -104,7 +104,7 @@
 <link as="font" crossorigin="" href="../../../fonts/bc-800-vietnamese.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../../../fonts/bvp-400-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../../../fonts/bvp-400-vietnamese.woff2" rel="preload" type="font/woff2"/>
-<link href="../../../site.css?v=f37fb3c7" rel="stylesheet"/>
+<link href="../../../site.css?v=cd048f64" rel="stylesheet"/>
 <style>
 </style>
 <meta content="en_US" property="og:locale"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/></head>
@@ -292,7 +292,10 @@ const P=k=>c.querySelector('[data-p='+k+']');
 if(a===b){P('rate').textContent='100%';P('cost').textContent=money(cost(b));P('mult').textContent='×1';P('say').textContent=en?'Pick two different stages.':'Chọn hai tầng khác nhau.'}
 else{const rt=o[a]?o[b]/o[a]:0;P('rate').textContent=nf(rt*100,rt<.1?1:0)+'%';P('cost').textContent=money(cost(b));P('mult').textContent='×'+nf(o[b]?o[a]/o[b]:0,1);
 P('say').textContent=en?'Out of every 100 '+NAME[a]+', about '+nf(rt*100,rt<.1?1:0)+' become '+NAME[b]+'.':'Cứ 100 '+NAME[a]+' thì có khoảng '+nf(rt*100,rt<.1?1:0)+' '+NAME[b]+'.'}
-P('costl').textContent=(en?'Cost per ':'Chi phí 1 ')+NAME[b].replace(/s$/,'')};
+P('costl').textContent=(en?'Cost per ':'Chi phí 1 ')+NAME[b].replace(/s$/,'');
+const fd=c.querySelector('[data-diag-txt]');
+if(fd){const stp=[['qm',en?'Message → Quality message':'Tin nhắn → Tin chất lượng',r.qm],['m2p',en?'Quality message → Number':'Tin chất lượng → Số',r.m2p],['qp',en?'Number → Quality number':'Số → Số chất lượng',r.qp],['bk',en?'Quality number → Booking':'Số chất lượng → Booking',r.bk],['show',en?'Booking → Check-in':'Booking → Đến cửa',r.show],['close',en?'Check-in → Case':'Đến cửa → Chốt ca',r.close]].sort((x,y)=>x[2]-y[2])[0];
+fd.replaceChildren();fd.append(en?'Biggest cost jump: ':'Điểm làm chi phí tăng mạnh nhất: ',Object.assign(document.createElement('b'),{textContent:stp[1]+' ('+nf(stp[2]*100)+'%)'}),en?'. Fixing this stage before adding ad budget lowers your cost per case. ':'. Sửa tầng này trước khi tăng ngân sách sẽ giảm rõ chi phí mỗi ca. ',roas>0&&roas<3?(en?'Ad ROAS is thin ('+nf(roas,1)+').':'ROAS quảng cáo đang mỏng ('+nf(roas,1)+').'):'')}};
 c.addEventListener('input',run);c.addEventListener('change',run);run();
 /* Bản gọn trên trang công cụ: 3 ô nhập dùng chung với bản đầy đủ, tỷ lệ lấy từ bản đầy đủ */
 const gn=$('gon');if(gn){const gq=k=>gn.querySelector('[data-g='+k+']'),fk=k=>c.querySelector('[data-k='+k+']');

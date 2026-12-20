@@ -403,4 +403,4 @@ Nhập số khách ở từng tầng trong tháng, từ lúc hỏi đến lúc c
 - Trong phòng tư vấn: hỏi từng câu, ghi lại câu trả lời, đánh dấu câu đã hỏi. Với tiêm, cấy ghép hoặc chạy máy, xin xem hộp còn niêm phong trước khi làm.
 - Trước khi về: hỏi lại phần chăm sóc tại nhà, dấu hiệu cần đi cấp cứu, số gọi ngoài giờ. Nhận đủ giấy tờ: hóa đơn, thẻ vật liệu, đơn thuốc, bản sao giấy đồng thuận.
 
-Cập nhật: 2026-12-20
+Cập nhật: 2026-12-21

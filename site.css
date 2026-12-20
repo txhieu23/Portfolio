@@ -1014,3 +1014,11 @@ html[lang=en] .ag li[data-deep]>label>span::before{content:"Closer check"}
 .ct-n{margin-bottom:16px}
 /* Ô tích dễ bấm trên điện thoại */
 .afam{min-height:44px}
+/* Hộp gợi ý hành động theo kết quả công cụ */
+.diag-box{margin-top:12px;background:var(--card);border-left:3px solid var(--acf);padding:12px 14px}
+.diag-txt{margin:0;font-size:13.5px;line-height:1.5}
+.diag-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.diag-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:700;text-decoration:none}
+.diag-btn:hover{border-color:var(--ac);color:var(--act)}
+.diag-btn.diag-pri{background:var(--acf);border-color:var(--acf);color:#fff}
+.diag-btn.diag-pri:hover{filter:brightness(.92);color:#fff}
