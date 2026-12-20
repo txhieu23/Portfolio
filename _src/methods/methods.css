@@ -524,31 +524,47 @@ strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-
 /* Công cụ câu hỏi trước thủ thuật */
 .adis{background:var(--medsoft);border-left:4px solid var(--med);padding:12px 16px;font-size:14px;line-height:1.55;max-width:820px;margin:0 0 18px}
 /* Câu hỏi trước thủ thuật: nội dung cho người bệnh, phối xanh y tế */
-.ask{background:var(--medsoft);border-top:3px solid var(--med);padding:20px}
+.ask{background:var(--medsoft);border-top:3px solid var(--med);padding:20px 20px 0}
 .atype{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .atype label,.afam{position:relative;cursor:pointer;margin:0}
 .atype input{position:absolute;opacity:0;width:1px;height:1px}
-.atype span{display:block;padding:8px 12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.atype span{display:block;padding:9px 14px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
 .atype input:checked+span{background:var(--medf);color:#fff;border-color:var(--medf)}
 .atype span:hover{border-color:var(--med)}
 .atype input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
-.afam{display:inline-flex;gap:8px;align-items:center;font-size:14px}
-.afam input,.alist input{width:18px;height:18px;accent-color:var(--medf);flex:none;margin:2px 0 0}
-.alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.ag{background:var(--card);border-top:3px solid var(--med);padding:14px 16px}
+.aopt{display:flex;flex-wrap:wrap;gap:8px}
+.afam{display:inline-flex;gap:10px;align-items:center;font-size:14px;padding:0 14px;border:1px solid var(--line);background:var(--card)}
+.afam:has(input:checked){border-color:var(--medf);box-shadow:inset 0 0 0 1px var(--medf)}
+.afam input,.alist input{width:22px;height:22px;accent-color:var(--medf);flex:none;margin:0}
+.aguide{font-size:14px;line-height:1.55;margin:12px 0 0;padding:10px 14px;background:var(--card);border-left:3px solid var(--med)}
+.alist{columns:2;column-gap:14px;margin-top:16px}
+.ag{background:var(--card);border-top:3px solid var(--med);padding:14px 16px 12px;margin:0 0 14px;break-inside:avoid}
 .ag[hidden]{display:none}
 .ag h3{margin:0 0 8px;font:800 20px/1.15 "Barlow Condensed",sans-serif;color:var(--med)}
-.ag ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ag ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ag li[hidden]{display:none}
-.ag label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
-.ag input:checked+span{color:var(--mute);text-decoration:line-through}
-.aact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
-.aact .cadd{margin:0;border-style:solid;background:var(--card)}
+.ag label{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer;padding:7px 8px;margin:0 -8px;min-height:36px}
+.ag li:has(input:checked) label{background:var(--medsoft);box-shadow:inset 3px 0 0 var(--medf)}
+.ag input:checked+span{font-weight:600}
+.ag li[data-deep]>label>span::before{content:"Kiểm tra kỹ";display:inline-block;margin:0 6px 0 0;padding:0 6px;border:1px solid currentColor;color:var(--med);font-size:11.5px;font-weight:700;line-height:18px;vertical-align:1px}
+html[lang=en] .ag li[data-deep]>label>span::before{content:"Closer check"}
+.atip{display:block;padding:0 0 4px 32px;font-size:13px;line-height:1.5;color:var(--mute)}
+.aact{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px -20px 0;padding:12px 20px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.07)}
+.aact .cadd{margin:0;min-height:44px;border-style:solid;background:var(--card)}
+.aact .ashare{display:inline-flex;align-items:center;gap:8px;background:var(--medf);border-color:var(--medf);color:#fff}
+.aact .ashare:hover{filter:brightness(.9)}
 .acount{font-size:13.5px;color:var(--mute);margin-right:auto}
-@media(max-width:760px){.alist{grid-template-columns:1fr}.ask{padding:14px}}
-@media print{nav,footer,.tl-help,.aact,.atop,.tl-rel,.tl-h,.tl-how,details.x,.ctaband,.endcta{display:none!important}.ag{break-inside:avoid}.ask,.ag{background:#fff;padding:0}}
+.asrc{font-size:12.5px;line-height:1.5;color:var(--mute);max-width:820px;margin:16px 0 0}
+.asug{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:820px;margin:24px 0 0;padding:16px 18px;background:var(--medsoft);border-left:4px solid var(--med)}
+.asug p{margin:0;flex:1 1 320px;font-size:14.5px;line-height:1.55}
+.asug-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--med);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.asug-b:hover{border-color:var(--medf);color:var(--med)}
+.asug small{flex-basis:100%;font-size:12.5px;color:var(--mute)}
+@media(max-width:760px){.alist{columns:1}.ask{padding:14px 14px 0}.aact{margin:2px -14px 0;padding:10px 14px}}
+@media(max-width:760px){.acount{flex-basis:100%}.aact .cadd{flex:1 1 auto;justify-content:center;padding:7px 8px;white-space:nowrap}}
+@media(max-width:520px){.aact .aprint{display:none}.afam{flex:1 1 100%}.aact .cadd{flex:1 1 auto;font-size:13px;white-space:nowrap;padding:6px}.aact .ashare{gap:6px}}
+@media(max-width:380px){.aact{padding:10px}.aact .ashare svg{display:none}}
+@media print{nav,footer,.tl-help,.aact,.atop,.aguide,.atip,.asrc,.asug,.tl-rel,.tl-h,.tl-how,details.x,.ctaband,.endcta{display:none!important}.ag{break-inside:avoid}.ask,.ag{background:#fff;padding:0}.ag li label{background:none!important;box-shadow:none!important}.ag li[data-deep]>label>span::before{display:none}}
 .ct-n{margin-bottom:16px}
 /* Ô tích dễ bấm trên điện thoại */
-.afam input,.alist input{width:22px;height:22px;margin:0}
 .afam{min-height:44px}
-.ag label{padding:6px 0;min-height:36px}

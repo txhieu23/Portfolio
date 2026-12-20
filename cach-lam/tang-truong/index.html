@@ -62,7 +62,7 @@
 <link as="font" crossorigin="" href="../../fonts/bc-800-vietnamese.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../../fonts/bvp-400-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../../fonts/bvp-400-vietnamese.woff2" rel="preload" type="font/woff2"/>
-<link href="../../site.css?v=a9e6d7a6" rel="stylesheet"/>
+<link href="../../site.css?v=f37fb3c7" rel="stylesheet"/>
 <style>
 </style>
 <meta content="vi_VN" property="og:locale"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/></head>
@@ -397,15 +397,23 @@ if(warn){v.append(mk('strong','',en?'Check your counts':'Kiểm lại cách đ�
 else if(!top){v.append(mk('strong','',en?'Every stage meets its comparison rate':'Mọi tầng đã bằng hoặc vượt mức so sánh'),en?'Raise a comparison rate to find the next thing to fix.':'Nâng mức so sánh lên để tìm chỗ cần sửa tiếp theo.')}
 else{v.append(mk('strong','',(en?'Fix first: ':'Sửa trước: ')+top.from+' → '+top.name),(en?'Bringing this stage from ':'Đưa tầng này từ ')+pct(top.a)+(en?' to ':' lên ')+pct(top.t)+(en?' adds about ':' thêm khoảng ')+nf(top.gain,top.gain<10?1:0)+(en?' cases a month':' ca mỗi tháng')+(val?(en?', around ':', tương đương ')+money(top.gain*val)+(en?' in revenue.':' doanh thu.'):'.'))}};
 lk.addEventListener('input',run);run();let t4;lk.addEventListener('change',()=>{clearTimeout(t4);t4=setTimeout(()=>track('calculator_use',{tool:'leak'}),400)})}
-const ak=$('ask');if(ak){const fam=ak.querySelector('[data-fam]'),cnt=ak.querySelector('[data-t=count]');
+const ak=$('ask');if(ak){const fam=ak.querySelector('[data-fam]'),deep=ak.querySelector('[data-deep]'),cnt=ak.querySelector('[data-t=count]');
 const vis=()=>[...ak.querySelectorAll('.ag')].filter(g=>!g.hidden);
-const run=()=>{const t=ak.querySelector('[name=atype]:checked').value,f=fam.checked;let n=0,d=0;
-ak.querySelectorAll('.ag').forEach(g=>{let k=0;g.querySelectorAll('li').forEach(li=>{const w=li.dataset.for;const on=w==='all'||w===t||(w==='family'&&f);li.hidden=!on;if(on){k++;if(li.querySelector('input').checked)d++}});g.hidden=!k;n+=k});
+const run=()=>{const t=ak.querySelector('[name=atype]:checked').value,f=fam.checked,dp=deep.checked;let n=0,d=0;
+ak.querySelectorAll('.ag').forEach(g=>{let k=0;g.querySelectorAll('li').forEach(li=>{const w=li.dataset.for;const on=(w==='all'||w===t||(w==='family'&&f))&&(dp||!li.hasAttribute('data-deep'));li.hidden=!on;if(on){k++;if(li.querySelector('input').checked)d++}});g.hidden=!k;n+=k});
 cnt.textContent=en?n+' questions, '+d+' asked':n+' câu hỏi, đã hỏi '+d};
 ak.addEventListener('change',run);run();
 ak.querySelector('[data-t=print]').addEventListener('click',()=>{track('calculator_use',{tool:'askdoc_print'});window.print()});
-const cp=ak.querySelector('[data-t=copy]'),cpl=cp.textContent;cp.addEventListener('click',async()=>{const tx=vis().map(g=>g.querySelector('h3').textContent+'\n'+[...g.querySelectorAll('li:not([hidden]) span')].map(s=>'- '+s.textContent).join('\n')).join('\n\n');
-try{await navigator.clipboard.writeText(document.querySelector('h1').textContent+'\n\n'+tx);cp.textContent=en?'Copied':'Đã sao chép'}catch(e){cp.textContent=en?'Copy failed, use Print':'Không sao chép được, hãy dùng In ra'}track('calculator_use',{tool:'askdoc_copy'});setTimeout(()=>cp.textContent=cpl,2000)})}}
+const cp=ak.querySelector('[data-t=copy]'),cpl=cp.textContent;cp.addEventListener('click',async()=>{const tx=vis().map(g=>g.querySelector('h3').textContent+'\n'+[...g.querySelectorAll('li:not([hidden])>label>span')].map(s=>'- '+s.textContent).join('\n')).join('\n\n');
+try{await navigator.clipboard.writeText(document.querySelector('h1').textContent+'\n\n'+tx);cp.textContent=en?'Copied':'Đã sao chép'}catch(e){cp.textContent=en?'Copy failed, use Print':'Không sao chép được, hãy dùng In ra'}track('calculator_use',{tool:'askdoc_copy'});setTimeout(()=>cp.textContent=cpl,2000)});
+/* Gửi cho người thân: link chỉ mang loại thủ thuật và hai ô tích, không mang dấu "đã hỏi"; điện thoại mở bảng chia sẻ, máy tính sao chép link */
+const sh=ak.querySelector('[data-t=share]'),shs=sh.querySelector('span'),shl=shs.textContent;let sht;
+const shMsg=m=>{shs.textContent=m;clearTimeout(sht);sht=setTimeout(()=>shs.textContent=shl,2600)};
+sh.addEventListener('click',async()=>{const t=ak.querySelector('[name=atype]:checked').value,u=new URLSearchParams({atype:t});
+if(fam.checked)u.set('fam','1');if(deep.checked)u.set('deep','1');u.set('utm_source','chia-se');u.set('utm_medium','share');u.set('utm_campaign','askdoc');
+const url=location.origin+location.pathname+'?'+u,p={tool:'askdoc_share',atype:t,fam:fam.checked?1:0,deep:deep.checked?1:0,lang:document.documentElement.lang};
+if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:document.querySelector('h1').textContent,text:en?'Questions worth asking before the procedure:':'Mấy câu nên hỏi trước khi làm thủ thuật:',url});track('calculator_use',Object.assign({method:'native'},p));return}catch(e){if(e.name==='AbortError'){track('share_cancel',p);return}}}
+try{await navigator.clipboard.writeText(url);shMsg(en?'Link copied':'Đã sao chép link');track('calculator_use',Object.assign({method:'copy_link'},p))}catch(e){shMsg(en?'Could not copy the link':'Không sao chép được link')}})}}
 /* Lưu số đã nhập lên link: mở lại hoặc gửi link cho người khác vẫn giữ nguyên số */
 {const roots=['calc','ceil','be','leak','ask'].map(id=>$(id)).filter(Boolean);
 if(roots.length){const clean=s=>String(s).replace(/[|;]/g,' ').slice(0,40);
@@ -415,7 +423,8 @@ r.querySelectorAll('[data-k]').forEach(i=>{if(i.value!=='')q.set(i.dataset.k,i.v
 r.querySelectorAll('input[type=radio]:checked').forEach(i=>q.set(i.name,i.value));
 const rs=rowsOf(r);if(rs.length)q.set('r',rs.map(tr=>[...tr.querySelectorAll('[data-f]')].map(i=>clean(i.value)).join('|')).join(';'));
 const fam=r.querySelector('[data-fam]');if(fam&&fam.checked)q.set('fam','1');
-const cbs=[...r.querySelectorAll('input[type=checkbox]:not([data-fam])')];if(cbs.length){const on=cbs.map((b,i)=>b.checked?i:-1).filter(i=>i>=0);if(on.length)q.set('c',on.join('.'))}});
+const dp=r.querySelector('[data-deep]');if(dp&&dp.checked)q.set('deep','1');
+const cbs=[...r.querySelectorAll('input[type=checkbox]:not([data-fam]):not([data-deep])')];if(cbs.length){const on=cbs.map((b,i)=>b.checked?i:-1).filter(i=>i>=0);if(on.length)q.set('c',on.join('.'))}});
 history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)};
 const q=new URLSearchParams(location.search);
 if([...q.keys()].length){roots.forEach(r=>{
@@ -425,7 +434,8 @@ if(q.has('r')){const want=q.get('r').split(';').slice(0,6),add=r.querySelector('
 if(add)while(rowsOf(r).length<want.length&&!add.hidden){const n=rowsOf(r).length;add.click();if(rowsOf(r).length===n)break}
 rowsOf(r).forEach((tr,ri)=>{if(!want[ri])return;const vs=want[ri].split('|');tr.querySelectorAll('[data-f]').forEach((i,fi)=>{const v=vs[fi];if(v==null)return;if(i.type==='number'?isFinite(parseFloat(v))||v==='':true)i.value=v})})}
 const fam=r.querySelector('[data-fam]');if(fam&&q.has('fam'))fam.checked=true;
-if(q.has('c')){const cbs=[...r.querySelectorAll('input[type=checkbox]:not([data-fam])')];q.get('c').split('.').forEach(i=>{const b=cbs[+i];if(b)b.checked=true})}
+const dp=r.querySelector('[data-deep]');if(dp&&q.has('deep'))dp.checked=true;
+if(q.has('c')){const cbs=[...r.querySelectorAll('input[type=checkbox]:not([data-fam]):not([data-deep])')];q.get('c').split('.').forEach(i=>{const b=cbs[+i];if(b)b.checked=true})}
 r.dispatchEvent(new Event('input',{bubbles:true}));if(r.id==='ask')r.dispatchEvent(new Event('change',{bubbles:true}))})}
 let st;const later=()=>{clearTimeout(st);st=setTimeout(save,350)};document.addEventListener('input',later);document.addEventListener('change',later);document.addEventListener('click',e=>{if(e.target.closest('[data-t=add],.x'))later()})}}
 })();

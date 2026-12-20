@@ -398,9 +398,9 @@ Nhập số khách ở từng tầng trong tháng, từ lúc hỏi đến lúc c
 - Sửa tầng đứng đầu bảng trước, dùng các câu hỏi gợi ý để tìm nguyên nhân, rồi đo lại tháng sau.
 
 ## Công cụ: Danh sách câu hỏi trước khi làm thủ thuật (https://txhieu.com/cong-cu/cau-hoi-thu-thuat/)
-Chọn loại thủ thuật để có danh sách câu hỏi nên hỏi cơ sở và bác sĩ trước khi quyết định: về người làm, rủi ro, chi phí và chăm sóc sau đó. Đánh dấu câu đã hỏi, sao chép hoặc in ra mang theo. Dành cho người sắp khám, làm thẩm mỹ và người nhà. Miễn phí, không lưu gì.
-- Chọn loại thủ thuật, đánh dấu nếu anh/chị hỏi cho người nhà.
-- Sao chép hoặc in danh sách, mang theo khi đi tư vấn.
-- Hỏi từng câu, ghi lại câu trả lời, đánh dấu câu đã hỏi. Câu nào chưa rõ thì hỏi lại trước khi ký.
+Ở nhà nghĩ ra nhiều điều muốn hỏi, đến phòng tư vấn lại quên, hoặc ngại hỏi nhiều sợ làm phiền bác sĩ. Chọn loại thủ thuật để có danh sách câu hỏi nên hỏi cơ sở và bác sĩ trước khi quyết định: về người làm, vật tư, rủi ro, chi phí và chăm sóc sau đó. Không cần hỏi hết, câu nào mình băn khoăn nhất thì hỏi trước. Miễn phí, không lưu gì.
+- Ở nhà, trước buổi tư vấn: chọn loại thủ thuật, tích thêm ô người nhà hoặc ô kiểm tra kỹ nếu cần. Sao chép vào điện thoại hoặc in ra.
+- Trong phòng tư vấn: hỏi từng câu, ghi lại câu trả lời, đánh dấu câu đã hỏi. Với tiêm, cấy ghép hoặc chạy máy, xin xem hộp còn niêm phong trước khi làm.
+- Trước khi về: hỏi lại phần chăm sóc tại nhà, dấu hiệu cần đi cấp cứu, số gọi ngoài giờ. Nhận đủ giấy tờ: hóa đơn, thẻ vật liệu, đơn thuốc, bản sao giấy đồng thuận.
 
 Cập nhật: 2026-12-20
