@@ -1089,22 +1089,22 @@ svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
 </section>
 <!-- ============ LIÊN HỆ ============ -->
 <style>
-/* Nền xanh y tế đậm thay cho nền đen */
-.contact{background:color-mix(in srgb,var(--medf) 72%,#03111c);color:#fff;border-top:1px solid var(--line)}
+/* Hai tông nhạt: nền xanh y tế nhạt, thẻ trắng; nhấn bằng chữ xanh và nút cam */
+.contact{background:var(--medsoft);color:var(--ink);border-top:3px solid var(--med)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
-.contact h2{color:#fff;font-size:clamp(38px,5.5vw,60px)}
+.contact h2{color:var(--ink);font-size:clamp(38px,5.5vw,60px)}
 .contact p{font-size:18px;margin:0}
-.contact p.refn{font-size:14px;color:rgba(255,255,255,.8);margin-top:12px}
+.contact p.refn{font-size:14px;color:var(--mute);margin-top:12px}
 .acts{display:grid;gap:12px}
-.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06);font-size:16px;text-align:center}
-.acts .btn>span:last-child{font-weight:500;opacity:.8;overflow-wrap:anywhere;white-space:normal}
-.acts .btn.pri{border-color:var(--ac)}
-.acts .btn:hover{border-color:#fff;background:rgba(255,255,255,.14)}
-.acts .btn.pri{background:var(--acf)}
-.acts .btn.pri:hover{border-color:#fff;background:var(--acf)}
+.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:var(--ink);border:1px solid var(--line);background:var(--card);font-size:16px;text-align:center}
+.acts .btn>span:last-child{font-weight:600;color:var(--med);overflow-wrap:anywhere;white-space:normal}
+.acts .btn:hover{border-color:var(--med)}
+.acts .btn.pri{background:var(--acf);border:2px solid var(--ac);color:#fff}
+.acts .btn.pri:hover{border-color:var(--ac);filter:brightness(1.06)}
 .duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
 .duo2 .btn{justify-content:center;min-height:58px}
-.acts .btn.wh{background:#fff;border-color:#fff;color:#0b3a5c}
+.acts .btn.wh{background:var(--card);border:2px solid var(--ac);color:var(--act)}
+.acts .btn.wh:hover{background:var(--acf);color:#fff}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="lien-he">
@@ -1124,20 +1124,20 @@ svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
 </main>
 <!-- ============ CHÂN TRANG (dùng chung trang chủ, Phương pháp, Công cụ) ============ -->
 <style>
-.ft{border-top:1px solid var(--line);background:var(--soft);padding:40px max(5vw,16px,calc((100% - 1200px) / 2)) 104px;font-size:14px;color:var(--mute)}
+.sft{border-top:1px solid var(--line);background:var(--soft);padding:40px max(5vw,16px,calc((100% - 1200px) / 2)) 104px;font-size:14px;color:var(--mute)}
 .ft-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px 32px}
 .ft-me b{display:block;font:800 24px/1.1 "Barlow Condensed","BC fb",sans-serif;color:var(--ink)}
 .ft-me p{margin:6px 0 0;line-height:1.5}
-.ft h2{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.ft li a{display:inline-block;padding:5px 0;color:var(--ink);text-decoration:none;line-height:1.35}
-.ft li a:hover{color:var(--act);text-decoration:underline}
+.sft h2{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sft ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sft li a{display:inline-block;padding:5px 0;color:var(--ink);text-decoration:none;line-height:1.35}
+.sft li a:hover{color:var(--act);text-decoration:underline}
 .ft-b{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
 .ft-b a{color:inherit}
 @media(max-width:860px){.ft-g{grid-template-columns:1fr 1fr}.ft-me{grid-column:1/-1}}
-@media(max-width:400px){.ft{font-size:13.5px}.ft-g{gap:24px 16px}}
+@media(max-width:400px){.sft{font-size:13.5px}.ft-g{gap:24px 16px}}
 </style>
-<footer class="ft">
+<footer class="sft">
 <div class="ft-g">
 <div class="ft-me"><b>Trần Xuân Hiếu</b><p>Marketing y tế và thẩm mỹ · TP. Hồ Chí Minh</p><p>Tôi làm marketing, không phải bác sĩ. Các hồ sơ bác sĩ, cơ sở thẩm mỹ cùng tên là người khác.</p></div>
 <div><h2>Công cụ miễn phí</h2><ul>

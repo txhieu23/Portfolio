@@ -405,36 +405,36 @@ svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
 #hoi-dap details.x .body b{color:var(--ink)}
 #hoi-dap details.x:last-of-type{border-bottom:1px solid var(--line)}
 
-/* Nền xanh y tế đậm thay cho nền đen */
-.contact{background:color-mix(in srgb,var(--medf) 72%,#03111c);color:#fff;border-top:1px solid var(--line)}
+/* Hai tông nhạt: nền xanh y tế nhạt, thẻ trắng; nhấn bằng chữ xanh và nút cam */
+.contact{background:var(--medsoft);color:var(--ink);border-top:3px solid var(--med)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
-.contact h2{color:#fff;font-size:clamp(38px,5.5vw,60px)}
+.contact h2{color:var(--ink);font-size:clamp(38px,5.5vw,60px)}
 .contact p{font-size:18px;margin:0}
-.contact p.refn{font-size:14px;color:rgba(255,255,255,.8);margin-top:12px}
+.contact p.refn{font-size:14px;color:var(--mute);margin-top:12px}
 .acts{display:grid;gap:12px}
-.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06);font-size:16px;text-align:center}
-.acts .btn>span:last-child{font-weight:500;opacity:.8;overflow-wrap:anywhere;white-space:normal}
-.acts .btn.pri{border-color:var(--ac)}
-.acts .btn:hover{border-color:#fff;background:rgba(255,255,255,.14)}
-.acts .btn.pri{background:var(--acf)}
-.acts .btn.pri:hover{border-color:#fff;background:var(--acf)}
+.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:var(--ink);border:1px solid var(--line);background:var(--card);font-size:16px;text-align:center}
+.acts .btn>span:last-child{font-weight:600;color:var(--med);overflow-wrap:anywhere;white-space:normal}
+.acts .btn:hover{border-color:var(--med)}
+.acts .btn.pri{background:var(--acf);border:2px solid var(--ac);color:#fff}
+.acts .btn.pri:hover{border-color:var(--ac);filter:brightness(1.06)}
 .duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
 .duo2 .btn{justify-content:center;min-height:58px}
-.acts .btn.wh{background:#fff;border-color:#fff;color:#0b3a5c}
+.acts .btn.wh{background:var(--card);border:2px solid var(--ac);color:var(--act)}
+.acts .btn.wh:hover{background:var(--acf);color:#fff}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 
-.ft{border-top:1px solid var(--line);background:var(--soft);padding:40px max(5vw,16px,calc((100% - 1200px) / 2)) 104px;font-size:14px;color:var(--mute)}
+.sft{border-top:1px solid var(--line);background:var(--soft);padding:40px max(5vw,16px,calc((100% - 1200px) / 2)) 104px;font-size:14px;color:var(--mute)}
 .ft-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px 32px}
 .ft-me b{display:block;font:800 24px/1.1 "Barlow Condensed","BC fb",sans-serif;color:var(--ink)}
 .ft-me p{margin:6px 0 0;line-height:1.5}
-.ft h2{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.ft li a{display:inline-block;padding:5px 0;color:var(--ink);text-decoration:none;line-height:1.35}
-.ft li a:hover{color:var(--act);text-decoration:underline}
+.sft h2{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sft ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sft li a{display:inline-block;padding:5px 0;color:var(--ink);text-decoration:none;line-height:1.35}
+.sft li a:hover{color:var(--act);text-decoration:underline}
 .ft-b{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
 .ft-b a{color:inherit}
 @media(max-width:860px){.ft-g{grid-template-columns:1fr 1fr}.ft-me{grid-column:1/-1}}
-@media(max-width:400px){.ft{font-size:13.5px}.ft-g{gap:24px 16px}}
+@media(max-width:400px){.sft{font-size:13.5px}.ft-g{gap:24px 16px}}
 
 .dock{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateY(140%);opacity:0;transition:transform .25s ease,opacity .25s ease;pointer-events:none}
 .dock.show{transform:none;opacity:1;pointer-events:auto}
@@ -968,20 +968,22 @@ strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-
 .lq[hidden]{display:none}
 @media(max-width:760px){.lt col.c-n{width:64px}.lt col.c-r{width:56px}.lt col.c-c{width:60px}.lt .sn{font-size:12px}}
 /* Công cụ câu hỏi trước thủ thuật */
-.adis{background:var(--soft);border-left:4px solid var(--med);padding:12px 16px;font-size:14px;line-height:1.55;max-width:820px;margin:0 0 18px}
-.ask{background:var(--soft);padding:20px}
+.adis{background:var(--medsoft);border-left:4px solid var(--med);padding:12px 16px;font-size:14px;line-height:1.55;max-width:820px;margin:0 0 18px}
+/* Câu hỏi trước thủ thuật: nội dung cho người bệnh, phối xanh y tế */
+.ask{background:var(--medsoft);border-top:3px solid var(--med);padding:20px}
 .atype{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .atype label,.afam{position:relative;cursor:pointer;margin:0}
 .atype input{position:absolute;opacity:0;width:1px;height:1px}
 .atype span{display:block;padding:8px 12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
-.atype input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.atype input:checked+span{background:var(--medf);color:#fff;border-color:var(--medf)}
+.atype span:hover{border-color:var(--med)}
 .atype input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
 .afam{display:inline-flex;gap:8px;align-items:center;font-size:14px}
-.afam input,.alist input{width:18px;height:18px;accent-color:var(--acf);flex:none;margin:2px 0 0}
+.afam input,.alist input{width:18px;height:18px;accent-color:var(--medf);flex:none;margin:2px 0 0}
 .alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.ag{background:var(--card);padding:14px 16px}
+.ag{background:var(--card);border-top:3px solid var(--med);padding:14px 16px}
 .ag[hidden]{display:none}
-.ag h3{margin:0 0 8px;font:800 20px/1.15 "Barlow Condensed","BC fb",sans-serif}
+.ag h3{margin:0 0 8px;font:800 20px/1.15 "Barlow Condensed","BC fb",sans-serif;color:var(--med)}
 .ag ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ag li[hidden]{display:none}
 .ag label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
