@@ -395,7 +395,7 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 .track .b1{background:var(--acf);color:#fff}
 .row .val{font-size:14px;color:var(--mute);margin:2px 0 0}
 .case .ph{min-height:260px}
-/* Ảnh Speclife phủ kín cột phải (quy tắc .ch>.ph của khối Kênh làm ảnh chỉ cao 4:3, để trống phần dưới) */
+/* Ảnh Speclife phủ kín cột phải */
 @media(min-width:761px){.case .ch>.ph{aspect-ratio:auto;position:relative;top:auto;align-self:stretch;height:auto}}
 .cf{border-top:1px solid var(--line);padding:4px clamp(20px,3vw,34px) 8px}
 .diff{margin:14px 0 10px;max-width:none;font-size:16px}
@@ -967,7 +967,7 @@ html.js .tp>h3.pt-title{display:none}
 .dn{list-style:none;margin:14px 0 0;padding:0;font-size:13px;line-height:1.55;color:var(--mute)}
 .dn li{position:relative;padding-left:14px;margin:0 0 4px}
 .dn li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:1px;background:currentColor}
-@media(min-width:761px){.ch{align-items:start}.ch>.ph{aspect-ratio:4/3;min-height:0;width:100%;position:sticky;top:76px}}
+@media(min-width:761px){#kenh .ch{align-items:start}#kenh .ch>.ph{aspect-ratio:4/3;min-height:0;width:100%;position:sticky;top:76px}}
 .grp{margin:4px 0 6px}.grp+ul{margin-top:0}.body ul+.grp{margin-top:14px}
 .chn p{margin:0;font-size:14px;color:var(--mute)}
 .chn a{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
@@ -1001,7 +1001,7 @@ html.js .tp>h3.pt-title{display:none}
 <polygon class="s" points="165.0,330.0 212.5,330.0 207.7,48.7 155.3,48.7"></polygon>
 <text class="tx" dominant-baseline="middle" transform="rotate(90 185.1 60.7)" x="185.1" y="60.7"><tspan>Content</tspan></text>
 <polygon class="s lo" points="212.5,330.0 260.0,330.0 260.0,185.0 210.0,185.0"></polygon>
-<text class="tl" text-anchor="middle" x="235.6" y="356.0"><tspan>Measurement · shortest stave</tspan></text>
+<text class="brl-t" text-anchor="middle" x="235.6" y="356.0"><tspan>Measurement · shortest stave</tspan></text>
 <polygon class="s" points="260.0,330.0 307.5,330.0 311.9,74.8 260.0,74.8"></polygon>
 <text class="tx" dominant-baseline="middle" transform="rotate(90 284.9 86.8)" x="284.9" y="86.8"><tspan>Channels, budget</tspan></text>
 <polygon class="s" points="307.5,330.0 355.0,330.0 363.0,98.0 311.5,98.0"></polygon>
@@ -1040,7 +1040,7 @@ svg.brl .wl{stroke:var(--med);stroke-width:2;stroke-dasharray:6 5}
 svg.brl .s{fill:var(--card);fill-opacity:.4;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
 svg.brl .s.lo{fill:var(--acf);fill-opacity:1;stroke:var(--acf)}
 svg.brl .tx{font-size:12.5px;font-weight:600;fill:var(--ink)}
-svg.brl .tl{font-size:15px;font-weight:700;fill:var(--act)}
+svg.brl .brl-t{font-size:15px;font-weight:700;fill:var(--act)}
 svg.brl .hp{stroke:var(--ink);stroke-width:7;stroke-linecap:round;opacity:.85}
 svg.brl .gl{stroke:var(--ink);stroke-width:3}
 svg.brl .sp{fill:var(--med);fill-opacity:.55;stroke:var(--med);stroke-width:2}

@@ -34,6 +34,8 @@ python _src/og_methods.py     # chỉ khi đổi tiêu đề trang Phương phá
 | Một trang Phương pháp | `methods/hub, chien-luoc, tang-truong, khach-hang, van-hanh, du-an .src.html` | Chỉ trang đó (VI + EN) |
 | Một công cụ | `methods/tinh-pheu, tran-chi-phi, hoa-von, tang-roi-khach, cau-hoi-thu-thuat .src.html` | Chỉ trang đó (VI + EN) |
 | Kiểu riêng của trang Phương pháp, Công cụ | `methods/methods.css` | Các trang đó (gộp vào `site.css`) |
+
+**Lưu ý tên lớp:** CSS của mọi khối trang chủ và chân trang được gộp vào `site.css` cho cả trang Phương pháp và Công cụ. Lớp mới phải có tên riêng hoặc gắn phạm vi (`#id .lop`); một quy tắc trần như `.ft{...}` sẽ đè lên phần tử cùng tên ở module khác (lỗi thanh biểu đồ Tính phễu 19-20/12). Bộ kiểm tra `layout.py` soát việc này.
 | Phép tính của công cụ, lưu số trên link | `methods/methods.js` | Các trang Phương pháp, Công cụ |
 | Khung chung trang Phương pháp, Công cụ | `methods/shell.html` | Các trang đó |
 | Sơ đồ quyết định "Trần chi phí" | `flows/tran_chi_phi.py` → chạy ra `.html`, chèn bằng `<!--@FLOW:tran_chi_phi-->` | Trang Tăng trưởng |
