@@ -140,7 +140,7 @@ def person(lang):
                      {'@type': 'CollegeOrUniversity',
                       'name': 'Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG TP.HCM' if vi else
                               'University of Social Sciences and Humanities, VNU-HCM'}],
-        'sameAs': ['https://www.tiktok.com/@tranxuanhieu.1993'],
+        'sameAs': ['https://www.linkedin.com/in/txhieu', 'https://www.tiktok.com/@tranxuanhieu.1993'],
     }
 
 

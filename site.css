@@ -115,7 +115,8 @@ nav .links .mm-p a{white-space:normal}
 .tk{position:absolute;left:0;width:64%;z-index:3;margin:0;pointer-events:none}
 .tk b{display:block;padding:6px 0 0 10px;font:800 clamp(20px,2.1vw,28px)/1 "Barlow Condensed","BC fb",sans-serif;color:#fff}
 .tk small{display:block;padding:2px 0 0 10px;font-size:12px;font-weight:600;color:#fff}
-.tk1{top:83%;border-top:2px solid #fff}
+/* Vạch 1,8 nằm trên khối cam nhưng dưới ảnh người (z-index bằng khối cam, đứng sau trong DOM) */
+.tk1{top:83%;border-top:2px solid #fff;z-index:1}
 .tk1 b,.tk1 small{max-width:22%}
 .tk2{top:8%;border-top:2px dashed var(--mute)}
 .tk2 b,.tk2 small{opacity:clamp(0,calc((var(--p) - .82)*6),1)}
