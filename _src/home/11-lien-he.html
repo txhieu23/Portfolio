@@ -1,18 +1,21 @@
 <!-- ============ LIÊN HỆ ============ -->
 <style>
-.contact{background:var(--dark);color:#f3ece8;border-top:1px solid var(--line)}
+/* Nền xanh y tế đậm thay cho nền đen */
+.contact{background:color-mix(in srgb,var(--medf) 72%,#03111c);color:#fff;border-top:1px solid var(--line)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
 .contact h2{color:#fff;font-size:clamp(38px,5.5vw,60px)}
 .contact p{font-size:18px;margin:0}
-.contact p.refn{font-size:14px;color:#b6aca6;margin-top:12px}
+.contact p.refn{font-size:14px;color:rgba(255,255,255,.8);margin-top:12px}
 .acts{display:grid;gap:12px}
-.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:#fff;border-color:#4a3e39;font-size:16px;text-align:center}
+.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06);font-size:16px;text-align:center}
 .acts .btn>span:last-child{font-weight:500;opacity:.8;overflow-wrap:anywhere;white-space:normal}
 .acts .btn.pri{border-color:var(--ac)}
-.acts .btn:hover{border-color:var(--ac)}
+.acts .btn:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+.acts .btn.pri{background:var(--acf)}
+.acts .btn.pri:hover{border-color:#fff;background:var(--acf)}
 .duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
 .duo2 .btn{justify-content:center;min-height:58px}
-.acts .btn.wh{background:#fff;border-color:#fff;color:#16110f}
+.acts .btn.wh{background:#fff;border-color:#fff;color:#0b3a5c}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="lien-he">

@@ -284,7 +284,8 @@ nav .links .mm-p a{white-space:normal}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
 .duo .btn{width:100%;padding:0 12px}
-.btn.alt{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.alt{background:var(--card);border-color:var(--ac);color:var(--act)}
+.btn.alt:hover{background:var(--acf);color:#fff}
 .sub{margin:12px 0 0;font-size:15px}
 .sub a{color:var(--mute);text-underline-offset:3px}
 /* Màn đầu tách lớp: khối cam là biểu đồ doanh thu tháng, dâng từ 1,8 lên 9,1 khi cuộn. --p chạy 0 → 1 */
@@ -394,6 +395,8 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 .track .b1{background:var(--acf);color:#fff}
 .row .val{font-size:14px;color:var(--mute);margin:2px 0 0}
 .case .ph{min-height:260px}
+/* Ảnh Speclife phủ kín cột phải (quy tắc .ch>.ph của khối Kênh làm ảnh chỉ cao 4:3, để trống phần dưới) */
+@media(min-width:761px){.case .ch>.ph{aspect-ratio:auto;position:relative;top:auto;align-self:stretch;height:auto}}
 .cf{border-top:1px solid var(--line);padding:4px clamp(20px,3vw,34px) 8px}
 .diff{margin:14px 0 10px;max-width:none;font-size:16px}
 .cf details.x .body ul.dn-in{columns:auto;margin:12px 0 0;padding:0;font-size:13.5px}
@@ -421,7 +424,7 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 .sw-r>span::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);height:18px;border-left:2px solid var(--mute)}
 .af .sw-r>span{border-color:var(--ac)}
 .af .sw-r>span::after{border-color:var(--ac)}
-.sw-h{margin:0;padding:9px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--ink);color:var(--bg)}
+.sw-h{margin:0;padding:9px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--medf);color:#fff}
 @media(max-width:760px){.ch{grid-template-columns:1fr}.case .ph{min-height:0;aspect-ratio:16/9}.case+.case .ph{display:none}}
 </style>
 <section class="band" id="case">
@@ -665,26 +668,35 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 .tp{padding-top:24px}
 .tp>h3.pt-title{font-size:26px;margin-bottom:10px}
 html.js .tp>h3.pt-title{display:none}
-.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.mg p{margin:0 0 12px}
+/* Tab Ngân sách: 3 hàng toàn chiều rộng (2 thẻ bằng nhau, chu trình 5 bước nằm ngang, công cụ) để hai bên luôn cân */
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.bx{background:var(--card);border:1px solid var(--line);padding:16px 20px}
+.bx h4{margin:0 0 6px;font:800 23px/1.1 "Barlow Condensed","BC fb",sans-serif}
+.bx p{margin:0}
+.ngs-tools{margin-top:26px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{border:1.5px solid var(--ink);background:var(--card);padding:5px 12px;font-size:14px;font-weight:500}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0;padding:16px;list-style:none;background:var(--dark);color:#fff}
-.flow li{font-weight:700;font-size:15px}
-.flow li small{display:block;font-weight:400;font-size:12px;opacity:.75}
-.flow li{position:relative}.flow li:not(:last-child){padding-right:30px}
-.flow li:not(:last-child)::after{content:"→";position:absolute;right:4px;top:50%;transform:translateY(-50%);opacity:.6;font-weight:400}
+.chips li{border:1.5px solid var(--line);background:var(--card);padding:5px 12px;font-size:14px;font-weight:500}
+/* Chu trình ngân sách: các bước đánh số theo hàng dọc, nền sáng thay cho khối đen */
+.flw{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ac);padding:16px 20px 18px}
+.fl-h{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:f}
+.flow li{position:relative;padding:40px 0 0;font-weight:700;font-size:15.5px;line-height:1.35;counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;background:var(--acf);color:#fff;font:800 17px/1 "Barlow Condensed","BC fb",sans-serif}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:36px;right:-4px;top:13px;border-top:2px solid var(--line)}
+.flow li small{display:block;margin-top:2px;font-weight:400;font-size:13.5px;color:var(--mute)}
+.fl-n{max-width:none;margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.ph3>div>h4{margin:0 0 4px;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:24px;padding:6px 12px;color:var(--bg);background:var(--c)}
+.ph3>div>h4{margin:0 0 4px;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:24px;padding:6px 12px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));border-top:3px solid var(--c)}
 .ph3 details.x>summary{font-size:15px}
 .ph3 details.x>summary small{display:block;font-weight:700;font-size:12px;color:var(--c)}
 .ph3 details.x .body{font-size:14px;color:var(--mute)}
 .ph3 details.x .body b{color:var(--ink)}
 .cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.cp>div{border-left:4px solid var(--ac);padding:2px 0 2px 16px}
-.cp h4{margin:0 0 6px;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:24px}
+/* Tuân thủ: cả 3 mục đều về người bệnh và dữ liệu sức khỏe, dùng xanh y tế */
+.cp>div{border-left:4px solid var(--med);background:var(--medsoft);padding:14px 16px}
+.cp h4{margin:0 0 6px;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:24px;color:var(--med)}
 .cp p{margin:0;color:var(--mute);font-size:15px}
-@media(max-width:860px){.tabs{gap:6px}.tabs button{padding:8px 6px;font-size:14px}.mg,.ph3,.cp{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.flow li:not(:last-child)::after{display:none}.flow li:not(:last-child){padding-right:0}}
+@media(max-width:860px){.tabs{gap:6px}.tabs button{padding:8px 6px;font-size:14px}.mg,.ph3,.cp{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:0}.flow li{padding:0 0 14px 42px}.flow li:last-child{padding-bottom:0}.flow li:not(:last-child)::after{left:13px;right:auto;top:30px;bottom:2px;border-top:0;border-left:2px solid var(--line)}}
 .mcalc{margin:22px 0 26px;background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px 32px}
 .mc-h{grid-column:1/-1}
 .mc-t{font:800 clamp(24px,2.6vw,30px)/1.05 "Barlow Condensed","BC fb",sans-serif;text-transform:uppercase;margin:0 0 4px}
@@ -699,7 +711,7 @@ html.js .tp>h3.pt-title{display:none}
 .mc-out .hl b{color:var(--act)}
 .mc-out span{font-size:13px;color:var(--mute)}
 .mc-n{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
-.mc-full{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;text-align:center}
+.mc-full{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;background:var(--card);border:2px solid var(--ac);color:var(--act);font-weight:700;text-decoration:none;text-align:center}
 .mc-full:hover{background:var(--acf);color:#fff}
 .mc-full i{font-style:normal}
 @media(max-width:760px){.mcalc{grid-template-columns:1fr}.mc-i{grid-template-columns:minmax(0,1fr) 86px 58px}}
@@ -733,11 +745,13 @@ html.js .tp>h3.pt-title{display:none}
 <div aria-labelledby="tb1" class="tp" id="tp1" role="tabpanel">
 <h3 class="pt-title">Ngân sách và hiệu quả</h3>
 <div class="mg">
-<div>
-<p>Tôi giữ chỉ tiêu doanh thu, ký duyệt ngân sách và báo cáo lãi lỗ marketing (<abbr title="Profit and Loss: báo cáo lãi lỗ">P&amp;L</abbr>) cho Ban Giám đốc. Ngân sách được phân bổ theo CPL, CAC và số lịch hẹn thực tế, không theo cảm tính.</p>
-<p>Tôi tự thiết lập, vận hành và quản lý tài khoản quảng cáo, nên kiểm soát được đội ngũ và agency đến từng con số.</p>
-<ul class="chips"><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>Zalo Ads</li><li>GA4</li><li>Meta Pixel</li><li>Meta CAPI</li><li>CRM</li><li>HIS</li><li>SEO và GEO</li></ul>
+<div class="bx"><h4>Ngân sách theo số liệu</h4>
+<p>Tôi giữ chỉ tiêu doanh thu, ký duyệt ngân sách và báo cáo lãi lỗ marketing (<abbr title="Profit and Loss: báo cáo lãi lỗ">P&amp;L</abbr>) cho Ban Giám đốc. Ngân sách được phân bổ theo CPL, CAC và số lịch hẹn thực tế, không theo cảm tính.</p></div>
+<div class="bx"><h4>Tự vận hành tài khoản quảng cáo</h4>
+<p>Tôi tự thiết lập, vận hành và quản lý tài khoản quảng cáo, nên kiểm soát được đội ngũ và agency đến từng con số.</p></div>
 </div>
+<div class="flw">
+<p class="fl-h">Chu trình quản lý ngân sách</p>
 <ol aria-label="Chu trình quản lý ngân sách" class="flow">
 <li>Đo lường nền<small>tracking, CRM</small></li>
 <li>Phân bổ<small>theo CPL, CAC</small></li>
@@ -745,17 +759,21 @@ html.js .tp>h3.pt-title{display:none}
 <li>Tối ưu hằng ngày<small>giá thầu, tệp</small></li>
 <li>Báo cáo<small>lịch hẹn, doanh thu</small></li>
 </ol>
+<p class="fl-n">Báo cáo xong thì quay lại bước 2, phân bổ lại ngân sách cho kỳ sau.</p>
+</div>
+<div class="ngs-tools"><p class="fl-h">Công cụ và nền tảng</p>
+<ul class="chips"><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>Zalo Ads</li><li>GA4</li><li>Meta Pixel</li><li>Meta CAPI</li><li>CRM</li><li>HIS</li><li>SEO và GEO</li></ul>
 </div>
 </div>
 <div aria-labelledby="tb2" class="tp" id="tp2" role="tabpanel">
 <h3 class="pt-title">Quy trình 10 bước</h3>
 <p class="lead" style="margin-bottom:16px">Mỗi đơn vị đi qua đủ 10 bước, với mức độ sâu khác nhau tùy hiện trạng và quy mô. Bấm vào từng bước để xem nội dung và đầu ra.</p>
 <div class="ph3">
-<div style="--c:var(--ink)"><h4>Chẩn đoán</h4>
+<div style="--c:var(--med)"><h4>Chẩn đoán</h4>
 <details class="x"><summary><span><small>Bước 1</small>Đánh giá hiện trạng</span></summary><div class="body"><p>Doanh thu, kênh, phễu, chi phí, đội ngũ.</p><p><b>Đầu ra:</b> số liệu nền, danh sách điểm nghẽn</p></div></details>
 <details class="x"><summary><span><small>Bước 2</small>Nghiên cứu thị trường và khách hàng</span></summary><div class="body"><p>Đối thủ, insight, chân dung khách hàng và người bệnh.</p><p><b>Đầu ra:</b> chân dung khách hàng, bản đồ cạnh tranh</p></div></details>
 </div>
-<div style="--c:var(--blue)"><h4>Thiết kế</h4>
+<div style="--c:var(--ink)"><h4>Thiết kế</h4>
 <details class="x"><summary><span><small>Bước 3</small>Định vị và tái cấu trúc dịch vụ</span></summary><div class="body"><p>Điểm khác biệt, giá, gói dịch vụ, tuân thủ luật quảng cáo y tế.</p><p><b>Đầu ra:</b> danh mục dịch vụ mới</p></div></details>
 <details class="x"><summary><span><small>Bước 4</small>Hành trình khách hàng và phễu</span></summary><div class="body"><p>Điểm chạm, điểm rơi, vai trò khách hàng hay người bệnh ở từng chặng.</p><p><b>Đầu ra:</b> bản đồ hành trình, phễu chuyển đổi</p></div></details>
 <details class="x"><summary><span><small>Bước 5</small>Thương hiệu và nội dung</span></summary><div class="body"><p>Thương hiệu đơn vị, thương hiệu bác sĩ, nội dung giáo dục, GEO và SEO.</p><p><b>Đầu ra:</b> bộ thông điệp, lịch nội dung</p></div></details>
@@ -1071,19 +1089,22 @@ svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
 </section>
 <!-- ============ LIÊN HỆ ============ -->
 <style>
-.contact{background:var(--dark);color:#f3ece8;border-top:1px solid var(--line)}
+/* Nền xanh y tế đậm thay cho nền đen */
+.contact{background:color-mix(in srgb,var(--medf) 72%,#03111c);color:#fff;border-top:1px solid var(--line)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
 .contact h2{color:#fff;font-size:clamp(38px,5.5vw,60px)}
 .contact p{font-size:18px;margin:0}
-.contact p.refn{font-size:14px;color:#b6aca6;margin-top:12px}
+.contact p.refn{font-size:14px;color:rgba(255,255,255,.8);margin-top:12px}
 .acts{display:grid;gap:12px}
-.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:#fff;border-color:#4a3e39;font-size:16px;text-align:center}
+.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06);font-size:16px;text-align:center}
 .acts .btn>span:last-child{font-weight:500;opacity:.8;overflow-wrap:anywhere;white-space:normal}
 .acts .btn.pri{border-color:var(--ac)}
-.acts .btn:hover{border-color:var(--ac)}
+.acts .btn:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+.acts .btn.pri{background:var(--acf)}
+.acts .btn.pri:hover{border-color:#fff;background:var(--acf)}
 .duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
 .duo2 .btn{justify-content:center;min-height:58px}
-.acts .btn.wh{background:#fff;border-color:#fff;color:#16110f}
+.acts .btn.wh{background:#fff;border-color:#fff;color:#0b3a5c}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="lien-he">
@@ -1145,11 +1166,12 @@ svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
 <div class="ft-b"><span>© 2026 Trần Xuân Hiếu</span><span>Cập nhật 12/2026</span></div>
 </footer>
 <style>
-.dock{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:var(--dark);color:#fff;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(140%);opacity:0;transition:transform .25s ease,opacity .25s ease;pointer-events:none}
+.dock{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateY(140%);opacity:0;transition:transform .25s ease,opacity .25s ease;pointer-events:none}
 .dock.show{transform:none;opacity:1;pointer-events:auto}
 .dock>b{font-size:14px;margin-right:4px;white-space:nowrap}
-.dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;font-size:14px;text-decoration:none;border:2px solid #4a3e39;color:#fff}
-.dock a.pri{background:var(--acf);border-color:var(--ac)}
+.dock a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;font-size:14px;text-decoration:none;border:2px solid var(--line);color:var(--ink)}
+.dock a:not(.pri):hover{border-color:var(--med);color:var(--med)}
+.dock a.pri{background:var(--acf);border-color:var(--ac);color:#fff}
 @media(max-width:520px){.dock{left:12px;right:12px;bottom:12px}.dock>b{margin-right:auto}.dock a{padding:0 12px}}
 </style>
 <div aria-hidden="true" class="dock" id="dock">

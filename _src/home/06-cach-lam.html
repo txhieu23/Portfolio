@@ -8,26 +8,35 @@
 .tp{padding-top:24px}
 .tp>h3.pt-title{font-size:26px;margin-bottom:10px}
 html.js .tp>h3.pt-title{display:none}
-.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.mg p{margin:0 0 12px}
+/* Tab Ngân sách: 3 hàng toàn chiều rộng (2 thẻ bằng nhau, chu trình 5 bước nằm ngang, công cụ) để hai bên luôn cân */
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.bx{background:var(--card);border:1px solid var(--line);padding:16px 20px}
+.bx h4{margin:0 0 6px;font:800 23px/1.1 "Barlow Condensed",sans-serif}
+.bx p{margin:0}
+.ngs-tools{margin-top:26px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{border:1.5px solid var(--ink);background:var(--card);padding:5px 12px;font-size:14px;font-weight:500}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0;padding:16px;list-style:none;background:var(--dark);color:#fff}
-.flow li{font-weight:700;font-size:15px}
-.flow li small{display:block;font-weight:400;font-size:12px;opacity:.75}
-.flow li{position:relative}.flow li:not(:last-child){padding-right:30px}
-.flow li:not(:last-child)::after{content:"→";position:absolute;right:4px;top:50%;transform:translateY(-50%);opacity:.6;font-weight:400}
+.chips li{border:1.5px solid var(--line);background:var(--card);padding:5px 12px;font-size:14px;font-weight:500}
+/* Chu trình ngân sách: các bước đánh số theo hàng dọc, nền sáng thay cho khối đen */
+.flw{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ac);padding:16px 20px 18px}
+.fl-h{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:f}
+.flow li{position:relative;padding:40px 0 0;font-weight:700;font-size:15.5px;line-height:1.35;counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;background:var(--acf);color:#fff;font:800 17px/1 "Barlow Condensed",sans-serif}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:36px;right:-4px;top:13px;border-top:2px solid var(--line)}
+.flow li small{display:block;margin-top:2px;font-weight:400;font-size:13.5px;color:var(--mute)}
+.fl-n{max-width:none;margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.ph3>div>h4{margin:0 0 4px;font-family:"Barlow Condensed",sans-serif;font-size:24px;padding:6px 12px;color:var(--bg);background:var(--c)}
+.ph3>div>h4{margin:0 0 4px;font-family:"Barlow Condensed",sans-serif;font-size:24px;padding:6px 12px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));border-top:3px solid var(--c)}
 .ph3 details.x>summary{font-size:15px}
 .ph3 details.x>summary small{display:block;font-weight:700;font-size:12px;color:var(--c)}
 .ph3 details.x .body{font-size:14px;color:var(--mute)}
 .ph3 details.x .body b{color:var(--ink)}
 .cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.cp>div{border-left:4px solid var(--ac);padding:2px 0 2px 16px}
-.cp h4{margin:0 0 6px;font-family:"Barlow Condensed",sans-serif;font-size:24px}
+/* Tuân thủ: cả 3 mục đều về người bệnh và dữ liệu sức khỏe, dùng xanh y tế */
+.cp>div{border-left:4px solid var(--med);background:var(--medsoft);padding:14px 16px}
+.cp h4{margin:0 0 6px;font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--med)}
 .cp p{margin:0;color:var(--mute);font-size:15px}
-@media(max-width:860px){.tabs{gap:6px}.tabs button{padding:8px 6px;font-size:14px}.mg,.ph3,.cp{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.flow li:not(:last-child)::after{display:none}.flow li:not(:last-child){padding-right:0}}
+@media(max-width:860px){.tabs{gap:6px}.tabs button{padding:8px 6px;font-size:14px}.mg,.ph3,.cp{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:0}.flow li{padding:0 0 14px 42px}.flow li:last-child{padding-bottom:0}.flow li:not(:last-child)::after{left:13px;right:auto;top:30px;bottom:2px;border-top:0;border-left:2px solid var(--line)}}
 .mcalc{margin:22px 0 26px;background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px 32px}
 .mc-h{grid-column:1/-1}
 .mc-t{font:800 clamp(24px,2.6vw,30px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 4px}
@@ -42,7 +51,7 @@ html.js .tp>h3.pt-title{display:none}
 .mc-out .hl b{color:var(--act)}
 .mc-out span{font-size:13px;color:var(--mute)}
 .mc-n{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
-.mc-full{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;text-align:center}
+.mc-full{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;background:var(--card);border:2px solid var(--ac);color:var(--act);font-weight:700;text-decoration:none;text-align:center}
 .mc-full:hover{background:var(--acf);color:#fff}
 .mc-full i{font-style:normal}
 @media(max-width:760px){.mcalc{grid-template-columns:1fr}.mc-i{grid-template-columns:minmax(0,1fr) 86px 58px}}
@@ -77,11 +86,13 @@ html.js .tp>h3.pt-title{display:none}
     <div class="tp" role="tabpanel" id="tp1" aria-labelledby="tb1">
       <h3 class="pt-title"><span class="vi">Ngân sách và hiệu quả</span><span class="en">Budget and ROI</span></h3>
       <div class="mg">
-        <div>
-          <p><span class="vi">Tôi giữ chỉ tiêu doanh thu, ký duyệt ngân sách và báo cáo lãi lỗ marketing (<abbr title="Profit and Loss: báo cáo lãi lỗ">P&amp;L</abbr>) cho Ban Giám đốc. Ngân sách được phân bổ theo CPL, CAC và số lịch hẹn thực tế, không theo cảm tính.</span><span class="en">I own revenue targets, approve budgets and report marketing P&amp;L to the board. Spend is allocated by CPL, CAC and actual appointments, not by gut feeling.</span></p>
-          <p><span class="vi">Tôi tự thiết lập, vận hành và quản lý tài khoản quảng cáo, nên kiểm soát được đội ngũ và agency đến từng con số.</span><span class="en">I set up, run and manage ad accounts myself, so I can hold teams and agencies accountable down to the numbers.</span></p>
-          <ul class="chips"><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>Zalo Ads</li><li>GA4</li><li>Meta Pixel</li><li>Meta CAPI</li><li>CRM</li><li>HIS</li><li><span class="vi">SEO và GEO</span><span class="en">SEO &amp; GEO</span></li></ul>
-        </div>
+        <div class="bx"><h4><span class="vi">Ngân sách theo số liệu</span><span class="en">Budget by the numbers</span></h4>
+          <p><span class="vi">Tôi giữ chỉ tiêu doanh thu, ký duyệt ngân sách và báo cáo lãi lỗ marketing (<abbr title="Profit and Loss: báo cáo lãi lỗ">P&amp;L</abbr>) cho Ban Giám đốc. Ngân sách được phân bổ theo CPL, CAC và số lịch hẹn thực tế, không theo cảm tính.</span><span class="en">I own revenue targets, approve budgets and report marketing P&amp;L to the board. Spend is allocated by CPL, CAC and actual appointments, not by gut feeling.</span></p></div>
+        <div class="bx"><h4><span class="vi">Tự vận hành tài khoản quảng cáo</span><span class="en">Hands-on ad accounts</span></h4>
+          <p><span class="vi">Tôi tự thiết lập, vận hành và quản lý tài khoản quảng cáo, nên kiểm soát được đội ngũ và agency đến từng con số.</span><span class="en">I set up, run and manage ad accounts myself, so I can hold teams and agencies accountable down to the numbers.</span></p></div>
+      </div>
+      <div class="flw">
+        <p class="fl-h"><span class="vi">Chu trình quản lý ngân sách</span><span class="en">Budget management cycle</span></p>
         <ol class="flow" aria-label="Chu trình quản lý ngân sách">
           <li><span class="vi">Đo lường nền</span><span class="en">Baseline</span><small><span class="vi">tracking, CRM</span><span class="en">tracking, CRM</span></small></li>
           <li><span class="vi">Phân bổ</span><span class="en">Allocate</span><small><span class="vi">theo CPL, CAC</span><span class="en">by CPL, CAC</span></small></li>
@@ -89,6 +100,10 @@ html.js .tp>h3.pt-title{display:none}
           <li><span class="vi">Tối ưu hằng ngày</span><span class="en">Optimize daily</span><small><span class="vi">giá thầu, tệp</span><span class="en">bids, audiences</span></small></li>
           <li><span class="vi">Báo cáo</span><span class="en">Report</span><small><span class="vi">lịch hẹn, doanh thu</span><span class="en">bookings, revenue</span></small></li>
         </ol>
+        <p class="fl-n"><span class="vi">Báo cáo xong thì quay lại bước 2, phân bổ lại ngân sách cho kỳ sau.</span><span class="en">After each report, go back to step 2 and reallocate for the next period.</span></p>
+      </div>
+      <div class="ngs-tools"><p class="fl-h"><span class="vi">Công cụ và nền tảng</span><span class="en">Tools and platforms</span></p>
+        <ul class="chips"><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>Zalo Ads</li><li>GA4</li><li>Meta Pixel</li><li>Meta CAPI</li><li>CRM</li><li>HIS</li><li><span class="vi">SEO và GEO</span><span class="en">SEO &amp; GEO</span></li></ul>
       </div>
     </div>
 
@@ -96,11 +111,11 @@ html.js .tp>h3.pt-title{display:none}
       <h3 class="pt-title"><span class="vi">Quy trình 10 bước</span><span class="en">10-step process</span></h3>
       <p class="lead" style="margin-bottom:16px"><span class="vi">Mỗi đơn vị đi qua đủ 10 bước, với mức độ sâu khác nhau tùy hiện trạng và quy mô. Bấm vào từng bước để xem nội dung và đầu ra.</span><span class="en">Every organization goes through all 10 steps, at a depth that fits its state and scale. Tap a step for its content and output.</span></p>
       <div class="ph3">
-        <div style="--c:var(--ink)"><h4><span class="vi">Chẩn đoán</span><span class="en">Diagnose</span></h4>
+        <div style="--c:var(--med)"><h4><span class="vi">Chẩn đoán</span><span class="en">Diagnose</span></h4>
           <details class="x"><summary><span><small><span class="vi">Bước 1</span><span class="en">Step 1</span></small><span class="vi">Đánh giá hiện trạng</span><span class="en">Current-state audit</span></span></summary><div class="body"><p><span class="vi">Doanh thu, kênh, phễu, chi phí, đội ngũ.</span><span class="en">Revenue, channels, funnel, costs and team.</span></p><p><b><span class="vi">Đầu ra:</span><span class="en">Output:</span></b> <span class="vi">số liệu nền, danh sách điểm nghẽn</span><span class="en">baseline data, list of bottlenecks</span></p></div></details>
           <details class="x"><summary><span><small><span class="vi">Bước 2</span><span class="en">Step 2</span></small><span class="vi">Nghiên cứu thị trường và khách hàng</span><span class="en">Market and customer research</span></span></summary><div class="body"><p><span class="vi">Đối thủ, insight, chân dung khách hàng và người bệnh.</span><span class="en">Competitors, insights, customer and patient profiles.</span></p><p><b><span class="vi">Đầu ra:</span><span class="en">Output:</span></b> <span class="vi">chân dung khách hàng, bản đồ cạnh tranh</span><span class="en">personas, competitive map</span></p></div></details>
         </div>
-        <div style="--c:var(--blue)"><h4><span class="vi">Thiết kế</span><span class="en">Design</span></h4>
+        <div style="--c:var(--ink)"><h4><span class="vi">Thiết kế</span><span class="en">Design</span></h4>
           <details class="x"><summary><span><small><span class="vi">Bước 3</span><span class="en">Step 3</span></small><span class="vi">Định vị và tái cấu trúc dịch vụ</span><span class="en">Positioning and service restructuring</span></span></summary><div class="body"><p><span class="vi">Điểm khác biệt, giá, gói dịch vụ, tuân thủ luật quảng cáo y tế.</span><span class="en">Differentiators, pricing and packages, compliant with healthcare advertising law.</span></p><p><b><span class="vi">Đầu ra:</span><span class="en">Output:</span></b> <span class="vi">danh mục dịch vụ mới</span><span class="en">new service portfolio</span></p></div></details>
           <details class="x"><summary><span><small><span class="vi">Bước 4</span><span class="en">Step 4</span></small><span class="vi">Hành trình khách hàng và phễu</span><span class="en">Customer journey and funnel</span></span></summary><div class="body"><p><span class="vi">Điểm chạm, điểm rơi, vai trò khách hàng hay người bệnh ở từng chặng.</span><span class="en">Touchpoints, drop-offs, and the customer or patient role at each stage.</span></p><p><b><span class="vi">Đầu ra:</span><span class="en">Output:</span></b> <span class="vi">bản đồ hành trình, phễu chuyển đổi</span><span class="en">journey map, conversion funnel</span></p></div></details>
           <details class="x"><summary><span><small><span class="vi">Bước 5</span><span class="en">Step 5</span></small><span class="vi">Thương hiệu và nội dung</span><span class="en">Brand and content</span></span></summary><div class="body"><p><span class="vi">Thương hiệu đơn vị, thương hiệu bác sĩ, nội dung giáo dục, GEO và SEO.</span><span class="en">Organizational and physician branding, educational content, GEO and SEO.</span></p><p><b><span class="vi">Đầu ra:</span><span class="en">Output:</span></b> <span class="vi">bộ thông điệp, lịch nội dung</span><span class="en">messaging framework, content calendar</span></p></div></details>

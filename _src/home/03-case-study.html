@@ -16,6 +16,8 @@
 .track .b1{background:var(--acf);color:#fff}
 .row .val{font-size:14px;color:var(--mute);margin:2px 0 0}
 .case .ph{min-height:260px}
+/* Ảnh Speclife phủ kín cột phải (quy tắc .ch>.ph của khối Kênh làm ảnh chỉ cao 4:3, để trống phần dưới) */
+@media(min-width:761px){.case .ch>.ph{aspect-ratio:auto;position:relative;top:auto;align-self:stretch;height:auto}}
 .cf{border-top:1px solid var(--line);padding:4px clamp(20px,3vw,34px) 8px}
 .diff{margin:14px 0 10px;max-width:none;font-size:16px}
 .cf details.x .body ul.dn-in{columns:auto;margin:12px 0 0;padding:0;font-size:13.5px}
@@ -43,7 +45,7 @@
 .sw-r>span::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);height:18px;border-left:2px solid var(--mute)}
 .af .sw-r>span{border-color:var(--ac)}
 .af .sw-r>span::after{border-color:var(--ac)}
-.sw-h{margin:0;padding:9px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--ink);color:var(--bg)}
+.sw-h{margin:0;padding:9px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--medf);color:#fff}
 @media(max-width:760px){.ch{grid-template-columns:1fr}.case .ph{min-height:0;aspect-ratio:16/9}.case+.case .ph{display:none}}
 </style>
 <section class="band" id="case">
