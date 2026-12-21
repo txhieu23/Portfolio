@@ -14,13 +14,14 @@ const nav=$('nav');const setNavH=()=>{if(!nav.classList.contains('compact'))docu
 addEventListener('scroll',()=>{nav.classList.toggle('compact',scrollY>120);nav.classList.toggle('scrolled',scrollY>4)},{passive:true});
 const seen=new Set(),tm={};const io=new IntersectionObserver(es=>es.forEach(x=>{const id=x.target.id;if(x.isIntersecting){if(!seen.has(id)&&!tm[id])tm[id]=setTimeout(()=>{seen.add(id);track('framework_view',{framework:id,page:pg})},1500)}else{clearTimeout(tm[id]);tm[id]=0}}),{threshold:.35});
 document.querySelectorAll('article.fw').forEach(a=>io.observe(a));
+/* Nhịp chăm sóc: đặt chấm theo thang log ngày (dùng cho cả trang chính và pop-up) */
+const pos=d=>Math.log(1+Math.max(0,d))/Math.log(366)*100;
+const placeCad=r=>r.querySelectorAll('.cad [data-d]').forEach(el=>{el.style.left=(3+pos(parseFloat(el.dataset.d))*0.92)+'%'});
+placeCad(document);
 /* Pop-up cho mục nhỏ */
 const dlg=$('pop');if(dlg){const box=dlg.querySelector('.pop-c');
-document.addEventListener('click',e=>{const a=e.target.closest('a.pop');if(!a||!dlg.showModal)return;const t=document.getElementById(a.dataset.tpl);if(!t)return;e.preventDefault();box.replaceChildren(t.content.cloneNode(true));dlg.showModal();dlg.scrollTop=0;track('popup_open',{item:a.dataset.tpl,page:pg})});
+document.addEventListener('click',e=>{const a=e.target.closest('a.pop');if(!a||!dlg.showModal)return;const t=document.getElementById(a.dataset.tpl);if(!t)return;e.preventDefault();box.replaceChildren(t.content.cloneNode(true));placeCad(box);dlg.showModal();dlg.scrollTop=0;track('popup_open',{item:a.dataset.tpl,page:pg})});
 dlg.querySelector('.pop-x').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})}
-/* Nhịp chăm sóc: đặt chấm theo thang log ngày */
-const pos=d=>Math.log(1+Math.max(0,d))/Math.log(366)*100;
-document.querySelectorAll('.cad [data-d]').forEach(el=>{el.style.left=(3+pos(parseFloat(el.dataset.d))*0.92)+'%'});
 /* Mô hình tính phễu: ngược từ mục tiêu hoặc xuôi từ ngân sách */
 const c=$('calc');if(c){const en=document.documentElement.lang==='en';const nf=(v,d=0)=>v.toLocaleString(en?'en-US':'vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
 const ST=['msgs','qmsgs','phones','qphones','book','checkin','acases'];
