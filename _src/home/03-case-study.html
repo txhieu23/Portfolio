@@ -1,17 +1,18 @@
 <!-- ============ CASE STUDY ============ -->
 <style>
-.cases{display:grid;gap:24px;margin-top:24px}
+#case .lead{max-width:920px}
+.cases{display:grid;gap:20px;margin-top:20px}
 .case{border:1px solid var(--line);background:var(--card)}
 .ch{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 .ci{padding:clamp(20px,3vw,34px)}
 .meta{color:var(--act);font-weight:700;font-size:15px;margin:0 0 8px}
 .case h3{font-size:clamp(26px,3.2vw,38px);margin-bottom:18px}
-.rows{display:grid;gap:14px}
+.rows{display:grid;gap:12px}
 .row .lab{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;font-size:14.5px;font-weight:500;flex-wrap:wrap;color:var(--mute)}
 .row .lab em{font:800 clamp(28px,3vw,36px)/1 "Barlow Condensed",sans-serif;font-style:normal;color:var(--act);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .row .lab>span{color:var(--ink)}
 .track{display:grid;gap:4px;margin-top:6px}
-.track div{height:26px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap;min-width:max-content}
+.track div{height:24px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap;min-width:max-content}
 .track .b0{background:var(--soft);color:var(--ink)}
 .track .b1{background:var(--acf);color:#fff}
 .row .val{font-size:14px;color:var(--mute);margin:2px 0 0}
@@ -29,23 +30,32 @@
 .cdg-k{margin:0 0 14px;font-weight:700;font-size:15px}
 .cdg-n{margin:0 0 18px;font:800 clamp(44px,5vw,64px)/1 "Barlow Condensed",sans-serif;color:var(--act);font-variant-numeric:tabular-nums}
 .cdg-n small{font-size:.45em;color:var(--ink)}
-.cdg figcaption{margin-top:18px;font-size:13px;line-height:1.5;color:var(--mute)}
+.cdg figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--mute)}
 .tm{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .tm li{display:grid;grid-template-columns:minmax(84px,.8fr) minmax(0,1.4fr) 18px;gap:10px;align-items:center;font-size:14.5px;line-height:1.25}
 .tm i{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .tm u{height:22px;background:var(--mute);text-decoration:none}
 .tm .hi u{background:var(--acf)}
 .tm b{text-align:right}
-.sw+.sw{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sw+.sw{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .sw-t{margin:0 0 8px;font:800 24px/1 "Barlow Condensed",sans-serif}
 .af .sw-t{color:var(--act)}
 .sw-r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;position:relative}
 .sw-r span span,.sw-r .vi,.sw-r .en{display:inline}
-.sw-r>span{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px 6px;margin-bottom:18px;background:var(--card);border:2px solid var(--mute);font-size:13.5px;font-weight:600;line-height:1.3}
+.sw-r>span{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px;margin-bottom:18px;background:var(--card);border:2px solid var(--mute);font-size:13.5px;font-weight:600;line-height:1.3}
 .sw-r>span::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);height:18px;border-left:2px solid var(--mute)}
 .af .sw-r>span{border-color:var(--ac)}
 .af .sw-r>span::after{border-color:var(--ac)}
-.sw-h{margin:0;padding:9px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--medf);color:#fff}
+.sw-h{margin:0;padding:7px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--medf);color:#fff}
+/* Speclife: thẻ ngắn, chi tiết nằm trong khối bấm mở */
+.spl-c{padding-bottom:16px}
+.spl-c+.cf>details.x{border-top:0}
+.case .spl-c h3{font-size:clamp(23px,2.4vw,30px);margin-bottom:12px}
+.spl-c .rows{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.spl-c .row .lab{flex-direction:column-reverse;justify-content:flex-end}
+.spl-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px 32px;align-items:center;margin:14px 0}
+.spl-d .ph{min-height:200px}
+@media(max-width:760px){.spl-c .rows,.spl-d{grid-template-columns:1fr}}
 @media(max-width:760px){.ch{grid-template-columns:1fr}.case .ph{min-height:0;aspect-ratio:16/9}.case+.case .ph{display:none}}
 </style>
 <section class="band" id="case">
@@ -149,22 +159,22 @@
       </article>
 
       <article class="case" id="case-speclife">
-        <div class="ch">
-          <div class="ci">
-            <p class="meta"><span class="vi">Dược phẩm Speclife · Cổ đông sáng lập · 06/2022 – 07/2025</span><span class="en">Speclife Pharmaceuticals · Co-founding shareholder · Jun 2022 – Jul 2025</span></p>
-            <h3><span class="vi">Từ một kênh Facebook đắt đỏ sang hệ sinh thái sản phẩm đa kênh</span><span class="en">From one costly Facebook channel to a multichannel product ecosystem</span></h3>
-            <div class="rows">
-              <div class="row"><div class="lab"><span><span class="vi">Doanh thu trung bình mỗi tháng</span><span class="en">Average monthly revenue</span></span><em>~2×</em></div><div class="track"><div class="b0" style="width:50%"><span class="vi">500–700 triệu</span><span class="en">VND 500–700M</span></div><div class="b1" style="width:100%"><span class="vi">~1,2 tỷ</span><span class="en">~VND 1.2B</span></div></div></div>
-              <div class="row"><div class="lab"><span><span class="vi">Số mã hàng (SKU)</span><span class="en">Number of SKUs</span></span><em>+75%</em></div><div class="track"><div class="b0" style="width:57%">32</div><div class="b1" style="width:100%">56</div></div></div>
-              <div class="row"><div class="lab"><span><span class="vi">Doanh thu sàn TMĐT / tháng (đỉnh 2023)</span><span class="en">E-commerce revenue / month (2023 peak)</span></span><em><span class="vi">500 triệu</span><span class="en">VND 500M</span></em></div></div>
-              <div class="row"><div class="lab"><span><span class="vi">Chi phí marketing / doanh thu</span><span class="en">Marketing cost / revenue</span></span><em>&lt; 5%</em></div></div>
-              <div class="row"><div class="lab"><span><span class="vi">Hệ bọt vệ sinh, tổng giai đoạn</span><span class="en">Hygiene foam line, total period</span></span><em><span class="vi">200.000+ sản phẩm</span><span class="en">200,000+ units</span></em></div></div>
-            </div>
+        <div class="ci spl-c">
+          <p class="meta"><span class="vi">Dược phẩm Speclife · Cổ đông sáng lập · 06/2022 – 07/2025</span><span class="en">Speclife Pharmaceuticals · Co-founding shareholder · Jun 2022 – Jul 2025</span></p>
+          <h3><span class="vi">Từ một kênh Facebook đắt đỏ sang hệ sinh thái sản phẩm đa kênh</span><span class="en">From one costly Facebook channel to a multichannel product ecosystem</span></h3>
+          <div class="rows">
+            <div class="row"><div class="lab"><span><span class="vi">Doanh thu trung bình mỗi tháng</span><span class="en">Average monthly revenue</span></span><em>~2×</em></div><p class="val"><span class="vi">500–700 triệu</span><span class="en">VND 500–700M</span> → <span class="vi">~1,2 tỷ</span><span class="en">~VND 1.2B</span></p></div>
+            <div class="row"><div class="lab"><span><span class="vi">Số mã hàng (SKU)</span><span class="en">Number of SKUs</span></span><em>+75%</em></div><p class="val">32 → 56</p></div>
+            <div class="row"><div class="lab"><span><span class="vi">Chi phí marketing / doanh thu</span><span class="en">Marketing cost / revenue</span></span><em>&lt; 5%</em></div></div>
           </div>
-          <figure class="ph" data-src="case-speclife.webp" data-alt="Sản phẩm Speclife"></figure>
         </div>
         <div class="cf">
-          <p class="diff"><b><span class="vi">Điểm khác biệt.</span><span class="en">What set it apart.</span></b> <span class="vi">Một chiến lược xuyên suốt từ sản phẩm đến kênh phân phối: phân tầng danh mục, tuân thủ quy định từng kênh và sàn, giữ chi phí marketing dưới 5% doanh thu.</span><span class="en">One strategy from product to distribution: a tiered portfolio, compliance with each channel's rules, and marketing costs held under 5% of revenue.</span></p>
+          <details class="x"><summary><span class="vi">Xem chi tiết case Speclife</span><span class="en">See the Speclife case in detail</span></summary><div class="body">
+            <p class="diff"><b><span class="vi">Điểm khác biệt.</span><span class="en">What set it apart.</span></b> <span class="vi">Một chiến lược xuyên suốt từ sản phẩm đến kênh phân phối: phân tầng danh mục, tuân thủ quy định từng kênh và sàn, giữ chi phí marketing dưới 5% doanh thu.</span><span class="en">One strategy from product to distribution: a tiered portfolio, compliance with each channel's rules, and marketing costs held under 5% of revenue.</span></p>
+            <div class="spl-d"><div class="rows">
+              <div class="row"><div class="lab"><span><span class="vi">Doanh thu sàn TMĐT / tháng (đỉnh 2023)</span><span class="en">E-commerce revenue / month (2023 peak)</span></span><em><span class="vi">500 triệu</span><span class="en">VND 500M</span></em></div></div>
+              <div class="row"><div class="lab"><span><span class="vi">Hệ bọt vệ sinh, tổng giai đoạn</span><span class="en">Hygiene foam line, total period</span></span><em><span class="vi">200.000+ sản phẩm</span><span class="en">200,000+ units</span></em></div></div>
+            </div><figure class="ph" data-src="case-speclife.webp" data-alt="Sản phẩm Speclife"></figure></div>
           <details class="x"><summary><span class="vi">Tôi đã làm</span><span class="en">What I did</span></summary><div class="body"><ul>
             <li><span class="vi"><b>Xây phân phối đa kênh</b>: nhà thuốc, phòng khám và kênh bác sĩ (mẹ và bé, điều trị và hỗ trợ điều trị), sàn thương mại điện tử</span><span class="en"><b>Built multichannel distribution</b>: pharmacies, clinics and physician channels (mother &amp; baby, treatment and supportive care), plus marketplaces</span></li>
             <li><span class="vi"><b>Mở dòng sản phẩm mới</b>, đăng ký tên và nhãn hiệu đúng quy định</span><span class="en"><b>Launched new lines</b> and registered names and trademarks properly</span></li>
@@ -175,6 +185,7 @@
           </ul></div></details>
           <details class="x"><summary><span class="vi">Bối cảnh và cách tính số</span><span class="en">Context and how figures are counted</span></summary><div class="body"><p><span class="vi">Chưa có kênh sàn thương mại điện tử. Facebook là kênh quảng cáo duy nhất và chi phí rất cao. Ít mã hàng, chưa có hệ sinh thái để bán chéo và bán thêm. Chỉ tập trung thị trường miền Đông.</span><span class="en">No marketplace presence. Facebook was the only, very costly, ad channel. A small range with no ecosystem for cross-selling, and sales limited to the Southeast region.</span></p><ul class="dn dn-in"><li><span class="vi">Chưa gồm chiết khấu cho nhà thuốc, phòng khám, bác sĩ. Khoản này hạch toán vào chi phí bán hàng.</span><span class="en">Excludes discounts to pharmacies, clinics and doctors, which are booked as sales costs.</span></li><li><span class="vi">06/2022 – 05/2023: điều hành trực tiếp, đội 12 người · 05/2023 – 07/2025: cổ đông không điều hành · thoái vốn 07/2025.</span><span class="en">Jun 2022 – May 2023: hands-on lead, 12-person team · May 2023 – Jul 2025: non-executive shareholder · exited Jul 2025.</span></li></ul></div></details>
           <details class="x"><summary><span class="vi">Điều rút ra</span><span class="en">Takeaway</span></summary><div class="body"><p><span class="vi">Nền tảng được xây đúng thì vẫn chạy khi người xây đã rút khỏi vai trò điều hành. Doanh nghiệp tiếp tục tăng trưởng ổn định đến khi tôi thoái vốn.</span><span class="en">A well-built foundation keeps working after its builder steps back. The company kept growing steadily until I exited.</span></p></div></details>
+          </div></details>
         </div>
       </article>
 

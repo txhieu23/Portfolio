@@ -1,6 +1,5 @@
 <!-- ============ HÀNH TRÌNH SỰ NGHIỆP ============ -->
 <style>
-.lanes{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
 .lane{--c:var(--act);padding:20px;background:var(--card);border:1px solid var(--line)}
 .lane.side{--c:var(--blue);background:var(--side);border-color:transparent}
 .lane>h3{font-size:26px;color:var(--c)}
@@ -16,18 +15,24 @@
 .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;border-top:2px solid var(--ink);padding-top:18px}
 .edu h3{font-size:24px;margin-bottom:8px}
 .edu ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
-@media(max-width:860px){.lanes,.edu{grid-template-columns:1fr}}
+@media(max-width:860px){.edu{grid-template-columns:1fr}}
 @media(max-width:600px){.tl .d{display:none}.tl>li{padding-bottom:10px}}
-/* Điện thoại: hiện 4 mốc gần nhất, phần còn lại mở bằng nút */
-.tl-more,.tl-more[hidden]{display:none!important}
-@media(max-width:600px){#hanh-trinh:not(.open) .lane:not(.side) .tl>li:nth-child(n+5),#hanh-trinh:not(.open) .lane.side .tl>li:nth-child(n+3),#hanh-trinh:not(.open) .edu{display:none}
-.tl-more:not([hidden]){display:flex!important;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:14px;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}}
+/* Công việc chính hiện đủ 9 mốc: 3 cột trên máy tính (đọc hết cột rồi sang cột kế), 1 cột trên điện thoại */
+.lane.core{margin-top:12px;padding-block:16px}
+.lane.core>h3,.lane.core>p{display:inline-block;margin-right:12px}
+.lane.core>p{margin-block:0 12px}
+@media(min-width:861px){.lane .tl{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:22px;border-left:0}
+.lane.side .tl{grid-template-rows:repeat(2,auto)}
+.lane .tl>li{border-left:3px solid var(--c)}
+.lane .tl>li::before{left:-9px}
+.lane.core .tl>li:nth-child(3n){padding-bottom:0}}
+.lane-d{margin-top:14px;border-bottom:1px solid var(--line)}
+.lane-d .edu{border-top:0;margin-top:18px;padding-top:0}
 </style>
 <section class="band soft" id="hanh-trinh">
   <div class="wrap">
     <h2><span class="vi">Hành trình</span><span class="en">Career</span></h2>
-    <div class="lanes">
-      <div class="lane"><h3><span class="vi">Công việc chính</span><span class="en">Core roles</span></h3><p><span class="vi">Vị trí toàn thời gian</span><span class="en">Full-time positions</span></p>
+      <div class="lane core"><h3><span class="vi">Công việc chính</span><span class="en">Core roles</span></h3><p><span class="vi">Vị trí toàn thời gian</span><span class="en">Full-time positions</span></p>
         <ol class="tl">
           <li><span class="y"><span class="vi">2026 – nay</span><span class="en">2026 – present</span></span><span class="t"><span class="vi">Tư vấn marketing độc lập</span><span class="en">Independent marketing consultant</span></span><span class="o"><span class="vi">Phòng khám và viện thẩm mỹ tại TP.HCM</span><span class="en">Clinics and aesthetic institutes, Ho Chi Minh City</span></span></li>
           <li><span class="y">2026</span><span class="t"><span class="vi">Trưởng phòng Marketing</span><span class="en">Head of Marketing</span></span><span class="o"><span class="vi">Bệnh viện Sante</span><span class="en">Sante Hospital</span></span><span class="d"><span class="vi">Medical marketing, thương hiệu bác sĩ, mở nha khoa đón khách quốc tế.</span><span class="en">Medical marketing, doctor branding, dental launch for international patients.</span></span></li>
@@ -40,6 +45,7 @@
           <li><span class="y">2016 – 2017</span><span class="t">Branding Marketing</span><span class="o"><span class="vi">Công ty CP Dịch vụ và Y tế Maia-Maia</span><span class="en">Maia-Maia Healthcare Services JSC</span></span></li>
         </ol>
       </div>
+    <details class="x lane-d"><summary><span class="vi">Dự án ngoài giờ, học vấn và đào tạo</span><span class="en">Outside projects, education and training</span></summary><div class="body">
       <div class="lane side"><h3><span class="vi">Dự án ngoài giờ</span><span class="en">Outside projects</span></h3><p><span class="vi">Không trùng thời gian làm việc chính</span><span class="en">Outside core working hours</span></p>
         <ol class="tl">
           <li><span class="y">2025</span><span class="t"><span class="vi">Kênh TikTok cá nhân</span><span class="en">Personal TikTok channel</span></span><span class="o"><span class="vi">Thử nghiệm nội dung y tế và thẩm mỹ, đã tạm dừng</span><span class="en">Healthcare and aesthetics content test, now paused</span></span></li>
@@ -49,7 +55,6 @@
           <li><span class="y">2017 – 2018</span><span class="t"><span class="vi">Phát triển sản phẩm công nghệ</span><span class="en">Technology product development</span></span><span class="o">Top 10 Startup Việt 2018</span></li>
         </ol>
       </div>
-    </div>
     <div class="edu">
       <div><h3><span class="vi">Học vấn</span><span class="en">Education</span></h3><ul>
         <li><span class="vi">Cử nhân Tâm lý học (2025 – 2027), ĐH Khoa học Xã hội và Nhân văn, ĐHQG TP.HCM</span><span class="en">Bachelor of Psychology (2025 – 2027), University of Social Sciences and Humanities, VNU-HCM</span></li>
@@ -61,7 +66,6 @@
         <li><span class="vi">Trí tuệ cảm xúc, TS. Lê Thẩm Dương (2017)</span><span class="en">Emotional Intelligence, Dr. Lê Thẩm Dương (2017)</span></li>
       </ul></div>
     </div>
-    <button type="button" class="tl-more" aria-expanded="false" data-ev="timeline_more"><span class="vi">Xem đầy đủ hành trình, học vấn</span><span class="en">See full career and education</span></button>
+    </div></details>
   </div>
 </section>
-<script>(function(){var s=document.getElementById('hanh-trinh'),b=s.querySelector('.tl-more');b.addEventListener('click',function(){var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);b.hidden=o;});})();</script>

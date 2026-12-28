@@ -36,3 +36,23 @@ details.x .body p{margin:0 0 8px}
 strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-variant-numeric:tabular-nums}
 .skip{position:absolute;left:8px;top:-60px;z-index:100;padding:10px 16px;background:var(--dark);color:#fff;font-weight:700;text-decoration:none}
 .skip:focus{top:8px}
+
+/* Thành phần dùng chung: thẻ dẫn sang trang khác, nút chọn nhanh, danh sách trong khối bấm mở */
+.mlink{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 22px;padding:16px 20px;background:var(--card);border:1.5px solid var(--ac);text-decoration:none;color:var(--ink);transition:background .2s}
+.mlink b{display:block;font-size:17px;color:var(--act)}
+.mlink span span{font-size:14.5px;color:var(--mute)}
+.mlink i{font-style:normal;font-size:24px;color:var(--ac)}
+.mlink:hover{background:var(--soft)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.pills a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s}
+.pills a:hover,.pills a:focus-visible{border-color:var(--ac);color:var(--ac)}
+@media(max-width:760px){.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*max(5vw,16px)) 18px;padding:0 max(5vw,16px)}.pills::-webkit-scrollbar{display:none}.pills a{flex:none}}
+.case{scroll-margin-top:12px}
+.body li{margin:0 0 9px;line-height:1.6}.body li:last-child{margin-bottom:0}
+.body li b{font-weight:700;color:var(--ink)}
+.dn{list-style:none;margin:14px 0 0;padding:0;font-size:13px;line-height:1.55;color:var(--mute)}
+.dn li{position:relative;padding-left:14px;margin:0 0 4px}
+.dn li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:1px;background:currentColor}
+.grp{margin:4px 0 6px}.grp+ul{margin-top:0}.body ul+.grp{margin-top:14px}
+/* Trang chủ: khoảng cách giữa các khối gọn hơn trang Phương pháp */
+body:not([data-page]) main>.band:not(.figs){padding-block:clamp(32px,3.5vw,52px)}

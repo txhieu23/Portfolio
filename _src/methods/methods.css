@@ -1,3 +1,124 @@
+/* ===== Khối chuyển từ trang chủ (12/2026): đặt đầu file để giữ nguyên thứ tự ưu tiên cũ ===== */
+/* Hành trình người bệnh (khach-hang) */
+.jr{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.jr li{background:var(--card);border-top:6px solid var(--ac);padding:16px;display:flex;flex-direction:column;gap:6px}
+.jr li.pt{border-top-color:var(--med);background:var(--medsoft)}
+.jr .n{font-size:13px;font-weight:700;color:var(--mute)}
+.jr .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;background:var(--acf);color:#fff}
+.jr li.pt .tag{background:var(--medf);color:#fff}
+.jr h3{font-size:24px}
+.jr p{margin:0;font-size:14px;color:var(--mute)}
+.jr .m{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.jr .m strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.05;color:var(--ac)}
+.jr li.pt .m strong{color:var(--med)}
+.jr-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.jr-legend>span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--acf)}
+.jr-legend>span.p::before{background:var(--med)}
+@media(max-width:1000px){.jr{grid-template-columns:1fr;gap:0;border-left:3px solid var(--line);margin-left:6px}.jr li{border-top:0;border-left:6px solid var(--ac);margin:0 0 10px -4.5px}.jr li.pt{border-left-color:var(--med)}.jr li{padding:12px 14px;gap:4px}.jr h3{font-size:22px}.jr .m{margin-top:4px;padding-top:6px}.jr .m strong{font-size:26px}}
+/* Cách tôi làm, Tính thử nhanh (hub); .mcalc dùng chung với bản gọn ở trang Công cụ */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.tabs button{font:inherit;font-weight:700;padding:10px 12px;min-height:52px;border:2px solid var(--ac);background:var(--card);color:var(--act);cursor:pointer;line-height:1.25;transition:background .15s,color .15s}
+.tabs button:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.tabs button[aria-selected=true]{background:var(--acf);color:#fff}
+.tabs button[aria-selected=true]::after{content:"";display:block;width:10px;height:10px;margin:4px auto -2px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.tp{padding-top:24px}
+.tp>h3.pt-title{font-size:26px;margin-bottom:10px}
+html.js .tp>h3.pt-title{display:none}
+/* Tab Ngân sách: 3 hàng toàn chiều rộng (2 thẻ bằng nhau, chu trình 5 bước nằm ngang, công cụ) để hai bên luôn cân */
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.bx{background:var(--card);border:1px solid var(--line);padding:16px 20px}
+.bx h4{margin:0 0 6px;font:800 23px/1.1 "Barlow Condensed",sans-serif}
+.bx p{margin:0}
+.ngs-tools{margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:1.5px solid var(--line);background:var(--card);padding:5px 12px;font-size:14px;font-weight:500}
+/* Chu trình ngân sách: các bước đánh số theo hàng dọc, nền sáng thay cho khối đen */
+.flw{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ac);padding:16px 20px 18px}
+.fl-h{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:f}
+.flow li{position:relative;padding:40px 0 0;font-weight:700;font-size:15.5px;line-height:1.35;counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;background:var(--acf);color:#fff;font:800 17px/1 "Barlow Condensed",sans-serif}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:36px;right:-4px;top:13px;border-top:2px solid var(--line)}
+.flow li small{display:block;margin-top:2px;font-weight:400;font-size:13.5px;color:var(--mute)}
+.fl-n{max-width:none;margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ph3>div>h4{margin:0 0 4px;font-family:"Barlow Condensed",sans-serif;font-size:24px;padding:6px 12px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));border-top:3px solid var(--c)}
+.ph3 details.x>summary{font-size:15px}
+.ph3 details.x>summary small{display:block;font-weight:700;font-size:12px;color:var(--c)}
+.ph3 details.x .body{font-size:14px;color:var(--mute)}
+.ph3 details.x .body b{color:var(--ink)}
+.cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+/* Tuân thủ: cả 3 mục đều về người bệnh và dữ liệu sức khỏe, dùng xanh y tế */
+.cp>div{border-left:4px solid var(--med);background:var(--medsoft);padding:14px 16px}
+.cp h4{margin:0 0 6px;font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--med)}
+.cp p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.tabs{gap:6px}.tabs button{padding:8px 6px;font-size:14px}.mg,.ph3,.cp{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:0}.flow li{padding:0 0 14px 42px}.flow li:last-child{padding-bottom:0}.flow li:not(:last-child)::after{left:13px;right:auto;top:30px;bottom:2px;border-top:0;border-left:2px solid var(--line)}}
+.mcalc{margin:22px 0 26px;background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px 32px}
+.mc-h{grid-column:1/-1}
+.mc-t{font:800 clamp(24px,2.6vw,30px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 4px}
+.mc-s{margin:0;color:var(--mute);font-size:15px}
+.mc-i{display:grid;grid-template-columns:minmax(0,1fr) 96px 70px;align-items:center;gap:8px;margin-bottom:10px;font-size:14.5px}
+.mc-i input{font:inherit;font-size:16px;font-weight:600;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.mc-i input:focus{outline:2px solid var(--ac);outline-offset:0}
+.mc-u{font-size:12.5px;color:var(--mute)}
+.mc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.mc-out>div{background:var(--soft);padding:12px 14px}
+.mc-out b{display:block;font:800 clamp(30px,3.4vw,40px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.mc-out .hl b{color:var(--act)}
+.mc-out span{font-size:13px;color:var(--mute)}
+.mc-n{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
+.mc-full{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;background:var(--card);border:2px solid var(--ac);color:var(--act);font-weight:700;text-decoration:none;text-align:center}
+.mc-full:hover{background:var(--acf);color:#fff}
+.mc-full i{font-style:normal}
+@media(max-width:760px){.mcalc{grid-template-columns:1fr}.mc-i{grid-template-columns:minmax(0,1fr) 86px 58px}}
+/* Kênh cá nhân (du-an) */
+.chn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.chn>div{background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:4px}
+.chn small{font-size:13px;color:var(--mute)}
+.chn h3{font-size:24px}
+.chn .n{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1;color:var(--ac)}
+.chn .n em{font-style:normal}
+.chn p{margin:0;font-size:14px;color:var(--mute)}
+.chn a{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
+.adv{margin:16px 0 0;font-size:14px;color:var(--mute);max-width:none}
+@media(max-width:760px){.chn{grid-template-columns:1fr;gap:10px}.chn p{display:none}.chn>div{display:block;padding:12px 14px}.chn .n{display:block;margin:4px 0 2px;font-size:26px}.chn a{display:inline-block;padding-top:6px}}
+/* Thùng nước, bài toán thường gặp, phạm vi (hub) */
+#nhan-viec .wrap{text-align:center}
+#nhan-viec .lead,#nhan-viec .note{max-width:720px;margin-left:auto;margin-right:auto}
+.brl-f{max-width:520px;margin:26px auto 4px}
+svg.brl{display:block;width:100%;height:auto;font-family:inherit}
+svg.brl .w{fill:var(--med);fill-opacity:.2}
+svg.brl .wl{stroke:var(--med);stroke-width:2;stroke-dasharray:6 5}
+svg.brl .s{fill:var(--card);fill-opacity:.4;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+svg.brl .s.lo{fill:var(--acf);fill-opacity:1;stroke:var(--acf)}
+svg.brl .tx{font-size:12.5px;font-weight:600;fill:var(--ink)}
+svg.brl .brl-t{font-size:15px;font-weight:700;fill:var(--act)}
+svg.brl .hp{stroke:var(--ink);stroke-width:7;stroke-linecap:round;opacity:.85}
+svg.brl .gl{stroke:var(--ink);stroke-width:3}
+svg.brl .sp{fill:var(--med);fill-opacity:.55;stroke:var(--med);stroke-width:2}
+svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
+.brl-ch{display:none;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.brl-ch>span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--mute)}
+.brl-ch>span.lo{border-color:var(--acf);background:var(--acf);color:#fff;font-weight:700}
+.scope{list-style:none;margin:26px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:c}
+.scope li{counter-increment:c;background:var(--card);padding:18px;text-align:center;font-size:14.5px;color:var(--mute);line-height:1.45}
+.scope li::before{content:counter(c);display:block;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--act);margin-bottom:6px}
+.scope li b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:4px}
+#nhan-viec .note{margin-top:18px}
+@media(max-width:600px){svg.brl .tx{display:none}.brl-ch{display:flex}.scope{grid-template-columns:1fr}}
+.pb-h{margin:34px 0 0;font-size:clamp(22px,2.4vw,28px)}
+.pb{list-style:none;margin:16px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
+.pb li{background:var(--card);padding:18px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--acf)}
+.pb p{margin:0}
+.pb-q{font-weight:700;font-size:16.5px;line-height:1.35}
+.pb-s{font-size:13px;color:var(--mute)}
+.pb-k{display:inline-block;background:var(--acf);color:#fff;font-weight:700;padding:1px 7px;margin-right:4px}
+.pb-d{font-size:14.5px;line-height:1.5;color:var(--mute)}
+.pb-r{font-weight:700;color:var(--act);font-size:15px;margin-top:auto}
+.pb-a{font-size:13.5px;font-weight:600}
+#nhan-viec .scope{margin-top:30px}
+@media(max-width:860px){.pb{grid-template-columns:1fr}}
+
 /* ===== Phương pháp: kiểu dùng chung cho 4 trang ===== */
 .mh{padding-top:clamp(26px,3.6vw,48px);padding-bottom:clamp(10px,2vw,20px)}
 .crumb{font-size:14px;color:var(--mute);margin:0 0 12px}

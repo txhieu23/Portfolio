@@ -45,6 +45,10 @@ META = {
         og_image='og-cover-en.jpg', locale='en_US', url=BASE + 'en/'),
 }
 
+# Khối từng nằm trên trang chủ, nay ở trang con: mã neo cũ -> (trang, mã neo mới)
+MOVED = {'nguoi-benh': ('patient', 'nguoi-benh'), 'cach-lam': ('hub', 'cach-lam'), 'tinh-nhanh': ('hub', 'tinh-nhanh'),
+         'nhan-viec': ('hub', 'nhan-viec'), 'kenh': ('projects', 'kenh'), 'cong-cu': ('funnel', '')}
+
 ALT = {
     'anh-chan-dung.jpg': ('Chân dung Trần Xuân Hiếu, Trưởng phòng Marketing y tế và thẩm mỹ',
                           'Portrait of Tran Xuan Hieu, Head of Marketing in healthcare and aesthetics'),
@@ -508,6 +512,12 @@ def build(lang, page='home'):
     if lang == 'vi' and page == 'home':
         r = soup.new_tag('script'); r.string = "if(location.hash==='#en')location.replace('en/');"
         head.find('meta', attrs={'charset': True}).insert_after(r)
+    if page == 'home':  # link cũ tới khối đã chuyển sang trang con (VI và EN dùng chung đường dẫn tương đối)
+        r = soup.new_tag('script')
+        r.string = ('(function(){var o=%s;function f(){var h=location.hash.slice(1);if(typeof o[h]==="string")location.replace(o[h])}'
+                    'f();addEventListener("hashchange",f)})();') % json.dumps(
+                        {k: PAGES[p] + ('#' + h if h else '') for k, (p, h) in MOVED.items()})
+        head.find('meta', attrs={'charset': True}).insert_after(r)
 
     if lang == 'en':
         for a in soup.select('a.js-form'):
@@ -543,6 +553,26 @@ def text_of(el):
     return re.sub(r'\( ', '(', re.sub(r' ([,.;:)])', r'\1', t))
 
 
+def moved_lines(ms):
+    """Khối chuyển từ trang chủ sang trang con (MOVED): mỗi mục một dòng cho llms.txt."""
+    out = []
+    for sec in ms.select('#nguoi-benh, #cach-lam, #nhan-viec, #kenh'):
+        out += ['', '### ' + text_of(sec.select_one('h2')), text_of(sec.select_one('.lead'))]
+        for el in sec.select('.jr > li, .bx, .flow > li, .ph3 details, .cp > div, .pb > li, .scope > li, .note, .chn > div, .adv'):
+            kids = [k for k in el.find_all(['p', 'h3', 'h4', 'b', 'span', 'small', 'summary', 'div'], recursive=False) if text_of(k)]
+            whole = len(kids) < 2 or el.name == 'li' and el.parent.get('class') in (['scope'], ['flow'])
+            if whole and el.name == 'li':
+                out.append('- ' + ': '.join(x.strip() for x in el.find_all(string=True) if x.strip()))
+            else:
+                out.append('- ' + (text_of(el) if whole else ' · '.join(text_of(k) for k in kids)))
+    # "Bước 1Đánh giá", "gì.Đầu ra", "10 phútPhản hồi": thêm khoảng trắng giữa hai thẻ nằm sát nhau
+    return [re.sub(r'([0-9+.]|phút)(?=[A-ZĐ][a-zà-ỹ])', r'\1 ', x) for x in out]
+
+
+def faq_lines(ms):
+    return ['- ' + text_of(d.select_one('summary')) + ' ' + text_of(d.select_one('.body > p')) for d in ms.select('h2.tl-h ~ details.x')]
+
+
 def llms(soup, msoups=None):
     out = ['# Trần Xuân Hiếu (Tran Xuan Hieu) · Trưởng phòng Marketing y tế và thẩm mỹ', '']
     hero = soup.select_one('#top') or soup.select_one('header')
@@ -558,7 +588,8 @@ def llms(soup, msoups=None):
             '## Ghi chú về hồ sơ',
             '- Trần Xuân Hiếu của txhieu.com là chuyên gia marketing y tế và thẩm mỹ, không phải bác sĩ. Các hồ sơ bác sĩ, cơ sở thẩm mỹ hoặc doanh nghiệp khác cùng tên là người khác. (Tran Xuan Hieu of txhieu.com is a healthcare marketing specialist, not a physician; doctors, clinics or companies with the same name are different people.)',
             '- Trang trình bày phương pháp và các kết quả đã được phép công bố. Số liệu nội bộ, tài liệu gốc và chi tiết từng quy trình được trao đổi trực tiếp khi làm việc hoặc phỏng vấn.',
-            '- Mỗi đơn vị cần một phần khác nhau (nguyên tắc thùng nước: nước chỉ đầy tới thanh gỗ ngắn nhất). Phạm vi nhận việc: sửa một điểm nghẽn bằng đội và ngân sách sẵn có, nâng một mảng liên quan, hoặc tái cấu trúc toàn bộ ở vai trò trưởng phòng hay tư vấn dài hạn.',
+            '- Ưu tiên vị trí Trưởng phòng Marketing toàn thời gian tại bệnh viện tư nhân; tư vấn chiến lược khi phù hợp.',
+            '- Mỗi đơn vị cần một phần khác nhau (nguyên tắc thùng nước: nước chỉ đầy tới thanh gỗ ngắn nhất). Phạm vi xử lý: sửa một điểm nghẽn bằng đội và ngân sách sẵn có, nâng một mảng liên quan, hoặc tái cấu trúc toàn bộ ở vai trò trưởng phòng hay tư vấn dài hạn. Chi tiết: ' + BASE + PAGES['hub'] + '#nhan-viec',
             '- Kết quả gắn ở từng framework là kết quả của cả đơn vị trong giai đoạn áp dụng. Framework chưa có số liệu kết quả thì không gắn kết quả.', '']
     figs = soup.select_one('.figs')
     if figs:
@@ -571,18 +602,26 @@ def llms(soup, msoups=None):
         out += ['', '### ' + text_of(art.select_one('h3')), text_of(art.select_one('.meta')), '']
         for row in art.select('.row'):
             lab = text_of(row.select_one('.lab > span')); em = text_of(row.select_one('.lab em'))
-            vals = [text_of(b) for b in row.select('.track > div')]
+            vals = [text_of(b) for b in row.select('.track > div, .val')]
             out.append('- ' + lab + ': ' + em + ((' (' + ' → '.join(vals) + ')') if vals else ''))
         for li in art.select('.dn li'):
             out.append('- Ghi chú: ' + text_of(li))
         out.append('- ' + text_of(art.select_one('.diff')))
         for d in art.select('details.x'):
+            if d.select_one('details'):  # khối bọc ngoài: các khối bên trong được ghi riêng
+                continue
             out.append('- ' + text_of(d.select_one('summary')) + ': ' + '; '.join(text_of(x) for x in d.select('.body li, .body > p')))
     for sid, title in (('ket-qua', 'Kết quả trước đó'), ('hanh-trinh', 'Hành trình nghề nghiệp')):
         sec = soup.select_one('#' + sid)
         if sec:
             out += ['', '## ' + title]
+            for a in sec.select('.more > article'):
+                out.append('- ' + ' · '.join(text_of(k) for k in a.find_all(True, recursive=False)))
             for li in sec.select('li'):
+                box = li.find_parent(class_='more-g')
+                if box is not None:
+                    out.append('- ' + text_of(li.find_parent('div').select_one('.grp')) + ': ' + text_of(li))
+                    continue
                 kids = [k for k in li.find_all(True, recursive=False) if text_of(k)]
                 out.append('- ' + (' · '.join(text_of(k) for k in kids) if len(kids) > 1 else text_of(li)))
     faq = soup.select('#hoi-dap details.x')
@@ -592,12 +631,13 @@ def llms(soup, msoups=None):
             out.append('- ' + text_of(d.select_one('summary')) + ' ' + text_of(d.select_one('.body > p')))
     for key, ms in (msoups or {}).items():
         if key == 'hub':
+            out += ['', '## Phương pháp: Cách làm và phạm vi xử lý (' + BASE + PAGES[key] + ')'] + moved_lines(ms) + faq_lines(ms)
             continue
         if key in TOOLS:
             out += ['', '## Công cụ: ' + text_of(ms.select_one('h1')) + ' (' + BASE + PAGES[key] + ')', text_of(ms.select_one('.lead'))]
-            out += ['- ' + text_of(x) for x in ms.select('.tl-how li')]
+            out += ['- ' + text_of(x) for x in ms.select('.tl-how li')] + faq_lines(ms)
             continue
-        out += ['', '## Phương pháp: ' + text_of(ms.select_one('h1')) + ' (' + BASE + PAGES[key] + ')']
+        out += ['', '## Phương pháp: ' + text_of(ms.select_one('h1')) + ' (' + BASE + PAGES[key] + ')'] + moved_lines(ms)
         for art in ms.select('article.fw'):
             out += ['', '### ' + text_of(art.select_one('h2'))] + ['- ' + text_of(d.select_one('.th')) + ': ' + text_of(d)[len(text_of(d.select_one('.th'))):].strip() for d in art.select('.tldr > div')] + ([text_of(art.select_one('.bt'))] if art.select_one('.bt') else [])
             for el in art.select('.pipe li, .stg > div, .route .box, .form9 span, .ru li, .stop li, .ok4 li, .bars .r, .doors > div, '

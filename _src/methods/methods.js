@@ -14,6 +14,20 @@ const nav=$('nav');const setNavH=()=>{if(!nav.classList.contains('compact'))docu
 addEventListener('scroll',()=>{nav.classList.toggle('compact',scrollY>120);nav.classList.toggle('scrolled',scrollY>4)},{passive:true});
 const seen=new Set(),tm={};const io=new IntersectionObserver(es=>es.forEach(x=>{const id=x.target.id;if(x.isIntersecting){if(!seen.has(id)&&!tm[id])tm[id]=setTimeout(()=>{seen.add(id);track('framework_view',{framework:id,page:pg})},1500)}else{clearTimeout(tm[id]);tm[id]=0}}),{threshold:.35});
 document.querySelectorAll('article.fw').forEach(a=>io.observe(a));
+/* Tab "Cách tôi làm" (không có JavaScript thì hiện cả 3 phần) */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(t);track('tab_view',{tab:t.id})});t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n);n.focus()}})});
+if(tabs.length){document.documentElement.classList.add('js');show(tabs[0])}
+/* Tính thử nhanh trên trang Phương pháp: cùng công thức với bản đầy đủ, dùng tỷ lệ mẫu */
+const mc=$('tinh-nhanh');if(mc){const en=document.documentElement.lang==='en',nf=(v,d=0)=>v.toLocaleString(en?'en-US':'vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const full=mc.querySelector('.mc-full'),base=full.getAttribute('href').split('#')[0];
+const mrun=()=>{const g=k=>Math.max(0,parseFloat(mc.querySelector('[data-q='+k+']').value)||0);const rev=g('rev'),bill=Math.max(g('bill'),.01),cpp=g('cpp');
+const cases=Math.ceil(rev/bill),acases=Math.ceil(cases*.7),checkin=Math.ceil(acases/.7),book=Math.ceil(checkin/.6),qphones=Math.ceil(book/.25),budget=qphones*cpp/1000,cac=acases?budget*1e6/acases:0;
+const o={budget:nf(Math.round(budget)),cac:cac<=0?'–':cac<1e6?(en?'VND '+nf(Math.round(cac/1e3))+'k':nf(Math.round(cac/1e3))+' ngàn'):(en?'VND '+nf(cac/1e6,1)+'M':nf(cac/1e6,1)+' triệu'),qphones:nf(qphones),book:nf(book)};
+for(const k in o)mc.querySelector('[data-q-o='+k+']').textContent=o[k];
+full.href=base+'?rev='+rev+'&bill='+g('bill')+'&cpp='+cpp+'#day-du'};
+mc.addEventListener('input',mrun);mrun();let mt;mc.addEventListener('change',()=>{clearTimeout(mt);mt=setTimeout(()=>track('calculator_use',{tool:'quick',place:'hub'}),400)})}
 /* Nhịp chăm sóc: đặt chấm theo thang log ngày (dùng cho cả trang chính và pop-up) */
 const pos=d=>Math.log(1+Math.max(0,d))/Math.log(366)*100;
 const placeCad=r=>r.querySelectorAll('.cad [data-d]').forEach(el=>{el.style.left=(3+pos(parseFloat(el.dataset.d))*0.92)+'%'});

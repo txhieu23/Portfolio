@@ -2,7 +2,7 @@
 
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8"/><script>(function(){var o={"nguoi-benh": "cach-lam/khach-hang/#nguoi-benh", "cach-lam": "cach-lam/#cach-lam", "tinh-nhanh": "cach-lam/#tinh-nhanh", "nhan-viec": "cach-lam/#nhan-viec", "kenh": "cach-lam/du-an/#kenh", "cong-cu": "cong-cu/tinh-pheu/"};function f(){var h=location.hash.slice(1);if(typeof o[h]==="string")location.replace(o[h])}f();addEventListener("hashchange",f)})();</script>
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="light dark" name="color-scheme"/>
@@ -122,22 +122,6 @@ Form : https://forms.gle/jFQw4egJKCL6aruP7
   },
   {
    "@type": "Question",
-   "name": "What levels of marketing consulting do you offer clinics?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Three levels, on the barrel rule that water only fills to the shortest stave. Fix one stave: one clear bottleneck, with the current team and budget. Raise one area: a few linked staves such as funnel and intake, process first, people later. Rebuild the barrel: the 10-step restructuring, as Head of Marketing or long-term advisor."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How do I use the clinic conversion funnel calculator?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Enter a revenue target (or a budget), the average case value and the conversion rate at each step. The tool works out what you need at 6 steps: messages, quality messages, phone numbers, quality numbers, bookings and arrivals, with the cost per unit at each step. Free, no sign-up, and nothing you enter is stored."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "How can I contact Tran Xuan Hieu?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -221,6 +205,26 @@ details.x .body p{margin:0 0 8px}
 strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-variant-numeric:tabular-nums}
 .skip{position:absolute;left:8px;top:-60px;z-index:100;padding:10px 16px;background:var(--dark);color:#fff;font-weight:700;text-decoration:none}
 .skip:focus{top:8px}
+
+/* Thành phần dùng chung: thẻ dẫn sang trang khác, nút chọn nhanh, danh sách trong khối bấm mở */
+.mlink{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 22px;padding:16px 20px;background:var(--card);border:1.5px solid var(--ac);text-decoration:none;color:var(--ink);transition:background .2s}
+.mlink b{display:block;font-size:17px;color:var(--act)}
+.mlink span span{font-size:14.5px;color:var(--mute)}
+.mlink i{font-style:normal;font-size:24px;color:var(--ac)}
+.mlink:hover{background:var(--soft)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.pills a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s}
+.pills a:hover,.pills a:focus-visible{border-color:var(--ac);color:var(--ac)}
+@media(max-width:760px){.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*max(5vw,16px)) 18px;padding:0 max(5vw,16px)}.pills::-webkit-scrollbar{display:none}.pills a{flex:none}}
+.case{scroll-margin-top:12px}
+.body li{margin:0 0 9px;line-height:1.6}.body li:last-child{margin-bottom:0}
+.body li b{font-weight:700;color:var(--ink)}
+.dn{list-style:none;margin:14px 0 0;padding:0;font-size:13px;line-height:1.55;color:var(--mute)}
+.dn li{position:relative;padding-left:14px;margin:0 0 4px}
+.dn li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:1px;background:currentColor}
+.grp{margin:4px 0 6px}.grp+ul{margin-top:0}.body ul+.grp{margin-top:14px}
+/* Trang chủ: khoảng cách giữa các khối gọn hơn trang Phương pháp */
+body:not([data-page]) main>.band:not(.figs){padding-block:clamp(32px,3.5vw,52px)}
 </style>
 <meta content="en_US" property="og:locale"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/></head>
 <body>
@@ -242,7 +246,7 @@ nav .links a.btn{padding:0 16px;min-height:40px;color:#fff}
 .lang a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-weight:700;font-size:14px;min-width:44px;min-height:36px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
 .lang a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .mm{position:relative;flex:none}
-@media(max-width:1240px){nav .links{gap:16px}nav .links a.dk[href$="#nguoi-benh"]{display:none}}@media(max-width:1100px){nav .links a.dk{display:none}nav .wrap{column-gap:14px}}
+@media(max-width:1240px){nav .links{gap:16px}}@media(max-width:1100px){nav .wrap{column-gap:14px}}
 .mm-b{display:inline-flex;align-items:center;gap:4px;font:inherit;font-weight:500;padding:10px 0;border:0;background:none;color:inherit;cursor:pointer;white-space:nowrap}
 .mm-b:hover,.mm-b[aria-expanded=true]{color:var(--act)}.mm-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .2s}.mm-b[aria-expanded=true] svg{transform:rotate(180deg)}
 .mm-p::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
@@ -259,7 +263,7 @@ nav .links .mm-p a{white-space:normal}
 .theme .sun{display:none}:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
 /* Máy tính bảng, điện thoại: 2 hàng. Hàng 1: tên + ngôn ngữ + sáng tối. Hàng 2: menu */
-@media(max-width:960px){nav .wrap{row-gap:2px;column-gap:10px;padding-top:8px;padding-bottom:4px}nav .links{order:4;width:100%;justify-content:space-between;gap:10px}.lang{order:2}.theme{order:3;width:36px;height:36px}.theme svg{width:18px;height:18px}.lang a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:32px;min-width:40px;font-size:13px}nav .links .dk{display:none}nav .links a.btn{padding:0 14px}}
+@media(max-width:960px){nav .wrap{row-gap:2px;column-gap:10px;padding-top:8px;padding-bottom:4px}nav .links{order:4;width:100%;justify-content:space-between;gap:10px}.lang{order:2}.theme{order:3;width:36px;height:36px}.theme svg{width:18px;height:18px}.lang a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:32px;min-width:40px;font-size:13px}nav .links a.btn{padding:0 14px}}
 @media(min-width:700px) and (max-width:960px){nav .links{justify-content:flex-start;gap:30px}nav .links a.btn{margin-left:auto}}
 @media(max-width:560px){nav .links .dk2{display:none}}
 @media(max-width:520px){nav .links{gap:4px;font-size:14px}nav .links .mm-b{gap:1px}nav .links .mm-b svg{width:13px;height:13px}nav .links a.btn{padding:0 11px;min-height:38px}}
@@ -267,7 +271,7 @@ nav .links .mm-p a{white-space:normal}
 @media(max-width:340px){nav .links{font-size:12.5px;gap:2px}nav .links .mm-b svg{display:none}nav .links a.btn{padding:0 7px}}
 </style>
 <nav id="nav"><div class="wrap"><a class="brand" data-ev="nav_home" href="#top">Trần Xuân Hiếu<i>.</i></a>
-<div class="links"><a href="#case">Case study</a><a class="dk" href="#nguoi-benh">Patient journey</a><a class="dk" href="#cach-lam">Approach</a><div class="mm"><button aria-controls="mm-p" aria-expanded="false" class="mm-b" id="mm-b" type="button">Methods<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="mm-p" hidden="" id="mm-p"><a data-ev="methods_open" data-place="menu" href="cach-lam/"><b>Overview</b><span>7 frameworks, 4 SOPs, 2 external projects</span></a><p class="mm-h">Framework</p><a data-ev="methods_open" data-place="menu" href="cach-lam/chien-luoc/"><b><i>01–02</i>Strategy and planning</b><span>10-step restructuring, 3-input planning</span></a><a data-ev="methods_open" data-place="menu" href="cach-lam/tang-truong/"><b><i>03–05</i>Growth and measurement</b><span>Reverse funnel, cost ceilings, two doors</span></a><a data-ev="methods_open" data-place="menu" href="cach-lam/khach-hang/"><b><i>06–07</i>Patient psychology and content</b><span>Assessment-led consults, barriers</span></a><p class="mm-h">Operations and projects</p><a data-ev="methods_open" data-place="menu" href="cach-lam/van-hanh/"><b><i>SOP</i>Operations</b><span>Journey, care, intake, content review</span></a><a data-ev="methods_open" data-place="menu" href="cach-lam/du-an/"><b>External projects</b><span>Aesthetic institute, dental chain</span></a></div></div><div class="mm"><button aria-controls="mm-p2" aria-expanded="false" class="mm-b" id="mm-b2" type="button">Tools<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="mm-p" hidden="" id="mm-p2"><p class="mm-h">Free, no sign-up</p><a data-ev="tool_open" data-place="menu" href="cong-cu/tinh-pheu/"><b><i>f(x)</i>Funnel calculator</b><span>From a revenue target to all 6 levels and their cost</span></a><a data-ev="tool_open" data-place="menu" href="cong-cu/tran-chi-phi/"><b><i>max</i>Ad cost ceiling</b><span>The most to pay per lead, service by service</span></a><a data-ev="tool_open" data-place="menu" href="cong-cu/hoa-von/"><b><i>=0</i>Ad break-even for shops</b><span>Max ad cost per order and the ROAS that makes a profit</span></a><a data-ev="tool_open" data-place="menu" href="cong-cu/tang-roi-khach/"><b><i>%</i>Funnel leak finder</b><span>Which stage loses the most, and what fixing it brings</span></a><a data-ev="tool_open" data-place="menu" href="cong-cu/cau-hoi-thu-thuat/"><b><i>?</i>Questions before a procedure</b><span>For patients and families, before deciding</span></a></div></div><a class="dk2" href="#hanh-trinh">Career</a><a class="btn pri" data-ev="nav_contact" href="#lien-he">Contact</a></div>
+<div class="links"><a href="#case">Case study</a><a class="dk2" href="#hanh-trinh">Career</a><div class="mm"><button aria-controls="mm-p" aria-expanded="false" class="mm-b" id="mm-b" type="button">Methods<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="mm-p" hidden="" id="mm-p"><a data-ev="methods_open" data-place="menu" href="cach-lam/"><b>Overview</b><span>How I work, 7 frameworks, 4 SOPs, scope of work</span></a><p class="mm-h">Framework</p><a data-ev="methods_open" data-place="menu" href="cach-lam/chien-luoc/"><b><i>01–02</i>Strategy and planning</b><span>10-step restructuring, 3-input planning</span></a><a data-ev="methods_open" data-place="menu" href="cach-lam/tang-truong/"><b><i>03–05</i>Growth and measurement</b><span>Reverse funnel, cost ceilings, two doors</span></a><a data-ev="methods_open" data-place="menu" href="cach-lam/khach-hang/"><b><i>06–07</i>Patient psychology and content</b><span>Patient journey, assessment-led consults</span></a><p class="mm-h">Operations and projects</p><a data-ev="methods_open" data-place="menu" href="cach-lam/van-hanh/"><b><i>SOP</i>Operations</b><span>Journey, care, intake, content review</span></a><a data-ev="methods_open" data-place="menu" href="cach-lam/du-an/"><b>External projects</b><span>Aesthetic institute, dental chain, personal channels</span></a></div></div><div class="mm"><button aria-controls="mm-p2" aria-expanded="false" class="mm-b" id="mm-b2" type="button">Tools<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><div class="mm-p" hidden="" id="mm-p2"><p class="mm-h">Free, no sign-up</p><a data-ev="tool_open" data-place="menu" href="cong-cu/tinh-pheu/"><b><i>f(x)</i>Funnel calculator</b><span>From a revenue target to all 6 levels and their cost</span></a><a data-ev="tool_open" data-place="menu" href="cong-cu/tran-chi-phi/"><b><i>max</i>Ad cost ceiling</b><span>The most to pay per lead, service by service</span></a><a data-ev="tool_open" data-place="menu" href="cong-cu/hoa-von/"><b><i>=0</i>Ad break-even for shops</b><span>Max ad cost per order and the ROAS that makes a profit</span></a><a data-ev="tool_open" data-place="menu" href="cong-cu/tang-roi-khach/"><b><i>%</i>Funnel leak finder</b><span>Which stage loses the most, and what fixing it brings</span></a><a data-ev="tool_open" data-place="menu" href="cong-cu/cau-hoi-thu-thuat/"><b><i>?</i>Questions before a procedure</b><span>For patients and families, before deciding</span></a></div></div><a class="btn pri" data-ev="nav_contact" href="#lien-he">Contact</a></div>
 <div aria-label="Language" class="lang"><a data-ev="language_change" data-place="vi" href="../" hreflang="vi" lang="vi">VI</a><a aria-current="page" data-ev="language_change" data-place="en" href="./" hreflang="en" lang="en">EN</a></div>
 <button aria-label="Light or dark mode" aria-pressed="false" class="theme" data-ev="theme_toggle" id="theme" type="button"><svg aria-hidden="true" class="moon" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg aria-hidden="true" class="sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
 </div></nav>
@@ -362,7 +366,8 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 .figs .wrap>div:last-child{padding-right:0}
 .figs strong{display:block;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:clamp(34px,3.4vw,48px);line-height:1;color:var(--ac);white-space:nowrap}
 .figs .wrap>div>span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:var(--mute);text-wrap:balance}
-@media(max-width:1100px){
+@media(max-width:1100px){.figs .wrap>div{padding-inline:14px}.figs .wrap>div>span{font-size:13.5px}}
+@media(max-width:980px){
   .figs .wrap{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}
   .figs .wrap>div{grid-column:span 2}
   .figs .wrap>div:nth-child(n+4){grid-column:span 3}
@@ -385,18 +390,19 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 </div></section>
 <!-- ============ CASE STUDY ============ -->
 <style>
-.cases{display:grid;gap:24px;margin-top:24px}
+#case .lead{max-width:920px}
+.cases{display:grid;gap:20px;margin-top:20px}
 .case{border:1px solid var(--line);background:var(--card)}
 .ch{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 .ci{padding:clamp(20px,3vw,34px)}
 .meta{color:var(--act);font-weight:700;font-size:15px;margin:0 0 8px}
 .case h3{font-size:clamp(26px,3.2vw,38px);margin-bottom:18px}
-.rows{display:grid;gap:14px}
+.rows{display:grid;gap:12px}
 .row .lab{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;font-size:14.5px;font-weight:500;flex-wrap:wrap;color:var(--mute)}
 .row .lab em{font:800 clamp(28px,3vw,36px)/1 "Barlow Condensed","BC fb",sans-serif;font-style:normal;color:var(--act);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .row .lab>span{color:var(--ink)}
 .track{display:grid;gap:4px;margin-top:6px}
-.track div{height:26px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap;min-width:max-content}
+.track div{height:24px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap;min-width:max-content}
 .track .b0{background:var(--soft);color:var(--ink)}
 .track .b1{background:var(--acf);color:#fff}
 .row .val{font-size:14px;color:var(--mute);margin:2px 0 0}
@@ -414,23 +420,32 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 .cdg-k{margin:0 0 14px;font-weight:700;font-size:15px}
 .cdg-n{margin:0 0 18px;font:800 clamp(44px,5vw,64px)/1 "Barlow Condensed","BC fb",sans-serif;color:var(--act);font-variant-numeric:tabular-nums}
 .cdg-n small{font-size:.45em;color:var(--ink)}
-.cdg figcaption{margin-top:18px;font-size:13px;line-height:1.5;color:var(--mute)}
+.cdg figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--mute)}
 .tm{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .tm li{display:grid;grid-template-columns:minmax(84px,.8fr) minmax(0,1.4fr) 18px;gap:10px;align-items:center;font-size:14.5px;line-height:1.25}
 .tm i{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .tm u{height:22px;background:var(--mute);text-decoration:none}
 .tm .hi u{background:var(--acf)}
 .tm b{text-align:right}
-.sw+.sw{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sw+.sw{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .sw-t{margin:0 0 8px;font:800 24px/1 "Barlow Condensed","BC fb",sans-serif}
 .af .sw-t{color:var(--act)}
 .sw-r{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;position:relative}
 .sw-r span span,.sw-r .vi,.sw-r .en{display:inline}
-.sw-r>span{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px 6px;margin-bottom:18px;background:var(--card);border:2px solid var(--mute);font-size:13.5px;font-weight:600;line-height:1.3}
+.sw-r>span{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px;margin-bottom:18px;background:var(--card);border:2px solid var(--mute);font-size:13.5px;font-weight:600;line-height:1.3}
 .sw-r>span::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);height:18px;border-left:2px solid var(--mute)}
 .af .sw-r>span{border-color:var(--ac)}
 .af .sw-r>span::after{border-color:var(--ac)}
-.sw-h{margin:0;padding:9px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--medf);color:#fff}
+.sw-h{margin:0;padding:7px;max-width:none;text-align:center;font-weight:700;font-size:14.5px;background:var(--medf);color:#fff}
+/* Speclife: thẻ ngắn, chi tiết nằm trong khối bấm mở */
+.spl-c{padding-bottom:16px}
+.spl-c+.cf>details.x{border-top:0}
+.case .spl-c h3{font-size:clamp(23px,2.4vw,30px);margin-bottom:12px}
+.spl-c .rows{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.spl-c .row .lab{flex-direction:column-reverse;justify-content:flex-end}
+.spl-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px 32px;align-items:center;margin:14px 0}
+.spl-d .ph{min-height:200px}
+@media(max-width:760px){.spl-c .rows,.spl-d{grid-template-columns:1fr}}
 @media(max-width:760px){.ch{grid-template-columns:1fr}.case .ph{min-height:0;aspect-ratio:16/9}.case+.case .ph{display:none}}
 </style>
 <section class="band" id="case">
@@ -531,22 +546,22 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 </div>
 </article>
 <article class="case" id="case-speclife">
-<div class="ch">
-<div class="ci">
+<div class="ci spl-c">
 <p class="meta">Speclife Pharmaceuticals · Co-founding shareholder · Jun 2022 – Jul 2025</p>
 <h3>From one costly Facebook channel to a multichannel product ecosystem</h3>
 <div class="rows">
-<div class="row"><div class="lab"><span>Average monthly revenue</span><em>~2×</em></div><div class="track"><div class="b0" style="width:50%">VND 500–700M</div><div class="b1" style="width:100%">~VND 1.2B</div></div></div>
-<div class="row"><div class="lab"><span>Number of SKUs</span><em>+75%</em></div><div class="track"><div class="b0" style="width:57%">32</div><div class="b1" style="width:100%">56</div></div></div>
-<div class="row"><div class="lab"><span>E-commerce revenue / month (2023 peak)</span><em>VND 500M</em></div></div>
+<div class="row"><div class="lab"><span>Average monthly revenue</span><em>~2×</em></div><p class="val">VND 500–700M → ~VND 1.2B</p></div>
+<div class="row"><div class="lab"><span>Number of SKUs</span><em>+75%</em></div><p class="val">32 → 56</p></div>
 <div class="row"><div class="lab"><span>Marketing cost / revenue</span><em>&lt; 5%</em></div></div>
-<div class="row"><div class="lab"><span>Hygiene foam line, total period</span><em>200,000+ units</em></div></div>
 </div>
-</div>
-<figure class="ph"><img alt="Speclife S1 For Men hygiene foam" data-pos="case-speclife.webp" decoding="async" height="675" loading="lazy" src="../case-speclife.webp" width="900"/></figure>
 </div>
 <div class="cf">
+<details class="x"><summary>See the Speclife case in detail</summary><div class="body">
 <p class="diff"><b>What set it apart.</b> One strategy from product to distribution: a tiered portfolio, compliance with each channel's rules, and marketing costs held under 5% of revenue.</p>
+<div class="spl-d"><div class="rows">
+<div class="row"><div class="lab"><span>E-commerce revenue / month (2023 peak)</span><em>VND 500M</em></div></div>
+<div class="row"><div class="lab"><span>Hygiene foam line, total period</span><em>200,000+ units</em></div></div>
+</div><figure class="ph"><img alt="Speclife S1 For Men hygiene foam" data-pos="case-speclife.webp" decoding="async" height="675" loading="lazy" src="../case-speclife.webp" width="900"/></figure></div>
 <details class="x"><summary>What I did</summary><div class="body"><ul>
 <li><b>Built multichannel distribution</b>: pharmacies, clinics and physician channels (mother &amp; baby, treatment and supportive care), plus marketplaces</li>
 <li><b>Launched new lines</b> and registered names and trademarks properly</li>
@@ -557,283 +572,164 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 </ul></div></details>
 <details class="x"><summary>Context and how figures are counted</summary><div class="body"><p>No marketplace presence. Facebook was the only, very costly, ad channel. A small range with no ecosystem for cross-selling, and sales limited to the Southeast region.</p><ul class="dn dn-in"><li>Excludes discounts to pharmacies, clinics and doctors, which are booked as sales costs.</li><li>Jun 2022 – May 2023: hands-on lead, 12-person team · May 2023 – Jul 2025: non-executive shareholder · exited Jul 2025.</li></ul></div></details>
 <details class="x"><summary>Takeaway</summary><div class="body"><p>A well-built foundation keeps working after its builder steps back. The company kept growing steadily until I exited.</p></div></details>
+</div></details>
 </div>
 </article>
 </div>
 </div>
 </section>
+<!-- ============ HÀNH TRÌNH SỰ NGHIỆP ============ -->
+<style>
+.lane{--c:var(--act);padding:20px;background:var(--card);border:1px solid var(--line)}
+.lane.side{--c:var(--blue);background:var(--side);border-color:transparent}
+.lane>h3{font-size:26px;color:var(--c)}
+.lane>p{margin:2px 0 14px;font-size:14px;color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--c)}
+.tl>li{position:relative;padding:0 0 14px 20px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;background:var(--card);border:3px solid var(--c);border-radius:50%}
+.tl .y{display:block;font-weight:700;color:var(--c);font-size:14px}
+.tl .t{display:block;font-size:16px;font-weight:700;line-height:1.35}
+.tl .o{display:block;color:var(--mute);font-size:14px}
+.tl .d{display:block;font-size:14px;margin-top:2px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;border-top:2px solid var(--ink);padding-top:18px}
+.edu h3{font-size:24px;margin-bottom:8px}
+.edu ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+@media(max-width:860px){.edu{grid-template-columns:1fr}}
+@media(max-width:600px){.tl .d{display:none}.tl>li{padding-bottom:10px}}
+/* Công việc chính hiện đủ 9 mốc: 3 cột trên máy tính (đọc hết cột rồi sang cột kế), 1 cột trên điện thoại */
+.lane.core{margin-top:12px;padding-block:16px}
+.lane.core>h3,.lane.core>p{display:inline-block;margin-right:12px}
+.lane.core>p{margin-block:0 12px}
+@media(min-width:861px){.lane .tl{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:22px;border-left:0}
+.lane.side .tl{grid-template-rows:repeat(2,auto)}
+.lane .tl>li{border-left:3px solid var(--c)}
+.lane .tl>li::before{left:-9px}
+.lane.core .tl>li:nth-child(3n){padding-bottom:0}}
+.lane-d{margin-top:14px;border-bottom:1px solid var(--line)}
+.lane-d .edu{border-top:0;margin-top:18px;padding-top:0}
+</style>
+<section class="band soft" id="hanh-trinh">
+<div class="wrap">
+<h2>Career</h2>
+<div class="lane core"><h3>Core roles</h3><p>Full-time positions</p>
+<ol class="tl">
+<li><span class="y">2026 – present</span><span class="t">Independent marketing consultant</span><span class="o">Clinics and aesthetic institutes, Ho Chi Minh City</span></li>
+<li><span class="y">2026</span><span class="t">Head of Marketing</span><span class="o">Sante Hospital</span><span class="d">Medical marketing, doctor branding, dental launch for international patients.</span></li>
+<li><span class="y">2025 – 2026</span><span class="t">Head of Marketing</span><span class="o">Á Âu Hospital</span><span class="d">Restructured services, a 4-tier pricing funnel and the team after layoffs.</span></li>
+<li><span class="y">2024 – 2025</span><span class="t">Head of Marketing and Clinic Manager</span><span class="o">Dr. Đắc Quang Aesthetic Clinic</span><span class="d">Launched a new clinic and built the surgeon's personal brand.</span></li>
+<li><span class="y">2023 – 2024</span><span class="t">Head of Marketing</span><span class="o">Dr. Nguyên Giáp Aesthetic Clinic</span><span class="d">Managed a VND 1.5B monthly marketing budget and a 12-person team.</span></li>
+<li><span class="y">2022 – 2023</span><span class="t">Co-founding shareholder, Head of Marketing &amp; Channels</span><span class="o">Speclife Pharmaceuticals</span><span class="d">Built multichannel and marketplace distribution, 12-person team.</span></li>
+<li><span class="y">2020 – 2022</span><span class="t">Branch Manager and Marketing Operations Lead</span><span class="o">Saigon Young Aesthetic Hospital</span><span class="d">Ran the 14-person HCMC branch.</span></li>
+<li><span class="y">2018 – 2020</span><span class="t">Brand Marketing and Brand Ambassador</span><span class="o">Khaan International Clinic</span><span class="d">Employee of the Year 2019.</span></li>
+<li><span class="y">2016 – 2017</span><span class="t">Branding Marketing</span><span class="o">Maia-Maia Healthcare Services JSC</span></li>
+</ol>
+</div>
+<details class="x lane-d"><summary>Outside projects, education and training</summary><div class="body">
+<div class="lane side"><h3>Outside projects</h3><p>Outside core working hours</p>
+<ol class="tl">
+<li><span class="y">2025</span><span class="t">Personal TikTok channel</span><span class="o">Healthcare and aesthetics content test, now paused</span></li>
+<li><span class="y">2023 – 2025</span><span class="t">Non-executive shareholder</span><span class="o">Speclife Pharmaceuticals, exited</span></li>
+<li><span class="y">2020 – 2025</span><span class="t">Personal project CSup.vn</span><span class="o">Digital transformation, ERP, CRM. Closed</span></li>
+<li><span class="y">2019 – present</span><span class="t">Founder of two food pages</span><span class="o">One operator per page; I manage contracts with agencies and F&amp;B brands</span></li>
+<li><span class="y">2017 – 2018</span><span class="t">Technology product development</span><span class="o">Top 10 Startup Việt 2018</span></li>
+</ol>
+</div>
+<div class="edu">
+<div><h3>Education</h3><ul>
+<li>Bachelor of Psychology (2025 – 2027), University of Social Sciences and Humanities, VNU-HCM</li>
+<li>Bachelor of Architecture (2011 – 2016), Hanoi Open University</li>
+</ul></div>
+<div><h3>Training</h3><ul>
+<li>Building In-House Staff Training Systems, Phạm Thu Thủy, MSc (2018)</li>
+<li>Leadership and Executive Management in the 4.0 Era, Dr. Alok Bharadwaj (2018)</li>
+<li>Emotional Intelligence, Dr. Lê Thẩm Dương (2017)</li>
+</ul></div>
+</div>
+</div></details>
+</div>
+</section>
 <!-- ============ KẾT QUẢ TRƯỚC ĐÓ ============ -->
 <style>
-.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}
-.more>article{background:var(--card);border-top:3px solid var(--ink);padding:14px 16px 4px;display:flex;flex-direction:column}
+.more{display:grid;grid-template-columns:minmax(0,1.75fr) repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.more>article{background:var(--card);border-top:3px solid var(--ink);padding:12px 14px 4px;display:flex;flex-direction:column}
 .more strong{display:block;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:42px;line-height:1;color:var(--ac)}
 .more h3{font-family:inherit;font-size:16px;font-weight:700;margin-top:8px;line-height:1.35}
 .more .when{font-size:13px;color:var(--mute);margin:2px 0 0}
-.more>article>p.s{margin:8px 0 6px;font-size:15px}
-.more details.x{margin-top:auto}
-.more details.x .body{font-size:15px;color:var(--mute)}
+.more>article{padding-bottom:10px}
+.more>article>p.s{margin:6px 0 0;font-size:14.5px;line-height:1.45}
+/* Saigon Young đứng đầu, thẻ rộng hơn */
+.more>.more-1{border-top-color:var(--ac)}
+.more>.more-1 strong{font-size:52px}
+.more>.more-1 h3{font-size:17px}
+.more-d{margin-top:14px;border-bottom:1px solid var(--line)}
+.more-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;font-size:15px;color:var(--mute)}
+.more-g .grp b{color:var(--ink)}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .photos figure{margin:0}
 .photos .ph{aspect-ratio:16/9}
 .photos figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
-@media(max-width:1000px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.more{gap:12px}.more>article{padding:12px 12px 2px}.more strong{font-size:34px}.more h3{font-size:15px}.more>article>p.s{font-size:14px}.photos .ph{aspect-ratio:4/3}}
+@media(max-width:900px){.more{grid-template-columns:repeat(3,minmax(0,1fr))}.more>.more-1{grid-column:1/-1}}
+@media(max-width:600px){.more-g{grid-template-columns:1fr}.more{grid-template-columns:1fr;gap:10px}.more>article{padding:12px 12px 2px}.more strong,.more>.more-1 strong{font-size:38px}.more h3{font-size:15px}.more>article>p.s{font-size:14px}.photos .ph{aspect-ratio:4/3}}
 </style>
-<section class="band soft" id="ket-qua">
+<section class="band" id="ket-qua">
 <div class="wrap">
 <h2>Earlier results</h2>
 <p class="lead">The same method, applied at earlier aesthetic hospitals and clinics.</p>
 <div class="more">
-<article>
+<article class="more-1">
 <strong>3×</strong>
 <h3>Saigon Young Aesthetic Hospital</h3>
 <p class="when">Mar – Sep 2020, during COVID</p>
 <p class="s">Monthly revenue from VND 2.4B to 7.2B in 6 months.</p>
-<details class="x"><summary>Details</summary><div class="body"><ul>
-<li>Ran the HCMC branch and its marketing, 14 staff in total</li>
-<li>Over 100 customers a month from word of mouth, with no ads and no commission</li>
-</ul></div></details>
+<p class="s">Over 100 customers a month from word of mouth, with no ads and no commission.</p>
 </article>
 <article>
 <strong>+200%</strong>
 <h3>Khaan International Clinic</h3>
 <p class="when">Feb – May 2018</p>
 <p class="s">Revenue up 200% in 3 months, with ad spend under 15% of revenue.</p>
-<details class="x"><summary>Details</summary><div class="body"><ul>
-<li>Brand representative at an international scientific conference of about 100 guests, with foreign experts and on-site service experience</li>
-<li>Employee of the Year 2019</li>
-</ul></div></details>
 </article>
 <article>
 <strong>+65%</strong>
 <h3>Dr. Nguyên Giáp Aesthetic Clinic</h3>
 <p class="when">May 2023 – Apr 2024</p>
 <p class="s">Revenue from marketing channels grew from VND 4B to over 6B a month in about 6 months.</p>
-<details class="x"><summary>Details</summary><div class="body"><ul>
-<li>Total marketing cost of VND 1.5B a month (ads, staff, production, KOLs), under 16% of total revenue</li>
-<li>12-person marketing team</li>
-</ul></div></details>
 </article>
 <article>
 <strong>0 → 2B</strong>
 <h3>Dr. Đắc Quang Aesthetic Clinic</h3>
 <p class="when">May 2024 – May 2025</p>
 <p class="s">A new clinic reached about VND 2B in monthly revenue within 6 months.</p>
-<details class="x"><summary>Details</summary><div class="body"><ul>
+</article>
+</div>
+<details class="x more-d"><summary>Details for each organization, seminar and team photos</summary><div class="body">
+<div class="more-g"><div><p class="grp"><b>Saigon Young Aesthetic Hospital</b></p><ul>
+<li>Ran the HCMC branch and its marketing, 14 staff in total</li>
+</ul></div>
+<div><p class="grp"><b>Khaan International Clinic</b></p><ul>
+<li>Brand representative at an international scientific conference of about 100 guests, with foreign experts and on-site service experience</li>
+<li>Employee of the Year 2019</li>
+</ul></div>
+<div><p class="grp"><b>Dr. Nguyên Giáp Aesthetic Clinic</b></p><ul>
+<li>Total marketing cost of VND 1.5B a month (ads, staff, production, KOLs), under 16% of total revenue</li>
+<li>12-person marketing team</li>
+</ul></div>
+<div><p class="grp"><b>Dr. Đắc Quang Aesthetic Clinic</b></p><ul>
 <li>Head of Marketing and Clinic Manager, 8-person team</li>
 <li>Built the personal brand of a surgeon with over 12,000 procedures in his career</li>
 <li>Standardized the journey from first ad to post-operative care</li>
-</ul></div></details>
-</article>
-</div>
+</ul></div></div>
 <div class="photos">
 <figure><div class="ph"><img alt="Launch seminar for a new technology" data-pos="hoi-thao.webp" decoding="async" height="506" loading="lazy" src="../hoi-thao.webp" width="900"/></div><figcaption>New technology launch seminar, Khaan International Clinic</figcaption></figure>
 <figure><div class="ph"><img alt="Activity with the marketing team" data-pos="doi-ngu.webp" decoding="async" height="506" loading="lazy" src="../doi-ngu.webp" width="900"/></div><figcaption>Activity with the team</figcaption></figure>
 </div>
-</div>
-</section>
-<!-- ============ HÀNH TRÌNH NGƯỜI BỆNH ============ -->
-<style>
-.jr{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.jr li{background:var(--card);border-top:6px solid var(--ac);padding:16px;display:flex;flex-direction:column;gap:6px}
-.jr li.pt{border-top-color:var(--med);background:var(--medsoft)}
-.jr .n{font-size:13px;font-weight:700;color:var(--mute)}
-.jr .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;background:var(--acf);color:#fff}
-.jr li.pt .tag{background:var(--medf);color:#fff}
-.jr h3{font-size:24px}
-.jr p{margin:0;font-size:14px;color:var(--mute)}
-.jr .m{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
-.jr .m strong{display:block;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:30px;line-height:1.05;color:var(--ac)}
-.jr li.pt .m strong{color:var(--med)}
-.jr-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
-.jr-legend>span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--acf)}
-.jr-legend>span.p::before{background:var(--med)}
-@media(max-width:1000px){.jr{grid-template-columns:1fr;gap:0;border-left:3px solid var(--line);margin-left:6px}.jr li{border-top:0;border-left:6px solid var(--ac);margin:0 0 10px -4.5px}.jr li.pt{border-left-color:var(--med)}.jr li{padding:12px 14px;gap:4px}.jr h3{font-size:22px}.jr .m{margin-top:4px;padding-top:6px}.jr .m strong{font-size:26px}}
-</style>
-<section class="band" id="nguoi-benh">
-<div class="wrap">
-<h2>The patient journey</h2>
-<p class="lead">The same person is both a customer and a patient, and that role shifts stage by stage. I set content, processes and metrics to fit the role at each stage.</p>
-<ol class="jr">
-<li><span class="n">Stage 1</span><span class="tag">Customer</span><h3>Research</h3><p>Comparing, looking for evidence and a doctor to trust.</p><div class="m">Educational content, treating-doctor brands, GEO</div></li>
-<li><span class="n">Stage 2</span><span class="tag">Customer</span><h3>Consult and book</h3><p>Needs fast, clear answers that fit the need.</p><div class="m"><strong>5 / 10 min</strong>Response in and out of office hours. Next-quarter bookings at Á Âu from ~25 to ~125.</div></li>
-<li class="pt"><span class="n">Stage 3</span><span class="tag">Patient</span><h3>Treatment</h3><p>Anxious and vulnerable. Content and the way we care must adapt.</p><div class="m">Written consent, clinical review, no identifying images</div></li>
-<li class="pt"><span class="n">Stage 4</span><span class="tag">Patient</span><h3>Recovery</h3><p>Needs follow-up, reassurance and timely guidance.</p><div class="m">Post-op and inpatient care SLAs across departments</div></li>
-<li><span class="n">Stage 5</span><span class="tag">Loyal customer</span><h3>Return and refer</h3><p>A good experience becomes a referral.</p><div class="m"><strong>100+</strong>Word-of-mouth customers a month, no commission (Saigon Young)</div></li>
-</ol>
-<div class="jr-legend"><span>Customer role</span><span class="p">Patient role</span></div>
-</div>
-</section>
-<!-- ============ CÁCH TÔI LÀM (3 TAB) ============ -->
-<style>
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
-.tabs button{font:inherit;font-weight:700;padding:10px 12px;min-height:52px;border:2px solid var(--ac);background:var(--card);color:var(--act);cursor:pointer;line-height:1.25;transition:background .15s,color .15s}
-.tabs button:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card))}
-.tabs button[aria-selected=true]{background:var(--acf);color:#fff}
-.tabs button[aria-selected=true]::after{content:"";display:block;width:10px;height:10px;margin:4px auto -2px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
-.tp{padding-top:24px}
-.tp>h3.pt-title{font-size:26px;margin-bottom:10px}
-html.js .tp>h3.pt-title{display:none}
-/* Tab Ngân sách: 3 hàng toàn chiều rộng (2 thẻ bằng nhau, chu trình 5 bước nằm ngang, công cụ) để hai bên luôn cân */
-.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.bx{background:var(--card);border:1px solid var(--line);padding:16px 20px}
-.bx h4{margin:0 0 6px;font:800 23px/1.1 "Barlow Condensed","BC fb",sans-serif}
-.bx p{margin:0}
-.ngs-tools{margin-top:26px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{border:1.5px solid var(--line);background:var(--card);padding:5px 12px;font-size:14px;font-weight:500}
-/* Chu trình ngân sách: các bước đánh số theo hàng dọc, nền sáng thay cho khối đen */
-.flw{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ac);padding:16px 20px 18px}
-.fl-h{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:f}
-.flow li{position:relative;padding:40px 0 0;font-weight:700;font-size:15.5px;line-height:1.35;counter-increment:f}
-.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;background:var(--acf);color:#fff;font:800 17px/1 "Barlow Condensed","BC fb",sans-serif}
-.flow li:not(:last-child)::after{content:"";position:absolute;left:36px;right:-4px;top:13px;border-top:2px solid var(--line)}
-.flow li small{display:block;margin-top:2px;font-weight:400;font-size:13.5px;color:var(--mute)}
-.fl-n{max-width:none;margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-.ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.ph3>div>h4{margin:0 0 4px;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:24px;padding:6px 12px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));border-top:3px solid var(--c)}
-.ph3 details.x>summary{font-size:15px}
-.ph3 details.x>summary small{display:block;font-weight:700;font-size:12px;color:var(--c)}
-.ph3 details.x .body{font-size:14px;color:var(--mute)}
-.ph3 details.x .body b{color:var(--ink)}
-.cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-/* Tuân thủ: cả 3 mục đều về người bệnh và dữ liệu sức khỏe, dùng xanh y tế */
-.cp>div{border-left:4px solid var(--med);background:var(--medsoft);padding:14px 16px}
-.cp h4{margin:0 0 6px;font-family:"Barlow Condensed","BC fb",sans-serif;font-size:24px;color:var(--med)}
-.cp p{margin:0;color:var(--mute);font-size:15px}
-@media(max-width:860px){.tabs{gap:6px}.tabs button{padding:8px 6px;font-size:14px}.mg,.ph3,.cp{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:0}.flow li{padding:0 0 14px 42px}.flow li:last-child{padding-bottom:0}.flow li:not(:last-child)::after{left:13px;right:auto;top:30px;bottom:2px;border-top:0;border-left:2px solid var(--line)}}
-.mcalc{margin:22px 0 26px;background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px 32px}
-.mc-h{grid-column:1/-1}
-.mc-t{font:800 clamp(24px,2.6vw,30px)/1.05 "Barlow Condensed","BC fb",sans-serif;text-transform:uppercase;margin:0 0 4px}
-.mc-s{margin:0;color:var(--mute);font-size:15px}
-.mc-i{display:grid;grid-template-columns:minmax(0,1fr) 96px 70px;align-items:center;gap:8px;margin-bottom:10px;font-size:14.5px}
-.mc-i input{font:inherit;font-size:16px;font-weight:600;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;text-align:right;font-variant-numeric:tabular-nums}
-.mc-i input:focus{outline:2px solid var(--ac);outline-offset:0}
-.mc-u{font-size:12.5px;color:var(--mute)}
-.mc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
-.mc-out>div{background:var(--soft);padding:12px 14px}
-.mc-out b{display:block;font:800 clamp(30px,3.4vw,40px)/1 "Barlow Condensed","BC fb",sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-bottom:4px}
-.mc-out .hl b{color:var(--act)}
-.mc-out span{font-size:13px;color:var(--mute)}
-.mc-n{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
-.mc-full{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;background:var(--card);border:2px solid var(--ac);color:var(--act);font-weight:700;text-decoration:none;text-align:center}
-.mc-full:hover{background:var(--acf);color:#fff}
-.mc-full i{font-style:normal}
-@media(max-width:760px){.mcalc{grid-template-columns:1fr}.mc-i{grid-template-columns:minmax(0,1fr) 86px 58px}}
-</style>
-<section class="band soft" id="cach-lam">
-<div class="wrap">
-<h2>How I work</h2>
-<p class="lead">Budget management, a 10-step restructuring process and compliance principles.</p>
-<a class="mlink" data-ev="methods_open" data-place="home" href="cach-lam/"><span><b>See 7 frameworks, 4 SOPs and 2 external projects</b>Each one shows where it ran and what happened there.</span><i aria-hidden="true">→</i></a>
-<div class="mcalc" id="tinh-nhanh">
-<div class="mc-h"><p class="mc-t">Quick estimate</p><p class="mc-s">Enter a revenue target to see the ad budget it needs and what each case costs.</p></div>
-<div class="mc-in">
-<label class="mc-i"><span class="mc-l">Monthly revenue target</span><input data-q="rev" inputmode="decimal" min="0" step="100" type="number" value="2000"/><span class="mc-u">VND M</span></label>
-<label class="mc-i"><span class="mc-l">Average case value</span><input data-q="bill" inputmode="decimal" min="0" step="1" type="number" value="40"/><span class="mc-u">VND M</span></label>
-<label class="mc-i"><span class="mc-l">Cost per quality number</span><input data-q="cpp" inputmode="decimal" min="0" step="50" type="number" value="800"/><span class="mc-u">VND k</span></label>
-</div>
-<div aria-live="polite" class="mc-out">
-<div class="hl"><b data-q-o="budget">0</b><span>Ad budget needed (VND M)</span></div>
-<div class="hl"><b data-q-o="cac">0</b><span>Cost per ad-sourced case</span></div>
-<div><b data-q-o="qphones">0</b><span>Quality numbers needed</span></div>
-<div><b data-q-o="book">0</b><span>Bookings needed</span></div>
-</div>
-<p class="mc-n">Uses sample rates: 70% of cases from ads, 25% of quality numbers book, 60% of bookings show up, 70% of check-ins close. Illustrative figures, not any organization’s data.</p>
-<a class="mc-full" data-ev="calculator_full" data-place="home" href="cong-cu/tinh-pheu/#day-du">Open the full tool: 6 funnel levels, cost per level, your own rates<i aria-hidden="true">→</i></a>
-</div>
-<div aria-label="How I work" class="tabs" role="tablist">
-<button aria-controls="tp1" aria-selected="true" id="tb1" role="tab" type="button">Budget</button>
-<button aria-controls="tp2" aria-selected="false" id="tb2" role="tab" type="button">10 steps</button>
-<button aria-controls="tp3" aria-selected="false" id="tb3" role="tab" type="button">Compliance</button>
-</div>
-<div aria-labelledby="tb1" class="tp" id="tp1" role="tabpanel">
-<h3 class="pt-title">Budget and ROI</h3>
-<div class="mg">
-<div class="bx"><h4>Budget by the numbers</h4>
-<p>I own revenue targets, approve budgets and report marketing P&amp;L to the board. Spend is allocated by CPL, CAC and actual appointments, not by gut feeling.</p></div>
-<div class="bx"><h4>Hands-on ad accounts</h4>
-<p>I set up, run and manage ad accounts myself, so I can hold teams and agencies accountable down to the numbers.</p></div>
-</div>
-<div class="flw">
-<p class="fl-h">Budget management cycle</p>
-<ol aria-label="Budget management cycle" class="flow">
-<li>Baseline<small>tracking, CRM</small></li>
-<li>Allocate<small>by CPL, CAC</small></li>
-<li>Test<small>creative, audiences</small></li>
-<li>Optimize daily<small>bids, audiences</small></li>
-<li>Report<small>bookings, revenue</small></li>
-</ol>
-<p class="fl-n">After each report, go back to step 2 and reallocate for the next period.</p>
-</div>
-<div class="ngs-tools"><p class="fl-h">Tools and platforms</p>
-<ul class="chips"><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>Zalo Ads</li><li>GA4</li><li>Meta Pixel</li><li>Meta CAPI</li><li>CRM</li><li>HIS</li><li>SEO &amp; GEO</li></ul>
-</div>
-</div>
-<div aria-labelledby="tb2" class="tp" id="tp2" role="tabpanel">
-<h3 class="pt-title">10-step process</h3>
-<p class="lead" style="margin-bottom:16px">Every organization goes through all 10 steps, at a depth that fits its state and scale. Tap a step for its content and output.</p>
-<div class="ph3">
-<div style="--c:var(--med)"><h4>Diagnose</h4>
-<details class="x"><summary><span><small>Step 1</small>Current-state audit</span></summary><div class="body"><p>Revenue, channels, funnel, costs and team.</p><p><b>Output:</b> baseline data, list of bottlenecks</p></div></details>
-<details class="x"><summary><span><small>Step 2</small>Market and customer research</span></summary><div class="body"><p>Competitors, insights, customer and patient profiles.</p><p><b>Output:</b> personas, competitive map</p></div></details>
-</div>
-<div style="--c:var(--ink)"><h4>Design</h4>
-<details class="x"><summary><span><small>Step 3</small>Positioning and service restructuring</span></summary><div class="body"><p>Differentiators, pricing and packages, compliant with healthcare advertising law.</p><p><b>Output:</b> new service portfolio</p></div></details>
-<details class="x"><summary><span><small>Step 4</small>Customer journey and funnel</span></summary><div class="body"><p>Touchpoints, drop-offs, and the customer or patient role at each stage.</p><p><b>Output:</b> journey map, conversion funnel</p></div></details>
-<details class="x"><summary><span><small>Step 5</small>Brand and content</span></summary><div class="body"><p>Organizational and physician branding, educational content, GEO and SEO.</p><p><b>Output:</b> messaging framework, content calendar</p></div></details>
-<details class="x"><summary><span><small>Step 6</small>Channel and budget planning</span></summary><div class="body"><p>Allocation by CPL, CAC and ROI.</p><p><b>Output:</b> media plan, budget scenarios</p></div></details>
-</div>
-<div style="--c:var(--act)"><h4>Operate</h4>
-<details class="x"><summary><span><small>Step 7</small>Cross-department SLAs</span></summary><div class="body"><p>Marketing, telesales, consultants, doctors and customer care; 5-minute lead response.</p><p><b>Output:</b> SLA set, handover procedures</p></div></details>
-<details class="x"><summary><span><small>Step 8</small>Data infrastructure</span></summary><div class="body"><p>CRM, ERP, HIS, tracking and dashboards.</p><p><b>Output:</b> KPI reporting system</p></div></details>
-<details class="x"><summary><span><small>Step 9</small>Team and risk management</span></summary><div class="body"><p>Structure, role KPIs and training; legal, clinical and crisis risk.</p><p><b>Output:</b> org chart, training framework</p></div></details>
-<details class="x"><summary><span><small>Step 10</small>Measure, optimize and scale</span></summary><div class="body"><p>Regular reporting, A/B tests, scaling spend once the funnel flows, plus retention and referrals.</p><p><b>Output:</b> quarterly growth plan</p></div></details>
-</div>
-</div>
-<a class="mlink" data-ev="methods_open" data-place="home_10step" href="cach-lam/chien-luoc/#tai-cau-truc"><span><b>Framework 01: 10-step restructuring on 4 layers</b>The 4-layer map, outputs per step and results at Á Âu, Đắc Quang and Sante.</span><i aria-hidden="true">→</i></a>
-</div>
-<div aria-labelledby="tb3" class="tp" id="tp3" role="tabpanel">
-<h3 class="pt-title">Compliance</h3>
-<p class="lead" style="margin-bottom:18px">Aligned with Vietnam's amended Advertising Law and Personal Data Protection Law, both in force since January 2026. Each area has its own approach, fitted to each client model.</p>
-<div class="cp">
-<div><h4>Patient images</h4><p>Before/after images are used only with written and message consent. Surgical livestreams show only the operative area, never the face, under the hospital's consent process.</p></div>
-<div><h4>Clinical review</h4><p>Medical content passes 4 rounds: the writer drafts, a doctor checks the clinical side, a manager checks direction, legal checks wording and images. A later fix that touches clinical content goes back to the doctor.</p></div>
-<div><h4>Customer data</h4><p>Role-based CRM access. Health information is handled as sensitive personal data.</p></div>
-</div>
-</div>
-</div>
-</section>
-<!-- ============ 5 CÔNG CỤ MIỄN PHÍ ============ -->
-<style>
-.tools5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
-.tools5 a{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
-.tools5 a:hover,.tools5 a:focus-visible{border-color:var(--ac);background:var(--soft)}
-.tools5 i{font:800 22px/1 "Barlow Condensed","BC fb",sans-serif;font-style:normal;color:var(--act)}
-.tools5 b{font-size:16px;line-height:1.3}
-.tools5 span.d{font-size:13.5px;line-height:1.45;color:var(--mute)}
-.tools5 span.go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--act)}
-#cong-cu{border-bottom:1px solid var(--line)}
-@media(max-width:1100px){.tools5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.tools5{grid-template-columns:1fr;gap:8px}.tools5 a{display:grid;grid-template-columns:44px 1fr;column-gap:10px;padding:12px 14px}.tools5 i{grid-row:1/3;align-self:center}.tools5 span.go{display:none}}
-</style>
-<section class="band" id="cong-cu">
-<div class="wrap">
-<h2>5 free tools</h2>
-<p class="lead">The sums I use when planning, turned into tools any team can run on its own numbers. They work in the browser, no sign-up.</p>
-<div class="tools5">
-<a data-ev="tool_open" data-place="home_tools" href="cong-cu/tinh-pheu/"><i aria-hidden="true">f(x)</i><b>Funnel calculator</b><span class="d">From a revenue target to the leads, bookings and budget you need.</span><span class="go">Open the tool →</span></a>
-<a data-ev="tool_open" data-place="home_tools" href="cong-cu/tran-chi-phi/"><i aria-hidden="true">max</i><b>Ad cost ceiling</b><span class="d">The most you can pay in ads for one lead.</span><span class="go">Open the tool →</span></a>
-<a data-ev="tool_open" data-place="home_tools" href="cong-cu/hoa-von/"><i aria-hidden="true">=0</i><b>Ad break-even for shops</b><span class="d">Break-even ROAS after platform fees, shipping and returns.</span><span class="go">Open the tool →</span></a>
-<a data-ev="tool_open" data-place="home_tools" href="cong-cu/tang-roi-khach/"><i aria-hidden="true">%</i><b>Funnel leak finder</b><span class="d">Which stage loses the most, and what a fix adds.</span><span class="go">Open the tool →</span></a>
-<a data-ev="tool_open" data-place="home_tools" href="cong-cu/cau-hoi-thu-thuat/"><i aria-hidden="true">?</i><b>Questions before a procedure</b><span class="d">A checklist for patients and families.</span><span class="go">Open the tool →</span></a>
-</div>
+</div></details>
 </div>
 </section>
 <!-- ============ NĂNG LỰC ============ -->
 <style>
-.capx{border:2px solid var(--ac);background:var(--card);padding:0 18px;margin-top:14px}
+details.capx{border:2px solid var(--ac);background:var(--card);padding:0 18px;margin-top:14px}
 .capx>summary{color:var(--act);font-size:17px}
 .capx[open]{padding-bottom:6px}
 .caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:6px}
@@ -845,11 +741,10 @@ html.js .tp>h3.pt-title{display:none}
 @media(max-width:860px){.caps{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.blocks{grid-template-columns:1fr}}
 @media(max-width:480px){.caps h3{font-size:21px}.caps p{font-size:14px}}
 </style>
-<section class="band" id="nang-luc">
+<section class="band soft" id="nang-luc">
 <div class="wrap">
 <h2>Capabilities</h2>
 <p class="lead">Systems, data, people, brand, AI in operations and a technology background.</p>
-<a class="mlink" data-ev="methods_open" data-place="capabilities" href="cach-lam/van-hanh/"><span><b>Operating procedures (SOPs)</b>A service journey with 5 control points, care cadence, intake routing, 4-round content review, 12-item handover.</span><i aria-hidden="true">→</i></a>
 <details class="x capx"><summary>See capabilities in detail</summary><div class="body">
 <div class="caps">
 <div><h3>Systems</h3><p>Cross-department SLAs, funnel processes, standardized services and promotions.</p></div>
@@ -880,200 +775,10 @@ html.js .tp>h3.pt-title{display:none}
 </ul></div></details>
 </div>
 </div>
+<a class="mlink" data-ev="methods_open" data-place="capabilities" href="cach-lam/van-hanh/"><span><b>Operating procedures (SOPs)</b>A service journey with 5 control points, care cadence, intake routing, 4-round content review, 12-item handover.</span><i aria-hidden="true">→</i></a>
 </div></details>
 </div>
 </section>
-<!-- ============ HÀNH TRÌNH SỰ NGHIỆP ============ -->
-<style>
-.lanes{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
-.lane{--c:var(--act);padding:20px;background:var(--card);border:1px solid var(--line)}
-.lane.side{--c:var(--blue);background:var(--side);border-color:transparent}
-.lane>h3{font-size:26px;color:var(--c)}
-.lane>p{margin:2px 0 14px;font-size:14px;color:var(--mute)}
-.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--c)}
-.tl>li{position:relative;padding:0 0 14px 20px}
-.tl>li:last-child{padding-bottom:0}
-.tl>li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;background:var(--card);border:3px solid var(--c);border-radius:50%}
-.tl .y{display:block;font-weight:700;color:var(--c);font-size:14px}
-.tl .t{display:block;font-size:16px;font-weight:700;line-height:1.35}
-.tl .o{display:block;color:var(--mute);font-size:14px}
-.tl .d{display:block;font-size:14px;margin-top:2px}
-.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;border-top:2px solid var(--ink);padding-top:18px}
-.edu h3{font-size:24px;margin-bottom:8px}
-.edu ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
-@media(max-width:860px){.lanes,.edu{grid-template-columns:1fr}}
-@media(max-width:600px){.tl .d{display:none}.tl>li{padding-bottom:10px}}
-/* Điện thoại: hiện 4 mốc gần nhất, phần còn lại mở bằng nút */
-.tl-more,.tl-more[hidden]{display:none!important}
-@media(max-width:600px){#hanh-trinh:not(.open) .lane:not(.side) .tl>li:nth-child(n+5),#hanh-trinh:not(.open) .lane.side .tl>li:nth-child(n+3),#hanh-trinh:not(.open) .edu{display:none}
-.tl-more:not([hidden]){display:flex!important;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:14px;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}}
-</style>
-<section class="band soft" id="hanh-trinh">
-<div class="wrap">
-<h2>Career</h2>
-<div class="lanes">
-<div class="lane"><h3>Core roles</h3><p>Full-time positions</p>
-<ol class="tl">
-<li><span class="y">2026 – present</span><span class="t">Independent marketing consultant</span><span class="o">Clinics and aesthetic institutes, Ho Chi Minh City</span></li>
-<li><span class="y">2026</span><span class="t">Head of Marketing</span><span class="o">Sante Hospital</span><span class="d">Medical marketing, doctor branding, dental launch for international patients.</span></li>
-<li><span class="y">2025 – 2026</span><span class="t">Head of Marketing</span><span class="o">Á Âu Hospital</span><span class="d">Restructured services, a 4-tier pricing funnel and the team after layoffs.</span></li>
-<li><span class="y">2024 – 2025</span><span class="t">Head of Marketing and Clinic Manager</span><span class="o">Dr. Đắc Quang Aesthetic Clinic</span><span class="d">Launched a new clinic and built the surgeon's personal brand.</span></li>
-<li><span class="y">2023 – 2024</span><span class="t">Head of Marketing</span><span class="o">Dr. Nguyên Giáp Aesthetic Clinic</span><span class="d">Managed a VND 1.5B monthly marketing budget and a 12-person team.</span></li>
-<li><span class="y">2022 – 2023</span><span class="t">Co-founding shareholder, Head of Marketing &amp; Channels</span><span class="o">Speclife Pharmaceuticals</span><span class="d">Built multichannel and marketplace distribution, 12-person team.</span></li>
-<li><span class="y">2020 – 2022</span><span class="t">Branch Manager and Marketing Operations Lead</span><span class="o">Saigon Young Aesthetic Hospital</span><span class="d">Ran the 14-person HCMC branch.</span></li>
-<li><span class="y">2018 – 2020</span><span class="t">Brand Marketing and Brand Ambassador</span><span class="o">Khaan International Clinic</span><span class="d">Employee of the Year 2019.</span></li>
-<li><span class="y">2016 – 2017</span><span class="t">Branding Marketing</span><span class="o">Maia-Maia Healthcare Services JSC</span></li>
-</ol>
-</div>
-<div class="lane side"><h3>Outside projects</h3><p>Outside core working hours</p>
-<ol class="tl">
-<li><span class="y">2025</span><span class="t">Personal TikTok channel</span><span class="o">Healthcare and aesthetics content test, now paused</span></li>
-<li><span class="y">2023 – 2025</span><span class="t">Non-executive shareholder</span><span class="o">Speclife Pharmaceuticals, exited</span></li>
-<li><span class="y">2020 – 2025</span><span class="t">Personal project CSup.vn</span><span class="o">Digital transformation, ERP, CRM. Closed</span></li>
-<li><span class="y">2019 – present</span><span class="t">Founder of two food pages</span><span class="o">One operator per page; I manage contracts with agencies and F&amp;B brands</span></li>
-<li><span class="y">2017 – 2018</span><span class="t">Technology product development</span><span class="o">Top 10 Startup Việt 2018</span></li>
-</ol>
-</div>
-</div>
-<div class="edu">
-<div><h3>Education</h3><ul>
-<li>Bachelor of Psychology (2025 – 2027), University of Social Sciences and Humanities, VNU-HCM</li>
-<li>Bachelor of Architecture (2011 – 2016), Hanoi Open University</li>
-</ul></div>
-<div><h3>Training</h3><ul>
-<li>Building In-House Staff Training Systems, Phạm Thu Thủy, MSc (2018)</li>
-<li>Leadership and Executive Management in the 4.0 Era, Dr. Alok Bharadwaj (2018)</li>
-<li>Emotional Intelligence, Dr. Lê Thẩm Dương (2017)</li>
-</ul></div>
-</div>
-<button aria-expanded="false" class="tl-more" data-ev="timeline_more" type="button">See full career and education</button>
-</div>
-</section>
-<script>(function(){var s=document.getElementById('hanh-trinh'),b=s.querySelector('.tl-more');b.addEventListener('click',function(){var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);b.hidden=o;});})();</script>
-<!-- ============ KÊNH TRUYỀN THÔNG CÁ NHÂN ============ -->
-<style>
-.chn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
-.chn>div{background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:4px}
-.chn small{font-size:13px;color:var(--mute)}
-.chn h3{font-size:24px}
-.chn .n{font-family:"Barlow Condensed","BC fb",sans-serif;font-size:30px;line-height:1;color:var(--ac)}
-.chn .n em{font-style:normal}
-.mlink{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 22px;padding:16px 20px;background:var(--card);border:1.5px solid var(--ac);text-decoration:none;color:var(--ink);transition:background .2s}
-.mlink b{display:block;font-size:17px;color:var(--act)}
-.mlink span span{font-size:14.5px;color:var(--mute)}
-.mlink i{font-style:normal;font-size:24px;color:var(--ac)}
-.mlink:hover{background:var(--soft)}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
-.pills a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s}
-.pills a:hover,.pills a:focus-visible{border-color:var(--ac);color:var(--ac)}
-@media(max-width:760px){.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*max(5vw,16px)) 18px;padding:0 max(5vw,16px)}.pills::-webkit-scrollbar{display:none}.pills a{flex:none}}
-.case{scroll-margin-top:12px}
-.body li{margin:0 0 9px;line-height:1.6}.body li:last-child{margin-bottom:0}
-.body li b{font-weight:700;color:var(--ink)}
-.dn{list-style:none;margin:14px 0 0;padding:0;font-size:13px;line-height:1.55;color:var(--mute)}
-.dn li{position:relative;padding-left:14px;margin:0 0 4px}
-.dn li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:1px;background:currentColor}
-@media(min-width:761px){#kenh .ch{align-items:start}#kenh .ch>.ph{aspect-ratio:4/3;min-height:0;width:100%;position:sticky;top:76px}}
-.grp{margin:4px 0 6px}.grp+ul{margin-top:0}.body ul+.grp{margin-top:14px}
-.chn p{margin:0;font-size:14px;color:var(--mute)}
-.chn a{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
-.adv{margin:16px 0 0;font-size:14px;color:var(--mute);max-width:none}
-@media(max-width:760px){.chn{grid-template-columns:1fr;gap:10px}.chn p{display:none}.chn>div{display:block;padding:12px 14px}.chn .n{display:block;margin:4px 0 2px;font-size:26px}.chn a{display:inline-block;padding-top:6px}}
-</style>
-<section class="band" id="kenh">
-<div class="wrap">
-<h2>Personal media channels</h2>
-<p class="lead">Over 2.4M followers across two food pages I founded in 2019, demonstrating the ability to build and run million-scale content channels. Each page has one operator; I manage contracts with agencies and F&amp;B brands myself.</p>
-<div class="chn">
-<div><small>Facebook · since 2019</small><h3>Ăn đi ngại chi</h3><span class="n">~1.5M <em>followers</em></span><p>About 30 projects a year with Grab, Golden Gate, Tocotoco.</p><a href="https://www.facebook.com/andingaichi/" rel="noopener" target="_blank">View page</a></div>
-<div><small>Facebook · since 2019</small><h3>Đói quá không chịu nổi</h3><span class="n">993K <em>followers</em></span><p>Over 20 projects a year with Grab, Golden Gate, Tocotoco, Cái Lò Nướng.</p><a href="https://www.facebook.com/doiquakhongchiunoi/" rel="noopener" target="_blank">View page</a></div>
-<div><small>TikTok · 2025 test, paused</small><h3>Trần Xuân Hiếu</h3><span class="n">3M+ <em>views</em></span><p>Healthcare and aesthetics. Organic views on the top video, no paid ads.</p><a href="https://www.tiktok.com/@tranxuanhieu.1993" rel="noopener" target="_blank">View channel</a></div>
-</div>
-<p class="adv">Communications strategy advisor to the Office of the Criminal Investigation Police Agency, Thái Nguyên Province.</p>
-</div>
-</section>
-<section class="band soft" id="nhan-viec">
-<div class="wrap">
-<h2>Every organization has a different short stave</h2>
-<p class="lead">A barrel only holds water up to its shortest stave. Some organizations only lack measurement, some only lack an intake process, some need the whole funnel rebuilt. I diagnose to find the shortest stave, fix it within the scope you need, then show which stave to raise next.</p>
-<div class="brl-f">
-<svg aria-label="Thùng nước gỗ: nước chỉ đầy tới thanh gỗ ngắn nhất" class="brl" role="img" viewbox="0 0 520 370" xmlns="http://www.w3.org/2000/svg">
-<polygon class="w" points="70.0,330.0 450.0,330.0 460.0,185.0 60.0,185.0"></polygon>
-<line class="wl" x1="60.0" x2="460.0" y1="185.0" y2="185.0"></line>
-<polygon class="s" points="70.0,330.0 117.5,330.0 103.7,63.2 51.6,63.2"></polygon>
-<text class="tx" dominant-baseline="middle" transform="rotate(90 85.7 75.2)" x="85.7" y="75.2"><tspan>Services, price</tspan></text>
-<polygon class="s" points="117.5,330.0 165.0,330.0 156.6,86.4 104.9,86.4"></polygon>
-<text class="tx" dominant-baseline="middle" transform="rotate(90 136.0 98.4)" x="136.0" y="98.4"><tspan>Doctor brand</tspan></text>
-<polygon class="s" points="165.0,330.0 212.5,330.0 207.7,48.7 155.3,48.7"></polygon>
-<text class="tx" dominant-baseline="middle" transform="rotate(90 185.1 60.7)" x="185.1" y="60.7"><tspan>Content</tspan></text>
-<polygon class="s lo" points="212.5,330.0 260.0,330.0 260.0,185.0 210.0,185.0"></polygon>
-<text class="brl-t" text-anchor="middle" x="235.6" y="356.0"><tspan>Measurement · shortest stave</tspan></text>
-<polygon class="s" points="260.0,330.0 307.5,330.0 311.9,74.8 260.0,74.8"></polygon>
-<text class="tx" dominant-baseline="middle" transform="rotate(90 284.9 86.8)" x="284.9" y="86.8"><tspan>Channels, budget</tspan></text>
-<polygon class="s" points="307.5,330.0 355.0,330.0 363.0,98.0 311.5,98.0"></polygon>
-<text class="tx" dominant-baseline="middle" transform="rotate(90 334.2 110.0)" x="334.2" y="110.0"><tspan>Intake, SLAs</tspan></text>
-<polygon class="s" points="355.0,330.0 402.5,330.0 416.5,60.3 364.3,60.3"></polygon>
-<text class="tx" dominant-baseline="middle" transform="rotate(90 384.6 72.3)" x="384.6" y="72.3"><tspan>Data, CRM</tspan></text>
-<polygon class="s" points="402.5,330.0 450.0,330.0 467.2,80.6 415.4,80.6"></polygon>
-<text class="tx" dominant-baseline="middle" transform="rotate(90 433.8 92.6)" x="433.8" y="92.6"><tspan>Aftercare</tspan></text>
-<line class="hp" x1="64.2" x2="455.8" y1="303.9" y2="303.9"></line>
-<line class="hp" x1="60.6" x2="459.4" y1="251.7" y2="251.7"></line>
-<path class="sp" d="M204.0,185.0 Q235.0,169.0 266.0,185.0"></path>
-<path class="dr" d="M227.0,195.0 q4,6 0,9 q-4,-3 0,-9z"></path>
-<path class="dr" d="M241.0,213.0 q4,6 0,9 q-4,-3 0,-9z"></path>
-<path class="dr" d="M231.0,233.0 q4,6 0,9 q-4,-3 0,-9z"></path>
-<line class="gl" x1="40.0" x2="480.0" y1="330" y2="330"></line>
-</svg>
-<div class="brl-ch"><span>Services, price</span><span>Doctor brand</span><span>Content</span><span class="lo">Measurement</span><span>Channels, budget</span><span>Intake, SLAs</span><span>Data, CRM</span><span>Aftercare</span></div>
-</div>
-<h3 class="pb-h">Problems I usually meet</h3>
-<ul class="pb"><li><p class="pb-q">Ads run steadily but online enquiries never turn into visits</p><p class="pb-s"><span class="pb-k">Short stave</span> Services, price · Funnel</p><p class="pb-d">Fragmented services, CPL around VND 2.7M, only about 25 bookings in the pipeline. I repackaged the services and split the price funnel into 4 tiers before touching the budget.</p><p class="pb-r">CPL −52% · pipeline bookings 25 → 125</p><a class="pb-a" href="#case-a-au">See the Á Âu Hospital case ↑</a></li><li><p class="pb-q">Revenue rests on one senior expert’s name</p><p class="pb-s"><span class="pb-k">Short stave</span> Doctor brand</p><p class="pb-d">Patients knew the senior advisor but not the doctors who treat them. I built recognition for the treating doctors alongside the advisor’s role.</p><p class="pb-r">Visits per doctor per day 3 → 6–8</p><a class="pb-a" href="#case-sante">See the Sante Hospital case ↑</a></li><li><p class="pb-q">One sales channel, and ads keep getting more expensive</p><p class="pb-s"><span class="pb-k">Short stave</span> Channels, budget</p><p class="pb-d">Facebook was the only ad channel, with few SKUs and no marketplace presence. I tiered the range and opened new channels within each platform’s rules.</p><p class="pb-r">Marketing cost under 5% of revenue</p><a class="pb-a" href="#case-speclife">See the Speclife case ↑</a></li></ul>
-<ol class="scope">
-<li><b>Fix one stave</b>One clear bottleneck. Uses the current team and budget, no new structure.</li>
-<li><b>Raise one area</b>A few linked staves, such as funnel and intake. Process first, people later.</li>
-<li><b>Rebuild the barrel</b>The 10-step restructuring, as Head of Marketing or long-term advisor.</li>
-</ol>
-<p class="note">If you need one stave, I fix one stave, with a next step sized to what you can carry.</p>
-</div>
-</section>
-<style>
-#nhan-viec .wrap{text-align:center}
-#nhan-viec .lead,#nhan-viec .note{max-width:720px;margin-left:auto;margin-right:auto}
-.brl-f{max-width:520px;margin:26px auto 4px}
-svg.brl{display:block;width:100%;height:auto;font-family:inherit}
-svg.brl .w{fill:var(--med);fill-opacity:.2}
-svg.brl .wl{stroke:var(--med);stroke-width:2;stroke-dasharray:6 5}
-svg.brl .s{fill:var(--card);fill-opacity:.4;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
-svg.brl .s.lo{fill:var(--acf);fill-opacity:1;stroke:var(--acf)}
-svg.brl .tx{font-size:12.5px;font-weight:600;fill:var(--ink)}
-svg.brl .brl-t{font-size:15px;font-weight:700;fill:var(--act)}
-svg.brl .hp{stroke:var(--ink);stroke-width:7;stroke-linecap:round;opacity:.85}
-svg.brl .gl{stroke:var(--ink);stroke-width:3}
-svg.brl .sp{fill:var(--med);fill-opacity:.55;stroke:var(--med);stroke-width:2}
-svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
-.brl-ch{display:none;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
-.brl-ch>span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--mute)}
-.brl-ch>span.lo{border-color:var(--acf);background:var(--acf);color:#fff;font-weight:700}
-.scope{list-style:none;margin:26px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:c}
-.scope li{counter-increment:c;background:var(--card);padding:18px;text-align:center;font-size:14.5px;color:var(--mute);line-height:1.45}
-.scope li::before{content:counter(c);display:block;font:800 30px/1 "Barlow Condensed","BC fb",sans-serif;color:var(--act);margin-bottom:6px}
-.scope li b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:4px}
-#nhan-viec .note{margin-top:18px}
-@media(max-width:600px){svg.brl .tx{display:none}.brl-ch{display:flex}.scope{grid-template-columns:1fr}}
-.pb-h{margin:34px 0 0;font-size:clamp(22px,2.4vw,28px)}
-.pb{list-style:none;margin:16px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
-.pb li{background:var(--card);padding:18px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--acf)}
-.pb p{margin:0}
-.pb-q{font-weight:700;font-size:16.5px;line-height:1.35}
-.pb-s{font-size:13px;color:var(--mute)}
-.pb-k{display:inline-block;background:var(--acf);color:#fff;font-weight:700;padding:1px 7px;margin-right:4px}
-.pb-d{font-size:14.5px;line-height:1.5;color:var(--mute)}
-.pb-r{font-weight:700;color:var(--act);font-size:15px;margin-top:auto}
-.pb-a{font-size:13.5px;font-weight:600}
-.pb-r span span{white-space:nowrap}
-#nhan-viec .scope{margin-top:30px}
-@media(max-width:860px){.pb{grid-template-columns:1fr}}
-</style>
 <!-- ============ CÂU HỎI THƯỜNG GẶP (build tự sinh FAQPage từ h2.tl-h + details.x) ============ -->
 <style>
 #hoi-dap .wrap{max-width:860px}
@@ -1088,8 +793,6 @@ svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
 <details class="x"><summary>What does Tran Xuan Hieu (txhieu.com) do?</summary><div class="body"><p>I am a head of marketing for healthcare and aesthetics, with 10 years at aesthetic hospitals, private clinics and a cosmeceutical company, and an independent marketing advisor since 09/2026. I have led teams of up to 20 and run ad budgets of VND 2.2B a month myself, owning everything from services and conversion funnels to revenue reporting.</p></div></details>
 <details class="x"><summary>Is Tran Xuan Hieu a doctor?</summary><div class="body"><p><b>No.</b> I work in marketing; I do not practise medicine or give treatment advice. Doctors, aesthetic clinics or companies under the name Tran Xuan Hieu are different people. My official site is txhieu.com.</p></div></details>
 <details class="x"><summary>How did Á Âu Hospital’s monthly revenue go from VND 1.8B to 9.1B in 4 months?</summary><div class="body"><p>I fixed the services and funnel first and the budget second: a 4-tier price funnel by stage of ageing and clinical assessment, repackaged services, a 5-minute response commitment across departments, and a team grown from 11 to 20, mostly in content and telesales. From 06 to 10/2025: CPL −52%, pipeline bookings for the next quarter 25 → 125.</p><p><a href="#case-a-au">See the Á Âu Hospital case ↑</a></p></div></details>
-<details class="x"><summary>What levels of marketing consulting do you offer clinics?</summary><div class="body"><p>Three levels, on the barrel rule that water only fills to the shortest stave. <b>Fix one stave:</b> one clear bottleneck, with the current team and budget. <b>Raise one area:</b> a few linked staves such as funnel and intake, process first, people later. <b>Rebuild the barrel:</b> the 10-step restructuring, as Head of Marketing or long-term advisor.</p></div></details>
-<details class="x"><summary>How do I use the clinic conversion funnel calculator?</summary><div class="body"><p>Enter a revenue target (or a budget), the average case value and the conversion rate at each step. The tool works out what you need at 6 steps: messages, quality messages, phone numbers, quality numbers, bookings and arrivals, with the cost per unit at each step. Free, no sign-up, and nothing you enter is stored.</p><p><a data-ev="tool_open" data-place="faq" href="cong-cu/tinh-pheu/">Open the funnel calculator →</a></p></div></details>
 <details class="x"><summary>How can I contact Tran Xuan Hieu?</summary><div class="body"><p>I am open to long-term, full-time marketing leadership roles and to consulting for hospitals, clinics and private healthcare groups. You can download my CV, use the contact form, email txhieu23@gmail.com or message me on Zalo at 0936 323 699.</p><p><a href="#lien-he">Go to contact ↓</a></p></div></details>
 </div>
 </section>
@@ -1098,28 +801,28 @@ svg.brl .dr{fill:#cfe6f6;stroke:var(--med);stroke-width:1.2}
 /* Hai tông nhạt: nền xanh y tế nhạt, thẻ trắng; nhấn bằng chữ xanh và nút cam */
 .contact{background:var(--medsoft);color:var(--ink);border-top:3px solid var(--med)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
-.contact h2{color:var(--ink);font-size:clamp(38px,5.5vw,60px)}
+.contact h2{color:var(--ink);font-size:clamp(36px,4.4vw,56px)}
 .contact p{font-size:18px;margin:0}
 .contact p.refn{font-size:14px;color:var(--mute);margin-top:12px}
 .acts{display:grid;gap:12px}
-.acts .btn{justify-content:center;flex-direction:column;gap:2px;min-height:58px;padding-block:8px;color:var(--ink);border:1px solid var(--line);background:var(--card);font-size:16px;text-align:center}
+.acts .btn{justify-content:center;flex-direction:column;gap:0;min-height:54px;padding-block:6px;color:var(--ink);border:1px solid var(--line);background:var(--card);font-size:16px;text-align:center}
 .acts .btn>span:last-child{font-weight:600;color:var(--med);overflow-wrap:anywhere;white-space:normal}
 .acts .btn:hover{border-color:var(--med)}
 .acts .btn.pri{background:var(--acf);border:2px solid var(--ac);color:#fff}
 .acts .btn.pri:hover{border-color:var(--ac);filter:brightness(1.06)}
 .duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
-.duo2 .btn{justify-content:center;min-height:58px}
+.duo2 .btn{justify-content:center;min-height:54px}
 .acts .btn.wh{background:var(--card);border:2px solid var(--ac);color:var(--act)}
 .acts .btn.wh:hover{background:var(--acf);color:#fff}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="lien-he">
 <div class="wrap">
-<div><h2>Contact</h2><p>Open to conversations about long-term Head of Marketing roles or strategic advisory for private hospitals, clinics and healthcare groups.</p><p class="refn">References available upon request.</p><p class="refn">Internal figures, source documents and process details are shared in person, at a meeting or interview.</p></div>
+<div><h2>Contact</h2><p>I am open to a long-term, full-time Head of Marketing role at a private hospital, aesthetic or general.</p><p class="refn">I also take on strategic advisory work where it fits.</p><p class="refn">References available upon request.</p><p class="refn">Internal figures, source documents and process details are shared in person, at a meeting or interview.</p></div>
 <div class="acts">
 <div class="duo2">
 <a class="btn pri" data-ev="cv_download" data-place="contact" href="../CV-Tran-Xuan-Hieu-EN.pdf" rel="noopener" target="_blank">Download CV (PDF)</a>
-<a class="btn wh js-form" data-ev="contact_form_open" data-place="contact" href="mailto:txhieu23@gmail.com?subject=Partnership%20inquiry" rel="noopener" target="_blank">Get in touch</a>
+<a class="btn wh js-form" data-ev="contact_form_open" data-place="contact" href="mailto:txhieu23@gmail.com?subject=Discuss%20a%20role" rel="noopener" target="_blank">Discuss a role</a>
 </div>
 <a class="btn" data-ev="contact_call" href="tel:+84936323699"><span>Call</span><span>0936 323 699</span></a>
 <a class="btn" data-ev="contact_zalo" href="https://zalo.me/0936323699" rel="noopener" target="_blank"><span>Message on Zalo</span><span>0936 323 699</span></a>
@@ -1207,24 +910,6 @@ document.querySelectorAll('details.x').forEach(d=>d.addEventListener('toggle',()
 
 /* Ngôn ngữ */
 
-/* Tab "Cách tôi làm" (không có JavaScript thì hiện cả 3 phần) */
-const tabs=[...document.querySelectorAll('[role=tab]')];
-const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(t);track('tab_view',{tab:t.id})});t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n);n.focus()}})});
-show(tabs[0]);
-
-
-
-/* Tính thử nhanh trên trang chủ: cùng công thức với bản đầy đủ, dùng tỷ lệ mẫu */
-const mc=$('tinh-nhanh');if(mc){const en=document.documentElement.lang==='en',nf=(v,d=0)=>v.toLocaleString(en?'en-US':'vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
-const full=mc.querySelector('.mc-full'),base=full.getAttribute('href').split('#')[0];
-const mrun=()=>{const g=k=>Math.max(0,parseFloat(mc.querySelector('[data-q='+k+']').value)||0);const rev=g('rev'),bill=Math.max(g('bill'),.01),cpp=g('cpp');
-const cases=Math.ceil(rev/bill),acases=Math.ceil(cases*.7),checkin=Math.ceil(acases/.7),book=Math.ceil(checkin/.6),qphones=Math.ceil(book/.25),budget=qphones*cpp/1000,cac=acases?budget*1e6/acases:0;
-const o={budget:nf(Math.round(budget)),cac:cac<=0?'–':cac<1e6?(en?'VND '+nf(Math.round(cac/1e3))+'k':nf(Math.round(cac/1e3))+' ngàn'):(en?'VND '+nf(cac/1e6,1)+'M':nf(cac/1e6,1)+' triệu'),qphones:nf(qphones),book:nf(book)};
-for(const k in o)mc.querySelector('[data-q-o='+k+']').textContent=o[k];
-full.href=base+'?rev='+rev+'&bill='+g('bill')+'&cpp='+cpp+'#day-du'};
-mc.addEventListener('input',mrun);mrun();let mt;mc.addEventListener('change',()=>{clearTimeout(mt);mt=setTimeout(()=>track('calculator_use',{tool:'quick',place:'home'}),400)})}
-
 /* Menu ẩn khi cuộn xuống, hiện khi cuộn lên; cụm liên hệ hiện khi cuộn xuống */
 const nav=$('nav'),dock=$('dock'),hero=$('top');
 const setNavH=()=>{if(!nav.classList.contains('compact'))document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px')};setNavH();addEventListener('resize',setNavH,{passive:true});if(window.ResizeObserver)new ResizeObserver(setNavH).observe(nav);
@@ -1232,7 +917,6 @@ let lastY=scrollY,dir='up',contactSeen=false;
 const updDock=()=>{const on=dir==='down'&&scrollY>hero.offsetHeight*.6&&!contactSeen;dock.classList.toggle('show',on);dock.setAttribute('aria-hidden',String(!on));dock.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1)};
 new IntersectionObserver(es=>{contactSeen=es[0].isIntersecting;updDock()}).observe($('lien-he'));
 addEventListener('scroll',()=>{const y=scrollY;if(y>lastY+6&&y>120){dir='down'}else if(y<lastY-6||y<=120){dir='up'}nav.classList.toggle('compact',y>120);lastY=y;updDock()},{passive:true});
-
 
 /* Ảnh: đặt file cùng tên cạnh index.html thì ảnh tự hiện */
 const pos={};
