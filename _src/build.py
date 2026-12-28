@@ -511,7 +511,10 @@ def build(lang, page='home'):
 
     if lang == 'en':
         for a in soup.select('a.js-form'):
-            a['href'] = 'mailto:txhieu23@gmail.com?subject=Partnership%20inquiry'
+            # data-subj-en: tiêu đề thư riêng cho bản EN; không có thì dùng tiêu đề chung
+            a['href'] = 'mailto:txhieu23@gmail.com?subject=' + a.get('data-subj-en', 'Partnership%20inquiry')
+    for a in soup.select('a[data-subj-en]'):
+        del a['data-subj-en']
     html = str(soup)
     # 8. Bỏ CSS và JS chỉ dùng cho chế độ song ngữ
     html = html.replace('html:not([data-lang=en]) .en,html[data-lang=en] .vi{display:none!important}\n', '')
