@@ -1,7 +1,9 @@
-:root{color-scheme:light dark;--medf:#0b6fb3;--acf:#d4380f;--bg:#f5f4f2;--card:#fff;--soft:#ecebe7;--ink:#141110;--mute:#57514e;--ac:#e63e12;--act:#c8340d;--blue:#0a5cff;--med:#0b6fb3;--medsoft:#e6f1f9;--side:#eef3ff;--line:#e0dcd7;--dark:#16110f}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14110f;--card:#1e1a17;--soft:#241f1c;--ink:#f1ebe7;--mute:#b6aca6;--ac:#ff5a2e;--act:#ff7f59;--blue:#7aa6ff;--med:#4fb0ec;--medsoft:#132634;--side:#161f30;--line:#352d29;--dark:#0d0a09}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#14110f;--card:#1e1a17;--soft:#241f1c;--ink:#f1ebe7;--mute:#b6aca6;--ac:#ff5a2e;--act:#ff7f59;--blue:#7aa6ff;--med:#4fb0ec;--medsoft:#132634;--side:#161f30;--line:#352d29;--dark:#0d0a09}
+:root{color-scheme:light dark;--medf:#2b5a7e;--acf:#b93f12;--bg:#faf7f1;--card:#fff;--soft:#f1ebe0;--ink:#231812;--mute:#5f5248;--ac:#cf4512;--act:#a83a10;--blue:#2b5a7e;--med:#2b5a7e;--medsoft:#e8eef1;--medd:#22384f;--onmed:#fff;--am:#85560a;--amsoft:#f6ecd9;--nau:#5a3820;--side:#f6efe4;--line:#e3dacb;--dark:#2a1c15}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17110d;--card:#211812;--soft:#281d16;--ink:#f6ece2;--mute:#c4b3a4;--ac:#ff7a45;--act:#ff9466;--blue:#86aecf;--med:#86aecf;--medsoft:#1c2831;--medd:#c9dbe8;--onmed:#231812;--am:#e0ac5a;--amsoft:#35281a;--nau:#f0dcc0;--side:#30241b;--line:#3c2e25;--dark:#110c09}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17110d;--card:#211812;--soft:#281d16;--ink:#f6ece2;--mute:#c4b3a4;--ac:#ff7a45;--act:#ff9466;--blue:#86aecf;--med:#86aecf;--medsoft:#1c2831;--medd:#c9dbe8;--onmed:#231812;--am:#e0ac5a;--amsoft:#35281a;--nau:#f0dcc0;--side:#30241b;--line:#3c2e25;--dark:#110c09}
 :root[data-theme=light]{color-scheme:light}
+/* Xanh chàm dành cho y khoa, người bệnh, bước đạt. Các khối dưới đây dùng nâu vàng thay cho xanh */
+.contact,.dock,.tldr,.ladder,.bar4,.evo,.asug,.doors{--med:var(--am);--medf:#85560a;--medsoft:var(--amsoft)}
 html:not([data-lang=en]) .en,html[data-lang=en] .vi{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -45,7 +47,7 @@ strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-
 .mlink:hover{background:var(--soft)}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
 .pills a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s}
-.pills a:hover,.pills a:focus-visible{border-color:var(--ac);color:var(--ac)}
+.pills a:hover,.pills a:focus-visible{border-color:var(--ac);color:var(--act)}
 @media(max-width:760px){.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*max(5vw,16px)) 18px;padding:0 max(5vw,16px)}.pills::-webkit-scrollbar{display:none}.pills a{flex:none}}
 .case{scroll-margin-top:12px}
 .body li{margin:0 0 9px;line-height:1.6}.body li:last-child{margin-bottom:0}

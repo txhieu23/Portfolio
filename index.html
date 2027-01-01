@@ -27,7 +27,7 @@ Form : https://forms.gle/jFQw4egJKCL6aruP7
  "@type": "ProfilePage",
  "url": "https://txhieu.com/",
  "inLanguage": "vi",
- "dateModified": "2026-12-28T00:00:00+07:00",
+ "dateModified": "2027-01-01T00:00:00+07:00",
  "name": "Trần Xuân Hiếu · Trưởng phòng Marketing y tế và thẩm mỹ",
  "mainEntity": {
   "@type": "Person",
@@ -143,7 +143,7 @@ Form : https://forms.gle/jFQw4egJKCL6aruP7
 <link href="favicon-96.png" rel="icon" sizes="96x96" type="image/png"/>
 <link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="apple-touch-icon.png" rel="apple-touch-icon"/>
-<meta content="#e63e12" name="theme-color"/>
+<meta content="#b93f12" name="theme-color"/>
 <link as="font" crossorigin="" href="fonts/bc-800-latin.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="fonts/bc-800-vietnamese.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="fonts/bvp-400-latin.woff2" rel="preload" type="font/woff2"/>
@@ -168,10 +168,12 @@ Form : https://forms.gle/jFQw4egJKCL6aruP7
 @font-face{font-family:'BC fb';src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Neue Bold'),local('Roboto Bold');font-weight:500 900;size-adjust:67.5%;ascent-override:148.1%;descent-override:29.6%;line-gap-override:0%}
 @font-face{font-family:'BVP fb';src:local('Arial'),local('ArialMT'),local('Helvetica Neue'),local('Roboto');font-weight:300 600;size-adjust:109%;ascent-override:91.7%;descent-override:24.8%;line-gap-override:0%}
 @font-face{font-family:'BVP fb';src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Neue Bold'),local('Roboto Bold');font-weight:601 900;size-adjust:104.7%;ascent-override:95.5%;descent-override:25.8%;line-gap-override:0%}
-:root{color-scheme:light dark;--medf:#0b6fb3;--acf:#d4380f;--bg:#f5f4f2;--card:#fff;--soft:#ecebe7;--ink:#141110;--mute:#57514e;--ac:#e63e12;--act:#c8340d;--blue:#0a5cff;--med:#0b6fb3;--medsoft:#e6f1f9;--side:#eef3ff;--line:#e0dcd7;--dark:#16110f}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14110f;--card:#1e1a17;--soft:#241f1c;--ink:#f1ebe7;--mute:#b6aca6;--ac:#ff5a2e;--act:#ff7f59;--blue:#7aa6ff;--med:#4fb0ec;--medsoft:#132634;--side:#161f30;--line:#352d29;--dark:#0d0a09}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#14110f;--card:#1e1a17;--soft:#241f1c;--ink:#f1ebe7;--mute:#b6aca6;--ac:#ff5a2e;--act:#ff7f59;--blue:#7aa6ff;--med:#4fb0ec;--medsoft:#132634;--side:#161f30;--line:#352d29;--dark:#0d0a09}
+:root{color-scheme:light dark;--medf:#2b5a7e;--acf:#b93f12;--bg:#faf7f1;--card:#fff;--soft:#f1ebe0;--ink:#231812;--mute:#5f5248;--ac:#cf4512;--act:#a83a10;--blue:#2b5a7e;--med:#2b5a7e;--medsoft:#e8eef1;--medd:#22384f;--onmed:#fff;--am:#85560a;--amsoft:#f6ecd9;--nau:#5a3820;--side:#f6efe4;--line:#e3dacb;--dark:#2a1c15}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17110d;--card:#211812;--soft:#281d16;--ink:#f6ece2;--mute:#c4b3a4;--ac:#ff7a45;--act:#ff9466;--blue:#86aecf;--med:#86aecf;--medsoft:#1c2831;--medd:#c9dbe8;--onmed:#231812;--am:#e0ac5a;--amsoft:#35281a;--nau:#f0dcc0;--side:#30241b;--line:#3c2e25;--dark:#110c09}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17110d;--card:#211812;--soft:#281d16;--ink:#f6ece2;--mute:#c4b3a4;--ac:#ff7a45;--act:#ff9466;--blue:#86aecf;--med:#86aecf;--medsoft:#1c2831;--medd:#c9dbe8;--onmed:#231812;--am:#e0ac5a;--amsoft:#35281a;--nau:#f0dcc0;--side:#30241b;--line:#3c2e25;--dark:#110c09}
 :root[data-theme=light]{color-scheme:light}
+/* Xanh chàm dành cho y khoa, người bệnh, bước đạt. Các khối dưới đây dùng nâu vàng thay cho xanh */
+.contact,.dock,.tldr,.ladder,.bar4,.evo,.asug,.doors{--med:var(--am);--medf:#85560a;--medsoft:var(--amsoft)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{padding-top:var(--navh,64px);margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","BVP fb",system-ui,sans-serif;overflow-x:clip}
@@ -214,7 +216,7 @@ strong,b,em,td,th,input,.track,.figs,[data-o],[data-c],[data-p],[data-q-o]{font-
 .mlink:hover{background:var(--soft)}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
 .pills a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s}
-.pills a:hover,.pills a:focus-visible{border-color:var(--ac);color:var(--ac)}
+.pills a:hover,.pills a:focus-visible{border-color:var(--ac);color:var(--act)}
 @media(max-width:760px){.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*max(5vw,16px)) 18px;padding:0 max(5vw,16px)}.pills::-webkit-scrollbar{display:none}.pills a{flex:none}}
 .case{scroll-margin-top:12px}
 .body li{margin:0 0 9px;line-height:1.6}.body li:last-child{margin-bottom:0}
@@ -306,7 +308,7 @@ nav .links .mm-p a{white-space:normal}
 .tk1 b,.tk1 small{max-width:22%}
 .tk2{top:8%;border-top:2px dashed var(--mute)}
 .tk2 b,.tk2 small{opacity:clamp(0,calc((var(--p) - .82)*6),1)}
-.hst-c{position:absolute;left:6%;bottom:-18px;z-index:4;margin:0;padding:8px 12px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.35;max-width:72%;box-shadow:0 6px 18px rgba(20,17,15,.12)}
+.hst-c{position:absolute;left:6%;bottom:-18px;z-index:4;margin:0;padding:8px 12px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.35;max-width:72%;box-shadow:0 6px 18px rgba(35,24,18,.12)}
 @media(min-width:761px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
   #top.pin{height:calc(100svh - var(--navh,64px) + 42vh)}
   #top.pin .hero{position:sticky;top:var(--navh,64px);min-height:calc(100svh - var(--navh,64px));align-content:center}
@@ -581,7 +583,7 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true
 <!-- ============ HÀNH TRÌNH SỰ NGHIỆP ============ -->
 <style>
 .lane{--c:var(--act);padding:20px;background:var(--card);border:1px solid var(--line)}
-.lane.side{--c:var(--blue);background:var(--side);border-color:transparent}
+.lane.side{--c:var(--am);background:var(--side);border-color:transparent}
 .lane>h3{font-size:26px;color:var(--c)}
 .lane>p{margin:2px 0 14px;font-size:14px;color:var(--mute)}
 .tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--c)}
@@ -798,7 +800,7 @@ details.capx{border:2px solid var(--ac);background:var(--card);padding:0 18px;ma
 </section>
 <!-- ============ LIÊN HỆ ============ -->
 <style>
-/* Hai tông nhạt: nền xanh y tế nhạt, thẻ trắng; nhấn bằng chữ xanh và nút cam */
+/* Hai tông nhạt: nền kem vàng, thẻ trắng; nhấn bằng chữ nâu vàng và nút cam */
 .contact{background:var(--medsoft);color:var(--ink);border-top:3px solid var(--med)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
 .contact h2{color:var(--ink);font-size:clamp(36px,4.4vw,56px)}
@@ -872,7 +874,7 @@ details.capx{border:2px solid var(--ac);background:var(--card);padding:0 18px;ma
 <li><a class="ft-lang" data-ev="language_change" data-place="footer" href="en/" hreflang="en" lang="en">English version</a></li>
 </ul></div>
 </div>
-<div class="ft-b"><span>© 2026 Trần Xuân Hiếu</span><span>Cập nhật 12/2026</span></div>
+<div class="ft-b"><span>© 2027 Trần Xuân Hiếu</span><span>Cập nhật 01/2027</span></div>
 </footer>
 <style>
 .dock{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateY(140%);opacity:0;transition:transform .25s ease,opacity .25s ease;pointer-events:none}

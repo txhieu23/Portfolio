@@ -7,7 +7,7 @@ BC = ImageFont.truetype(os.path.join(F, 'bc800.ttf'), 96)
 BCs = ImageFont.truetype(os.path.join(F, 'bc800.ttf'), 150)
 B7 = ImageFont.truetype(os.path.join(F, 'bvp700.ttf'), 34)
 B5 = ImageFont.truetype(os.path.join(F, 'bvp500.ttf'), 27)
-BG, INK, AC, MUTE = (245, 244, 242), (20, 17, 16), (212, 56, 15), (87, 81, 78)
+BG, INK, AC, MUTE = (250, 247, 241), (35, 24, 18), (185, 63, 18), (95, 82, 72)
 PAGES = {
  'hub': ('7·4·2', ('Phương pháp', 'Methods'), ('7 framework, 4 SOP|và 2 dự án ngoài', '7 frameworks, 4 SOPs|and 2 external projects'),
          ('Mỗi khung ghi rõ nơi áp dụng và kết quả', 'Each shows where it ran and what happened')),
