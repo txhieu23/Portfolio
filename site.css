@@ -618,6 +618,7 @@ svg.brl .dr{fill:#dbe7ee;stroke:var(--med);stroke-width:1.2}
 .ladder div{background:var(--medsoft);border-top:4px solid var(--med);padding:10px 12px;font-size:13px}
 .ladder div:nth-child(1){height:70px}.ladder div:nth-child(2){height:95px}.ladder div:nth-child(3){height:120px}.ladder div:nth-child(4){height:145px}
 .ladder b{display:block;font:800 20px/1 "Barlow Condensed","BC fb",sans-serif;color:var(--med)}
+@media(max-width:620px){.ladder:not(.l5){gap:6px}.ladder:not(.l5) div{padding:10px 6px}.ladder:not(.l5) b{font-size:18px;white-space:nowrap}.ladder:not(.l5) div:nth-child(1){height:85px}.ladder:not(.l5) div:nth-child(2){height:105px}.ladder:not(.l5) div:nth-child(3){height:125px}}
 
 /* Rào cản */
 .bar4{display:grid;gap:8px;max-width:680px}
