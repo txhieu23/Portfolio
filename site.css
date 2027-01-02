@@ -154,8 +154,6 @@ nav .links .mm-p a{white-space:normal}
 @media(max-width:379px){html[lang=vi] #top h1{min-height:3em}}
 @media(max-width:435px){html[lang=en] #top h1{min-height:3em}}
 
-      #vi-tri{max-width:520px;margin:0 0 16px;padding-top:12px;border-top:2px solid var(--ac);font-size:17px;font-weight:700;line-height:1.45}
-      
 .figs{border-block:1px solid var(--line);padding-block:28px;background:var(--card)}
 .figs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
 .figs .wrap>div{padding:4px 18px;border-left:1px solid var(--line)}
