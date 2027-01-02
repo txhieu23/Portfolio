@@ -174,6 +174,10 @@ def jsonld_m(lang, page):
                 {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]}}
     if page == 'hub':
         data['hasPart'] = [{'@type': 'WebPage', 'name': META_P[k][lang][0], 'url': root + PAGES[k]} for k in MSRC if k != 'hub' and k not in TOOLS]
+    if page == 'projects':
+        data['mentions'] = {'@type': 'SoftwareApplication', 'name': 'VidNorm', 'url': 'https://vidnorm.com',
+                            'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Any',
+                            'creator': {'@id': BASE + '#person'}}
     if page in TOOLS:
         data['mainEntity'] = {'@type': 'WebApplication', 'name': title.split(' · ')[0], 'url': url, 'description': desc,
                               'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Any', 'inLanguage': lang,

@@ -698,3 +698,10 @@ html[lang=en] .ag li[data-deep]>label>span::before{content:"Closer check"}
 .diag-btn:hover{border-color:var(--ac);color:var(--act)}
 .diag-btn.diag-pri{background:var(--acf);border-color:var(--acf);color:#fff}
 .diag-btn.diag-pri:hover{filter:brightness(.92);color:#fff}
+/* Mục VidNorm trên trang Dự án ngoài */
+#vidnorm .vn-p{margin:0 0 12px;max-width:760px;font-size:16px;line-height:1.65}
+#vidnorm .vn-shot{margin:18px 0 0;border:1px solid var(--line);background:var(--soft);max-width:760px}
+#vidnorm .vn-shot img{display:block;width:100%;height:auto}
+#vidnorm .vn-act{margin:16px 0 0}
+#vidnorm .vn-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}
+#vidnorm .vn-link:hover{border-color:var(--ac);color:var(--act)}
