@@ -35,6 +35,10 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 .lead{font-size:17px;color:var(--mute);margin:0 0 8px}
 .soft{background:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;border:2px solid currentColor;gap:8px;white-space:nowrap}
+/* Chữ "Download CV (PDF)" dài hơn bản Việt: thu chữ trên điện thoại, máy rất hẹp thì xếp hai nút thành hai hàng */
+@media(max-width:400px){:lang(en) .duo .btn,:lang(en) .acts .duo2 .btn,:lang(en) .endcta .btn{font-size:15px;padding-inline:4px}}
+@media(max-width:379px){:lang(en) .duo .btn,:lang(en) .acts .duo2 .btn,:lang(en) .endcta .btn{font-size:14px}}
+@media(max-width:340px){:lang(en) .ctas.duo,:lang(en) .acts .duo2,:lang(en) .endcta{display:grid;grid-template-columns:1fr}}
 .btn.pri{background:var(--acf);border-color:var(--ac);color:#fff}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ph{position:relative;margin:0;overflow:hidden;background:var(--soft)}
@@ -762,6 +766,7 @@ svg.brl .dr{fill:#dbe7ee;stroke:var(--med);stroke-width:1.2}
 .ramp em{position:absolute;bottom:-38px;left:0;right:0;text-align:center;font-size:12px;font-style:normal;color:var(--mute)}
 
 .hbars i{font-style:normal}.mixbar i{font-style:normal}
+@media(max-width:480px){.mixbar{height:42px;font-size:12px;line-height:1.2}.mixbar i{padding:0 6px;white-space:normal}}
 
 dialog.pop{border:0;padding:0;background:transparent;max-width:min(880px,94vw);width:100%;max-height:90vh;overflow:auto}
 dialog.pop::backdrop{background:rgba(31,22,17,.62)}
