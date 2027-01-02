@@ -33,7 +33,7 @@ STAMP = TODAY + 'T00:00:00+07:00'  # ngày giờ đầy đủ kèm múi giờ, �
 META = {
     'vi': dict(
         title='Trần Xuân Hiếu · Trưởng phòng Marketing y tế và thẩm mỹ',
-        desc='Trưởng phòng Marketing y tế và thẩm mỹ, 10 năm. Doanh thu tháng 1,8 lên 9,1 tỷ sau 4 tháng tại Bệnh viện Á Âu, dẫn dắt đội 20 người. Case study, SOP, công cụ.',
+        desc='Trưởng phòng Marketing y tế và thẩm mỹ (10 năm). Đưa doanh thu BV Á Âu từ 1,8 lên 9,1 tỷ trong 4 tháng, quản lý đội 20 người. Case study, SOP, công cụ.',
         og_title='Trần Xuân Hiếu · Trưởng phòng Marketing y tế và thẩm mỹ',
         og_desc='Doanh thu tháng 1,8 lên 9,1 tỷ sau 4 tháng. Quản lý đội marketing 20 người. Case study, hành trình người bệnh, quy trình 10 bước.',
         og_image='og-cover.jpg', locale='vi_VN', url=BASE),
