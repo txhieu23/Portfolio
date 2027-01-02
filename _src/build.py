@@ -105,7 +105,7 @@ META_P = {
         'en': ('Questions to ask before a procedure · Tran Xuan Hieu',
             'Free checklist for patients and families: what to ask about who does it, the risks, the cost and aftercare before a medical or aesthetic procedure.')},
     'projects': {'vi': ('Dự án: viện thẩm mỹ và chuỗi nha khoa · Trần Xuân Hiếu',
-            'Hai kế hoạch tư vấn độc lập, ẩn danh: viện thẩm mỹ tại TP.HCM (6 tháng qua Tết, sửa phễu trước khi tăng ads) và chuỗi nha khoa mở cơ sở mới tại TP.HCM.'),
+            'Hai kế hoạch tư vấn ẩn danh (viện thẩm mỹ, chuỗi nha khoa tại TP.HCM), công cụ soát video quảng cáo VidNorm và các kênh truyền thông cá nhân.'),
         'en': ('Projects: aesthetic institute, dental chain · Tran Xuan Hieu',
             'Two anonymized advisory plans: an aesthetic institute in HCMC (6 months through Tết, funnel fixed before more spend) and a dental chain opening in HCMC.')},
 }
